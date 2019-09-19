@@ -1,1 +1,5 @@
-Welcome to the leo-lang wiki!
+```
+define: bit has
+  either: zero
+  either: one
+```
