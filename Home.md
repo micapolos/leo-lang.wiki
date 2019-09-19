@@ -1,5 +1,7 @@
-```
-define: bit has
-	either: zero
-	either: one
-```
+Leonardo:
+
+	define: bit has
+		either: zero
+		either: one
+
+End.
