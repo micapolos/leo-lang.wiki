@@ -1,4 +1,6 @@
-Everything in Leonardo is represented as a `script`, which consists of `lines`. Each line starts with a `word`, followed by another `script`.
+Everything in Leonardo is represented as a `script`, which consists of `lines`. Each line starts with a `word`, followed by another `script`. A word consists of letters only: numbers or mathematical symbols are not allowed.
+
+There exist many possible text representations of a `script`. Leonardo comes built-in with one that uses indentation, colons and spaces.
 
 Empty script:
 
@@ -11,20 +13,13 @@ Script consisting of a single line with a word:
 nothing
 ```
 
-Script consisting of a single line:
+Single-line script containing word followed by another script. If the another script consists of a single line, it can be separated using colon and space:
 
 ```
 bit: zero
 ```
 
-Script consisting of two lines:
-
-```
-x: zero
-y: one
-```
-
-Script consisting of a single line, with word followed by a two-line script:
+If the another script consisting of multiple lines, it's written in another line using indentation:
 
 ```
 point
@@ -41,4 +36,20 @@ circle
     x: one
     y: three
 ```
+
+Script consisting of lines which contain words only:
+
+```
+circle
+center
+point
+x
+```
+
+The same script can be represented using more compact notation, where words are separated with spaces:
+
+```
+circle center point x
+```
+
 
