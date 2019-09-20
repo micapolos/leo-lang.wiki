@@ -52,7 +52,7 @@ The same script can be represented using more compact notation, where words are 
 circle center point x
 ```
 
-Example mathematical expressions:
+Simple mathematical formulas:
 
 ```
 two plus: two
