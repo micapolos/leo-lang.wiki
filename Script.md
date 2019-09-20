@@ -1,6 +1,6 @@
 Everything in Leonardo is represented as a `script`, which consists of `lines`. Each line starts with a `word`, followed by another `script`. A word consists of letters only: numbers or mathematical symbols are not allowed.
 
-There exist many possible text representations of a `script`. Leonardo comes built-in with one that uses indentation, colons and spaces.
+There exist many possible text representations of a `script`. Leonardo comes built-in with one that uses colons, spaces and 2-space indentations.
 
 Empty script:
 
