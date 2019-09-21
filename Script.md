@@ -55,7 +55,10 @@ circle center point x
 Simple mathematical formulas:
 
 ```
-two plus: two
+two
+plus: two
 times: three
-divided by: five minus: one
+divided by:
+  five
+  minus: one
 ```
