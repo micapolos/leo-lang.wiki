@@ -37,7 +37,7 @@ circle
     y: three
 ```
 
-Script consisting of lines which contain words only:
+Script consisting of multiple lines:
 
 ```
 circle
@@ -46,19 +46,8 @@ point
 x
 ```
 
-The same script can be represented using more compact notation, where words are separated with spaces:
+can be written in a single line:
 
 ```
 circle center point x
-```
-
-Simple mathematical formulas:
-
-```
-two
-plus: two
-times: three
-divided by:
-  five
-  minus: one
 ```
