@@ -224,5 +224,5 @@ would give:
 
 ```
 123
-plus: one
+plus: 1
 ```
