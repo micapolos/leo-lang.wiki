@@ -178,9 +178,8 @@ It will give:
 circle
   radius: 10
   center: point
-    x: 10.2
+    x: 15
     y: 13.5
-set: center point x: 15
 ```
 
 ### Replacing things
