@@ -29,18 +29,20 @@ vector
   y: 13.5
 ```
 
-### Deleting
+### Replacing
 
 ```
 vector
   x: 10.2
   y: 13.5
-delete
+replace with: 12.5
+  
 ```
 
 gives:
 
 ```
+12.5
 ```
 
 ### Casting
@@ -75,15 +77,33 @@ action
 
 ### Doing actions
 
+The thing in `does` is appended to the actual thing passed in `it`:
+
+
 ```
 action
-  it: draw
-  does: drawing
-do: draw
+  it: two increment
+  does: plus: one
 ```
 
 gives:
 
 ```
-drawing
+two increment
+plus: one
+```
+
+To ignore the input thing, use `replace with`:
+
+```
+action
+  it: two plus: two
+  does: replace with: four
+do: two plus: two
+```
+
+gives:
+
+```
+four
 ```
