@@ -217,6 +217,15 @@ circle
     y: 13.5
 ```
 
+### Forgetting things
+
+To make Leonardo forget previously remembered thing, use ```forget``` word:
+
+```
+my circle
+forget
+```
+
 ### Types
 
 TODO: Describe how to declare new types.
