@@ -77,7 +77,7 @@ Since Leonardo already knows how to do simple math, it does the calculation for 
 16
 ```
 
-### Remembering
+### Remembering actions
 
 We can ask Leonardo to remember the action for us. The next time we type anything thing which matches the description of the action, Leonardo will automatically **do** the matching action for us. To remember the action, use ```remember``` verb:
 
@@ -120,7 +120,7 @@ circle
     y: 18
 ```
 
-### Forgetting
+### Forgetting actions
 
 To forget previously remembered action, use ```forget``` word:
 
