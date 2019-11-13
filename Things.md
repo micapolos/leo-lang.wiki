@@ -82,40 +82,18 @@ circle
 center point x number
 ```
 
-### Making things
+### Building things
 
-If you type a single word, Leonardo will try to get the thing inside by name. However, if it does not find it, it'll do the opposite and build larger thing out of it. In example, assume that you have:
-
-```
-x: 10.2
-y: 13.5
-```
-
-Now, when you type something which is not inside your thing:
-
-```
-x: 10.2
-y: 13.5
-point
-```
-
-it will give:
+If you type a single word, Leonardo will try to find a matching thing inside. If it does not find it, it'll do the opposite and build larger thing out of it. Let's consider the example:
 
 ```
 point
   x: 10.2
   y: 13.5
+center
 ```
 
-For your convenience, Leonardo let's you type several words in a single line, so:
-
-```
-x: 10.2
-y: 13.5
-point center
-```
-
-will give:
+Since Leonardo can not find ```center``` inside a ```point```, it will build the following thing instead:
 
 ```
 center: point
@@ -123,45 +101,9 @@ center: point
   y: 13.5
 ```
 
-### Changing things
+### Setting things
 
-You can change things using ```set``` word:
-
-```
-point
-  x: 10.2
-  y: 13.5
-set: x: 20.5
-```
-
-will give:
-
-```
-point
-  x: 20.5
-  y: 13.5
-```
-
-You can change several things in one go:
-
-```
-point
-  x: 10.2
-  y: 13.5
-set
-  x: 20.5
-  y: 5.1
-```
-
-will give:
-
-```
-point
-  x: 20.5
-  y: 5.1
-```
-
-To update things which are deeper in the structure, do the following:
+You can change things inside other things using a word ```set```:
 
 ```
 circle
@@ -169,17 +111,57 @@ circle
   center: point
     x: 10.2
     y: 13.5
-set: center point x: 15
+set: radius: 200.5
 ```
 
-It will give:
+will give:
+
+```
+circle
+  radius: 200.5
+  center: point
+    x: 10.2
+    y: 13.5
+```
+
+You can change several things in one go, on any depth level inside the structure:
 
 ```
 circle
   radius: 10
   center: point
-    x: 15
+    x: 10.2
     y: 13.5
+set
+  radius: 200.5
+  center point y: -10
+```
+
+will give:
+
+```
+circle
+  radius: 200.5
+  center: point
+    x: 10.2
+    y: -10
+```
+
+### Updating things
+
+```
+point
+  x: 10.2
+  y: 13.5
+update: x: plus 200
+```
+
+will give:
+
+```
+point
+  x: 210.2
+  y: 13.5
 ```
 
 ### Replacing things
