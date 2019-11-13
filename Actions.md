@@ -1,6 +1,6 @@
 ### Actions
 
-Actions are things which **do** things, and are usually described using verbs. To describe an action, we need to provide two things: the thing to be done, and the recipe describing how to do it.
+Actions **does** things, and are usually described using verbs. To describe an action, we need to provide two things: the thing to be done, and the recipe describing how to do it.
 
 Let's consider the following example:
 
