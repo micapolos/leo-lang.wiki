@@ -1,6 +1,6 @@
-### Structural values
+### Structures
 
-Structural values can be created freely from arbitrary words. The simplest structural value is a single word:
+Structures can be created freely from arbitrary words. The simplest structure is a single word:
 
 ```
 zero
