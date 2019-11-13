@@ -28,7 +28,7 @@ my big circle
 
 ### Manipulating things
 
-Things forms structures. To access anything which is part of some other thing, write its name in a separate line. Assume we have this:
+Things form structures. To access anything which is part of some other thing, write its name in a separate line. Assume we have this:
 
 ```
 point
