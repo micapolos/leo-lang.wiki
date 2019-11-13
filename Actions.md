@@ -1,6 +1,6 @@
 ### Actions
 
-Actions **does** things, and are usually described using verbs. To describe an action, we need to provide two things: the thing to be done, and the recipe describing how to do it.
+Actions **does** things, and are usually described using verbs. To define an action, we need to provide two things: the thing to be done, and the recipe of how to do it.
 
 Let's consider the following example:
 
@@ -10,13 +10,13 @@ action
   does: the number plus: 1
 ```
 
-The word ```action``` means that we are describing an action. The thing after ```it``` contains the thing to be done. To be precise, it describes the type of things that this action is designed for. In this particular case, it'll accept any number followed by the ```increment``` verb. Note, that ```number``` is a type which is defined by Leonardo, and contains all numbers, like: ```10.3```, ```-10``` and so on.
+The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to be done. To be precise, it describes the **type** of things that this action is suitable for. In this particular case, our action will work for any number followed by the ```increment``` verb. Note, that ```number``` is a type of all numbers in Leonardo, like: ```10.3```, ```-10``` and so on.
 
-The thing after the ```does``` word is the recipe for the action. In this case it'll take the number and add ```1``` to it.
+The thing after the ```does``` word is the recipe for the action. In this case, it'll take the number and add ```1``` to it.
 
 ### Doing actions
 
-Now, as we described an action, we can actually do it. To **do** the action, use ```do``` word followed by the thing which matches the description of the action. In our case, it needs to be a number followed by the ```increment``` verb:
+After we defined the action, we can actually **do** it. Use ```do``` word followed by the thing which matches the description of the action. In our case, it needs to be a number followed by the ```increment``` verb:
 
 ```
 action
@@ -25,7 +25,53 @@ action
 do: 15 increment
 ```
 
-After we write it, we should see the following:
+We should see the following result:
+
+```
+16
+```
+
+Let's dissect what actually happens there. Actions work by joining the thing to do and the recipe. In our case, it would be:
+
+```
+15 increment
+the number plus: one
+```
+
+Let's analyze it word by word. To make things a bit simpler to understand, let's write the same things but using separate lines:
+
+```
+15
+increment
+the
+number
+plus: one
+```
+
+First, we have ```15``` which is a number. Then, we have ```increment``` verb. These two words matches the description of our action, so we are good so far.
+
+Then we have a word ```the```. Since it does not match any of the things written so far, Leonardo builds the following structure:
+
+```
+the
+  15
+  increment
+```
+
+Then, we have a word ```number```. Since ```15``` matches that word, Leonardo picks it and we get:
+
+```
+15
+```
+
+Then we have ```plus: 1```:
+
+```
+15
+plus: 1
+```
+
+Now, since Leonardo already knows how to do simple math, it does the calculation for us, so we finally get:
 
 ```
 16
@@ -33,7 +79,7 @@ After we write it, we should see the following:
 
 ### Remembering
 
-Leonardo is capable of remembering things for us. We can ask Leonardo to remember the action, so when we type the thing to do at some later time, it'll automatically **do** it for us. To remember the action, type ```remember```:
+We can ask Leonardo to remember the action for us. The next time we type anything thing which matches the description of the action, Leonardo will automatically **do** the matching action for us. To remember the action, use ```remember``` verb:
 
 ```
 action
@@ -42,7 +88,7 @@ action
 remember
 ```
 
-Now, when you type a thing which matches the remembered action, Leonardo will automatically do it for you:
+Now, whenever we type a number followed by ```increment``` verb, Leonardo will do the action for us.
 
 ```
 15 increment
@@ -54,13 +100,33 @@ will give:
 16
 ```
 
+It will work in any place:
+
+```
+circle
+  radius: 12 increment
+  center: point
+    x: 10 increment
+    y: 15 increment increment increment
+```
+
+will give:
+
+```
+circle
+  radius: 13
+  center: point
+    x: 11
+    y: 18
+```
+
 ### Forgetting
 
-To forget the action, use ```forget``` word:
+To forget previously remembered action, use ```forget``` word:
 
 ```
 action: number increment
 forget
 ```
 
-Note, that it's not necessary to give the full definition of the action. It's enough to provide the description only.
+Note, that it's not necessary to give the full definition of the action. It's enough to provide just the description.
