@@ -5,9 +5,17 @@ zero
 ```
 
 ```
-vector
+point
   x: 10.2
   y: 13.5
+```
+
+```
+circle
+  radius: 2.5
+  center: point
+    x: 10.2
+    y: 13.5
 ```
 
 ### Field access
@@ -15,7 +23,7 @@ vector
 Append the name of the field:
 
 ```
-vector
+point
   x: 10.2
   y: 13.5
 x
@@ -27,15 +35,15 @@ gives:
 x: 10.2
 ```
 
-Accessing deeper:
+Access deeper:
 
 ```
 circle
   radius: 10
-  center: vector
+  center: point
     x: 10.2
     y: 13.5
-center vector x
+center point x
 ```
 
 gives:
@@ -46,18 +54,18 @@ x: 10.2
 
 ### Making
 
-Append name which is not a field:
+Append a name which is not a field:
 
 ```
 x: 10.2
 y: 13.5
-vector
+point
 ```
 
 gives:
 
 ```
-vector
+point
   x: 10.2
   y: 13.5
 ```
@@ -65,7 +73,7 @@ vector
 ### Replacing
 
 ```
-vector
+point
   x: 10.2
   y: 13.5
 replace with: 12.5
