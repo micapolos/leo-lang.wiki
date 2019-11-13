@@ -190,7 +190,7 @@ give: nothing
 
 ### Remembering things
 
-Leonardo is capable of remembering things for us. The only thing you need to do, is tell Leonardo what it should be remembered as:
+Leonardo is capable of remembering things for us. The only thing you need to do, is tell Leonardo how it should be remembered as:
 
 ```
 circle
