@@ -78,12 +78,12 @@ action
 ```
 action
   it: draw
-  does: drawn
+  does: drawing
 do: draw
 ```
 
 gives:
 
 ```
-drawn
+drawing
 ```
