@@ -1,6 +1,6 @@
 ### Structures
 
-Structures can be created freely from arbitrary words. The simplest structure is a single word:
+Structures can be created freely using arbitrary words. The simplest structure is a single word:
 
 ```
 zero
@@ -39,7 +39,7 @@ will give:
 x: 10.2
 ```
 
-To access deeper fields, access them one-by-one:
+To access deeper fields, access them one-by-one like this:
 
 ```
 circle
@@ -58,7 +58,7 @@ will give:
 x: 10.2
 ```
 
-Note, that the syntax of Leonardo allows collapsing separate words into a single line, just like this:
+Note, that the syntax of Leonardo allows collapsing separate words into a single line:
 
 ```
 circle
@@ -71,95 +71,114 @@ center point x
 
 ### Wrapping in a structure
 
-It's possible to create a structure containing already typed fields. Let's assume we already typed this:
+If you typed a word which is not a field, Leonardo will wrap what you've typed so far in a structure. Assume that you've already typed something like this:
 
 ```
 x: 10.2
 y: 13.5
 ```
 
-To create a ```point``` structure out of that, write its name:
+Now, if you type ```point```:
 
 ```
 x: 10.2
 y: 13.5
 point
+```
+
+you'll get:
+
+```
+point
+  x: 10.2
+  y: 13.5
+```
+
+Like with fields, you can type several words in the same line, do:
+
+```
+x: 10.2
+y: 13.5
+point center
 ```
 
 will give:
 
 ```
-point
+center: point
   x: 10.2
   y: 13.5
 ```
-
-As you noticed, the syntax for accessing fields and creating structures is the same. Leonardo will check whether there exists a field with the name you have typed. If there is, it will give you the field. If there isn't, it will wrap it with a structure.
 
 ### Replacing
 
-To replace what you've already typed with something else, use ```give``` name:
+To replace what you've already typed with something else, use ```give``` word:
 
 ```
 point
   x: 10.2
   y: 13.5
-give: 12.5
+give: something: else
   
 ```
 
 will give:
 
 ```
-12.5
+something: else
 ```
+
+### Types
+
+TODO: Describe how to declare new types.
 
 ### Casting
 
-Leonardo is a strongly-typed language, which means that every value has its type. If no types were previously defined, the type of what you write is the value itself. It means that the type of:
+Leonardo is a strongly-typed language, which means that every value has its type. If no types are specified, the type of what you write is the thing itself. It means that in the lack of ```boolean``` definition, the type of:
 
 ```
 true
 ```
 
-is:
+is simply:
 
 ```
 true
 ```
 
-If you want to assign your value to some type, use ```as``` keyword.
+If you want to assign a type to your value, use ```as``` keyword.
 
 ```
 true
 as: choice: true false
 ```
 
-The above value would still give you:
+The above code would still give you:
 
 ```
 true
 ```
 
-but the difference is, that its type would be:
+with the difference that its type would be:
 
 ```
 choice: true false
 ```
 
-### Name matching
+Which leads us to matching...
 
-If we have a value of ```choice``` type, we can name-match on that. The code below:
+### Word matching
+
+Assuming that your value is a ```choice```, you can perform word matching and give different result depending on the actual word used. Example:
 
 ```
 true
-as: choice: true false
 match
   true: give: false
   false: give: true
 ```
 
-will give:
+would give:
 
 ```
 false
@@ -167,7 +186,7 @@ false
 
 ### Actions
 
-Actions are like functions, they are just named differently. To define a function, provide its type and the thing it does with the value of that type:
+Actions are like functions from "ordinary" programming languages; they are just named differently to promote more natural language. To create an action, use ```action``` word and provide its type and the thing it'll do with the value of that type:
 
 ```
 action
@@ -175,7 +194,7 @@ action
   does: give: picture
 ```
 
-Now, to execute this action, use ```do``` name:
+To do the action, use ```do``` word and provide value which matches the type of the action:
 
 ```
 action
@@ -190,20 +209,20 @@ will give:
 picture
 ```
 
-The way actions work is, that when you ```do``` the action with a given value, it takes the value, joins it with the code in ```does```, and executes it. We used ```give``` to ignore the value passed to the action, and give you ```picture```. This is what would happen if we didn't use ```give```:
+The way actions work is, that when you ```do``` the action with a given value, it joins it with the code inside ```does```. In the above example we used ```give``` to ignore the value passed to the action, to produce a ```picture```. 
+
+To see that would happen if we didn't use ```give```, let's make another example:
 
 ```
 action
-  it: draw
-  does: picture
-do: draw
+  it: number increment
+  does: plus: one
+do: 123 increment
 ```
 
 would give:
 
 ```
-draw
-picture
+123
+plus: one
 ```
-
-You can think of the code after ```does``` as a continuation of the thing that was passed in.
