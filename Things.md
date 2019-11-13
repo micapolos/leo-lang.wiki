@@ -1,4 +1,4 @@
-Things in Leonardo are described using nouns, and have a structure. The simplest structure is described by a single noun:
+Things in Leonardo are described using nouns. The simplest thing is described by a single noun:
 
 ```
 zero
