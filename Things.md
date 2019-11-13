@@ -161,7 +161,27 @@ point
   y: 5.1
 ```
 
-TODO: What about changing things deeper in the structure?
+To update things which are deeper in the structure, do the following:
+
+```
+circle
+  radius: 10
+  center: point
+    x: 10.2
+    y: 13.5
+set: center point x: 15
+```
+
+It will give:
+
+```
+circle
+  radius: 10
+  center: point
+    x: 10.2
+    y: 13.5
+set: center point x: 15
+```
 
 ### Replacing things
 
