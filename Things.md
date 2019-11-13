@@ -23,7 +23,7 @@ circle
 To give more freedom when describing things, you can also use adjectives and other natural language constructs:
 
 ```
-my: big: circle
+my big circle
 ```
 
 ### Manipulating things
