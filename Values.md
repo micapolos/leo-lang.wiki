@@ -1,3 +1,15 @@
+### Plain values
+
+```
+zero
+```
+
+```
+vector
+  x: 10.2
+  y: 13.5
+```
+
 ### Field access
 
 ```
