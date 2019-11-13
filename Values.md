@@ -12,6 +12,8 @@ vector
 
 ### Field access
 
+Append the name of the field:
+
 ```
 vector
   x: 10.2
@@ -25,7 +27,26 @@ gives:
 x: 10.2
 ```
 
-### Wrapping
+Accessing deeper:
+
+```
+circle
+  radius: 10
+  center: vector
+    x: 10.2
+    y: 13.5
+center vector x
+```
+
+gives:
+
+```
+x: 10.2
+```
+
+### Making
+
+Append name which is not a field:
 
 ```
 x: 10.2
