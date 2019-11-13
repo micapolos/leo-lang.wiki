@@ -1,6 +1,6 @@
-Every value has a type.
+Every value has a type. A type can be thought as a set of allowed values.
 
-### Choice
+### Choice type
 
 Simple choice:
 
@@ -22,7 +22,7 @@ Impossible choice (no options):
 choice
 ```
 
-### Action
+### Action type
 
 ```
 action
