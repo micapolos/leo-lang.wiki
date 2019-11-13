@@ -2,15 +2,17 @@
 
 Actions are things which **do** things, and are usually described using verbs. To describe an action, we use ```action``` word, and provide the thing to be done, and the information on what to do to fulfill that action.
 
-Let's consider this example:
+Let's consider the following example:
 
 ```
 action
   it: number increment
-  does: plus: one
+  does: number plus: one
 ```
 
-The thing to do here is ```number increment```, and the recipe is ```plus: one```. To **do** the action, we use ```do``` verb with the thing to do:
+The word ```action``` means that we are describing an action. The thing after the word ```it``` contains the type of the things that the action is designed for. The word ```number``` is a type of all numbers, in example: ```10.2``` or ```-10```. The word ```increment``` describes what to do with the number.
+
+The thing after ```does``` is a recipe which tells what the action will actually do.
 
 ```
 action
