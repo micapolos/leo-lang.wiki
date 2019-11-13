@@ -62,12 +62,13 @@ circle
 center
 point
 x
+number
 ```
 
 will give:
 
 ```
-x: 10.2
+10.2
 ```
 
 Note, that the syntax of Leonardo allows collapsing separate words into a single line, so we can write this instead:
@@ -78,7 +79,7 @@ circle
   center: point
     x: 10.2
     y: 13.5
-center point x
+center point x number
 ```
 
 ### Making things
