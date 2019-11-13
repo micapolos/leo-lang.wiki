@@ -33,7 +33,7 @@ point
 x
 ```
 
-gives:
+will give:
 
 ```
 x: 10.2
@@ -58,7 +58,7 @@ will give:
 x: 10.2
 ```
 
-Note, that the syntax of Leonardo allows collapsing separate words into a single line, like this:
+Note, that the syntax of Leonardo allows collapsing separate words into a single line, just like this:
 
 ```
 circle
