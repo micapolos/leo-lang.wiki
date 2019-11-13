@@ -1,18 +1,22 @@
 ### Actions
 
-Actions are things which **do** things, and are usually described using verbs. To describe an action, we use ```action``` word, and provide the thing to be done, and the information on what to do to fulfill that action.
+Actions are things which **do** things, and are usually described using verbs. To describe an action, we need to provide two things: the thing to be done, and the recipe describing how to do it.
 
 Let's consider the following example:
 
 ```
 action
   it: number increment
-  does: number plus: one
+  does: the number plus: 1
 ```
 
-The word ```action``` means that we are describing an action. The thing after the word ```it``` contains the type of the things that the action is designed for. The word ```number``` is a type of all numbers, in example: ```10.2``` or ```-10```. The word ```increment``` describes what to do with the number.
+The word ```action``` means that we are describing an action. The thing after ```it``` contains the thing to be done. To be precise, it describes the type of things that this action is designed for. In this particular case, it'll accept any number followed by the ```increment``` verb. Note, that ```number``` is a type which is defined by Leonardo, and contains all numbers, like: ```10.3```, ```-10``` and so on.
 
-The thing after ```does``` is a recipe which tells what the action will actually do.
+The thing after the ```does``` word is the recipe for the action. In this case it'll take the number and add ```1``` to it.
+
+### Doing actions
+
+Now, as we described an action, we can actually do it. To **do** the action, use ```do``` word followed by the thing which matches the description of the action. In our case, it needs to be a number followed by the ```increment``` verb:
 
 ```
 action
@@ -21,24 +25,15 @@ action
 do: 15 increment
 ```
 
-will give:
+After we write it, we should see the following:
 
 ```
-15
-plus: 1
+16
 ```
 
 ### Remembering
 
-Leonardo has its own memory and can remember the actions, so it can be done at later point in time. To remember the action, write the following:
-
-```
-remember: action
-  it: number increment
-  does: plus: 1
-```
-
-Alternatively, you can write the action first, and then write ```remember```:
+Leonardo is capable of remembering things for us. We can ask Leonardo to remember the action, so when we type the thing to do at some later time, it'll automatically **do** it for us. To remember the action, type ```remember```:
 
 ```
 action
@@ -47,7 +42,7 @@ action
 remember
 ```
 
-Now, when you type anything which matches the remembered action, Leonardo will automatically do the action for you:
+Now, when you type a thing which matches the remembered action, Leonardo will automatically do it for you:
 
 ```
 15 increment
@@ -56,14 +51,16 @@ Now, when you type anything which matches the remembered action, Leonardo will a
 will give:
 
 ```
-15
-plus: 1
+16
 ```
 
-### And forgetting
+### Forgetting
 
-To forget the action, write:
+To forget the action, use ```forget``` word:
 
 ```
-forget: action: number increment
+action: number increment
+forget
 ```
+
+Note, that it's not necessary to give the full definition of the action. It's enough to provide the description only.
