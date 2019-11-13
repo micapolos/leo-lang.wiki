@@ -153,7 +153,9 @@ circle
 point
   x: 10.2
   y: 13.5
-update: x: plus 200
+update
+  x: plus: 200
+  y: minus: 10
 ```
 
 will give:
@@ -161,7 +163,7 @@ will give:
 ```
 point
   x: 210.2
-  y: 13.5
+  y: 3.5
 ```
 
 ### Replacing things
