@@ -12,7 +12,7 @@ action
 
 The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to be done. To be precise, it describes the **type** of things that this action is suitable for. In this particular case, our action will work for any number followed by the ```increment``` verb. Note, that ```number``` is a type of all numbers in Leonardo, like: ```10.3```, ```-10``` and so on.
 
-The thing after the ```does``` word is the recipe for the action. In this case, it'll take the number and add ```1``` to it.
+The thing after the ```does``` word is the recipe for the action. In our case, it'll take the number and add ```1``` to it.
 
 ### Doing actions
 
@@ -25,20 +25,20 @@ action
 do: 15 increment
 ```
 
-We should see the following result:
+After we typed that, we should see the following result:
 
 ```
 16
 ```
 
-Let's dissect what actually happens there. Actions work by joining the thing to do and the recipe. In our case, it would be:
+Let's dissect what actually happens there. Actions work by joining the thing to do with the recipe. In our case, it would be:
 
 ```
 15 increment
 the number plus: one
 ```
 
-Let's analyze it word by word. To make things a bit simpler to understand, let's write the same things but using separate lines:
+Let's analyze it word by word. To make things a bit simpler to understand, let's write the same things using separate lines:
 
 ```
 15
@@ -48,9 +48,9 @@ number
 plus: one
 ```
 
-First, we have ```15``` which is a number. Then, we have ```increment``` verb. These two words matches the description of our action, so we are good so far.
+First, we have ```15``` which is a number. Then, we have the ```increment``` verb. These two words match the description of our action, so we are good so far.
 
-Then we have a word ```the```. Since it does not match any of the things written so far, Leonardo builds the following structure:
+Then comes the word ```the```. Leonardo will build the following structure:
 
 ```
 the
@@ -71,7 +71,7 @@ Then we have ```plus: 1```:
 plus: 1
 ```
 
-Now, since Leonardo already knows how to do simple math, it does the calculation for us, so we finally get:
+Since Leonardo already knows how to do simple math, it does the calculation for us, so we finally get:
 
 ```
 16
