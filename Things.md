@@ -1,12 +1,10 @@
-### Structures
-
-Structures can be created freely using arbitrary words. The simplest structure is a single word:
+Things in Leonardo are described using nouns, and have a structure. The simplest structure is described by a single noun:
 
 ```
 zero
 ```
 
-You can build more complex structures like this:
+You can build more complex things like this:
 
 ```
 point
@@ -22,9 +20,23 @@ circle
     y: 13.5
 ```
 
-### Accessing structure fields
+To give more freedom when describing things, you can also use adjectives and other natural language constructs:
 
-To access any field in the structure, write its name in a separate line:
+```
+my: big: circle
+```
+
+### Manipulating things
+
+Things forms structures. To access anything which is part of some other thing, write its name in a separate line. Assume we have this:
+
+```
+point
+  x: 10.2
+  y: 13.5
+```
+
+Typing ```x``` in a separate line:
 
 ```
 point
@@ -39,7 +51,7 @@ will give:
 x: 10.2
 ```
 
-To access deeper fields, access them one-by-one like this:
+To access things deeper in the structure, write their names one-by-one like this:
 
 ```
 circle
@@ -58,7 +70,7 @@ will give:
 x: 10.2
 ```
 
-Note, that the syntax of Leonardo allows collapsing separate words into a single line:
+Note, that the syntax of Leonardo allows collapsing separate words into a single line, so we can write this instead:
 
 ```
 circle
@@ -69,16 +81,16 @@ circle
 center point x
 ```
 
-### Wrapping in a structure
+### Making things
 
-If you typed a word which is not a field, Leonardo will wrap what you've typed so far in a structure. Assume that you've already typed something like this:
+If you type a single word, Leonardo will try to get the thing inside by name. However, if it does not find it, it'll do the opposite and build larger thing out of it. In example, assume that you have:
 
 ```
 x: 10.2
 y: 13.5
 ```
 
-Now, if you type ```point```:
+Now, when you type something which is not inside your thing:
 
 ```
 x: 10.2
@@ -86,7 +98,7 @@ y: 13.5
 point
 ```
 
-you'll get:
+it will give:
 
 ```
 point
@@ -94,7 +106,7 @@ point
   y: 13.5
 ```
 
-Like with fields, you can type several words in the same line, do:
+For your convenience, Leonardo let's you type several words in a single line, so:
 
 ```
 x: 10.2
@@ -110,22 +122,70 @@ center: point
   y: 13.5
 ```
 
-### Replacing
+### Changing things
 
-To replace what you've already typed with something else, use ```give``` word:
+You can change things using ```set``` word:
+
+```
+point
+  x: 10.2
+  y: 13.5
+set: x: 20.5
+```
+
+will give:
+
+```
+point
+  x: 20.5
+  y: 13.5
+```
+
+You can change several things in one go:
+
+```
+point
+  x: 10.2
+  y: 13.5
+set
+  x: 20.5
+  y: 5.1
+```
+
+will give:
+
+```
+point
+  x: 20.5
+  y: 5.1
+```
+
+TODO: What about changing things deeper in the structure?
+
+### Replacing things
+
+To replace what you've already typed with something completely different, use ```give``` word:
 
 ```
 point
   x: 10.2
   y: 13.5
 give: something: else
-  
 ```
 
 will give:
 
 ```
 something: else
+```
+
+If you want to delete everything, you can write:
+
+```
+point
+  x: 10.2
+  y: 13.5
+give: nothing
 ```
 
 ### Types
