@@ -36,7 +36,16 @@ remember: action
   does: plus: 1
 ```
 
-When you type anything, Leonardo will automatically try to find an action which matches what you typed, and do it for you:
+Alternatively, you can write the action first, and then write ```remember```:
+
+```
+action
+  it: number increment
+  does: plus: 1
+remember
+```
+
+Now, when you type anything which matches the remembered action, Leonardo will automatically do the action for you:
 
 ```
 15 increment
