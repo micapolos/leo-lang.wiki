@@ -188,6 +188,35 @@ point
 give: nothing
 ```
 
+### Remembering things
+
+Leonardo is capable of remembering things for us. The only thing you need to do, is tell Leonardo what it should be remembered as:
+
+```
+circle
+  radius: 10
+  center: point
+    x: 10.2
+    y: 13.5
+remember as: my circle
+```
+
+Now, whenever we type ```my circle```, Leonardo will replace it with the thing remembered in its memory:
+
+```
+my circle
+```
+
+will give:
+
+```
+circle
+  radius: 10
+  center: point
+    x: 10.2
+    y: 13.5
+```
+
 ### Types
 
 TODO: Describe how to declare new types.
