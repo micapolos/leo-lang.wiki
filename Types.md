@@ -1,3 +1,5 @@
+Every value has a type.
+
 ### Choice
 
 Simple choice:
@@ -16,7 +18,7 @@ choice
 
 Impossible choice (no options):
 
-``
+```
 choice
 ```
 
