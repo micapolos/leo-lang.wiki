@@ -1,6 +1,6 @@
 ### Actions
 
-Actions in Leonardo **does** things, and are usually described using verbs. To define an action, we need to provide two things: the thing to be done, and the recipe of how to do it.
+Actions in Leonardo are things which **does** other things, and are usually described using verbs. To define an action, we need to provide two things: the thing to be done, and the recipe of how to do it.
 
 Let's consider the following example:
 
