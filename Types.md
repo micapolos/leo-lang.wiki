@@ -1,4 +1,4 @@
-Every value has a type. A type can be thought as a set of allowed values.
+Every thing in Leonardo has its **type**. A type can be thought as a set of allowed values.
 
 ### Choice type
 
