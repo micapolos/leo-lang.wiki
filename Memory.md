@@ -31,7 +31,7 @@ To remember actions, instead of using ```gives``` we use ```does```:
 ```
 remember
   it: number increment
-  does: number plus: 1
+  does: the number plus: 1
 ```
 
 Now:
