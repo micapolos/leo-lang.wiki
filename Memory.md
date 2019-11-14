@@ -46,7 +46,7 @@ will give:
 
 ### Forgetting things
 
-To make Leonardo forget previously remembered thing or action, write ```forget``` word followed by the thing to forget:
+To ask Leonardo to forget remembered thing or action, write ```forget``` word with a **type** to forget:
 
 ```
 forget: my favorite color
