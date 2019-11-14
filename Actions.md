@@ -77,13 +77,12 @@ Since Leonardo already knows how to do simple math, it does the calculation for 
 
 ### Remembering actions
 
-We can ask Leonardo to remember the action for us. The next time we type anything thing which matches the description of the action, Leonardo will automatically **do** the matching action for us. To remember the action, use ```remember``` verb:
+We can ask Leonardo to remember the action for us. The next time we type anything thing which matches the description of the action, Leonardo will automatically **do** the matching action for us. To remember the action, use ```remember``` verb instead of ```action```:
 
 ```
-action
+remember
   it: number increment
   does: plus: 1
-remember
 ```
 
 Now, whenever we type a number followed by ```increment``` verb, Leonardo will do the action for us.
