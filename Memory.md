@@ -22,6 +22,26 @@ Leonardo will give:
 red
 ```
 
+Of course, like every human being, we can change our mind after some time. So when we write this:
+
+```
+remember
+  it: my favorite color
+  is: blue
+```
+
+Leonardo will forget the previous thing and remember the new one, so:
+
+```
+my favorite color
+```
+
+now will give:
+
+```
+blue
+```
+
 ### Remembering actions
 
 To remember actions, we use ```does``` word:
