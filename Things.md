@@ -192,56 +192,6 @@ point
 give: nothing
 ```
 
-### Remembering things
-
-Leonardo is capable of remembering things for us. The only thing you need to do, is tell Leonardo how it should be remembered as:
-
-```
-circle
-  radius: 10
-  center: point
-    x: 10.2
-    y: 13.5
-remember as: my circle
-```
-
-Now, whenever we type ```my circle```, Leonardo will replace it with the thing remembered in its memory:
-
-```
-my circle
-```
-
-will give:
-
-```
-circle
-  radius: 10
-  center: point
-    x: 10.2
-    y: 13.5
-```
-
-You can also use alternative syntax for remembering things:
-
-```
-remember
-  it: my circle
-  gives: circle
-    radius: 10
-    center: point
-      x: 10.2
-      y: 13.5
-```
-
-### Forgetting things
-
-To make Leonardo forget previously remembered thing, use ```forget``` word:
-
-```
-my circle
-forget
-```
-
 ### Types
 
 TODO: Describe how to declare new types.
