@@ -44,7 +44,7 @@ blue
 
 ### Remembering actions
 
-To remember actions, we use ```does``` word:
+To remember actions, we use a word ```does```:
 
 ```
 remember
