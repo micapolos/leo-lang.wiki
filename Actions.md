@@ -123,8 +123,7 @@ circle
 To forget previously remembered action, use ```forget``` word:
 
 ```
-action: number increment
-forget
+forget: number increment
 ```
 
 Note, that it's not necessary to give the full definition of the action. It's enough to provide just the description.
