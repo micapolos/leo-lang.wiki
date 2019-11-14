@@ -48,8 +48,8 @@ will give:
 
 ### Forgetting things
 
-To make Leonardo forget previously remembered thing, write ```forget``` word followed by the **type** to forget:
+To make Leonardo forget previously remembered thing or action, write ```forget``` word followed by the thing to forget:
 
 ```
-forget: my circle
+forget: my favorite color
 ```
