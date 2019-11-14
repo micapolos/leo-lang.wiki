@@ -16,7 +16,7 @@ The thing after the ```does``` word is the recipe. In our case, it'll take the n
 
 ### Doing actions
 
-After we defined the action, we can actually **do** it. Use ```do``` word followed by the thing which matches the description of the action. In our case, it needs to be a number followed by the ```increment``` verb:
+After we described the action, we can actually **do** it. Use ```do``` word followed by the thing to do: we want to increment the number ```15```:
 
 ```
 action
