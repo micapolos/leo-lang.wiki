@@ -24,7 +24,7 @@ red
 
 ### Remembering actions
 
-To remember actions, instead of using ```is``` we use ```does```:
+To remember actions, we use ```does``` word:
 
 ```
 remember
