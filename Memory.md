@@ -22,7 +22,7 @@ Leonardo will give:
 red
 ```
 
-Of course, like every human being, we can change our mind after some time. So when we write this:
+Of course, like every human being, we can change our mind after some time. We can write this:
 
 ```
 remember
@@ -30,13 +30,13 @@ remember
   is: blue
 ```
 
-Leonardo will forget the previous thing and remember the new one, so:
+Now, Leonardo will forget the previous thing and remember the new one. If we now write:
 
 ```
 my favorite color
 ```
 
-now will give:
+we'll get:
 
 ```
 blue
