@@ -10,7 +10,7 @@ action
   does: the number plus: 1
 ```
 
-The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to be done. To be precise, it describes the **type** of things that this action is suitable for. In this particular case, our action will work for any number followed by the ```increment``` verb. Note, that ```number``` is a type of all numbers in Leonardo, like: ```10.3```, ```-10``` and so on.
+The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to do. To be precise, it is a **type** of the things that the action can do. In this particular case, our action will work for any number followed by the ```increment``` verb. Note, that ```number``` is a type of all numbers in Leonardo, like: ```10.3```, ```-10``` and so on.
 
 The thing after the ```does``` word is the recipe for the action. In our case, it'll take the number and add ```1``` to it.
 
