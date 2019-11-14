@@ -4,52 +4,47 @@ Leonardo is not limited to remembering things, it can also remember actions. The
 
 ### Remembering things
 
-There are two ways to remember things: 
-1. write the thing first, and then ask Leonardo to remember it as some **type**,
-2. write the **type** first, and give the thing to remember.
-
-Let's do it the first way:
+Let's remember what is my favorite color:
 
 ```
-circle
-  radius: 10
-  center: point
-    x: 10.2
-    y: 13.5
-remember as: my circle
+remember
+  it: my favorite color
+  gives: red
 ```
 
-Now, whenever we type ```my circle```, Leonardo will replace it with the thing remembered in its memory:
+Now, when we write:
 
 ```
-my circle
+my favorite color
+```
+
+Leonardo will give:
+
+```
+red
+```
+
+### Remembering actions
+
+To remember actions, instead of using ```gives``` we use ```does```:
+
+```
+remember
+  it: number increment
+  does: number plus: 1
+```
+
+Now:
+
+```
+15 increment
 ```
 
 will give:
 
 ```
-circle
-  radius: 10
-  center: point
-    x: 10.2
-    y: 13.5
+16
 ```
-
-Now, let's do the same the second way:
-
-```
-remember
-  it: my circle
-  gives: circle
-    radius: 10
-    center: point
-      x: 10.2
-      y: 13.5
-```
-
-### Remembering actions
-
-TODO
 
 ### Forgetting things
 
