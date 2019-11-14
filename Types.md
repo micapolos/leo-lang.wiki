@@ -27,5 +27,5 @@ choice
 ```
 action
   it: draw
-  gives: drawing
+  does: drawing
 ```
