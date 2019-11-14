@@ -226,12 +226,11 @@ You can also use alternative syntax for remembering things:
 ```
 remember
   it: my circle
-  gives: 
-    circle
-      radius: 10
-      center: point
-        x: 10.2
-        y: 13.5
+  gives: circle
+    radius: 10
+    center: point
+      x: 10.2
+      y: 13.5
 ```
 
 ### Forgetting things
