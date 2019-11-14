@@ -10,9 +10,9 @@ action
   does: the number plus: 1
 ```
 
-The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to do. To be precise, it is the **type** of things that the action can do. In this particular case, our action will work for any number followed by the ```increment``` verb.
+The word ```action``` means that we are defining an action. The thing after ```it``` contains the thing to do. To be precise, it is the **type** of things that the action can do. In our case, our action will work for any number followed by the ```increment``` verb.
 
-The thing after the ```does``` word is the recipe for the action. In our case, it'll take the number and add ```1``` to it.
+The thing after the ```does``` word is the recipe. In our case, it'll take the number and add ```1``` to it.
 
 ### Doing actions
 
