@@ -26,6 +26,6 @@ choice
 
 ```
 action
-  it: greet
-  does: say: "How are you?"
+  it: draw
+  does: give: drawing
 ```
