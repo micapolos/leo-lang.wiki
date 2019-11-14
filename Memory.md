@@ -1,6 +1,6 @@
-Leonardo has memory, which can be used to remember things. It can remember things by **type**. Whenever you type anything, Leonardo check whether it remembers anything which matches the **type** of the thing you just typed. If it does, it'll replace the thing you typed with the remembered thing.
+Leonardo has memory which remember things. It remembers things by **types**. As you write, Leonardo will check whether it remembers anything which matches the **type** of the thing you just wrote. If it does, it'll replace the thing you wrote with the remembered thing.
 
-Leonardo is not limited to remembering things, it can also remember actions. The difference is, that instead of replacing your thing with the thing from the memory, it'll **do** the remember action on your thing.
+Leonardo is not limited to remembering things, it can also remember actions. The difference is, that instead of replacing the things you write with things from the memory, it'll **do** the remembered actions.
 
 ### Remembering things
 
