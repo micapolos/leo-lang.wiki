@@ -1,15 +1,13 @@
-Leonardo has memory which remember things. It remembers things by **types**. As you write, Leonardo will check whether it remembers anything which matches the **type** of the thing you just wrote. If it does, it'll replace the thing you wrote with the remembered thing.
-
-Leonardo is not limited to remembering things, it can also remember actions. The difference is, that instead of replacing the things you write with things from the memory, it'll **do** the remembered actions.
+Leonardo has a memory which can remember things and actions by **types**. It works like a dictionary, where **types** are words, and **things** (or actions) are the definitions. Whenever you write a new thing, Leonardo will check that dictionary to look for a definition for the **type** of the thing you wrote. If it does, it'll **give** you the remembered thing, or will **do** the remembered action.
 
 ### Remembering things
 
-Let's remember what is my favorite color:
+Let's ask Leonardo to remember something:
 
 ```
 remember
   it: my favorite color
-  gives: red
+  is: red
 ```
 
 Now, when we write:
@@ -26,7 +24,7 @@ red
 
 ### Remembering actions
 
-To remember actions, instead of using ```gives``` we use ```does```:
+To remember actions, instead of using ```is``` we use ```does```:
 
 ```
 remember
