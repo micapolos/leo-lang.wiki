@@ -48,9 +48,7 @@ number
 plus: one
 ```
 
-First, we have ```15``` which is a number. Then, we have the ```increment``` verb. These two words match the description of our action, so we are good so far.
-
-Then comes the word ```the```. Leonardo will build the following structure:
+First, we have ```15``` which is a number. Then, we have the ```increment``` verb. Then comes the word ```the```, so Leonardo will give us the following:
 
 ```
 the
