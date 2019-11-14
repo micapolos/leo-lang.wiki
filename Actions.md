@@ -31,7 +31,7 @@ After we typed that, we should see the following result:
 16
 ```
 
-Let's dissect what actually happens there. Actions work by joining the thing to do with the recipe. In our case, it would be:
+Let's dissect what actually happens there. The way actions work, is they join the thing to do with the recipe, which in our case will be:
 
 ```
 15 increment
