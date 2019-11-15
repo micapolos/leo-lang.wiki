@@ -6,7 +6,7 @@ Let's ask Leonardo to remember something:
 
 ```
 remember
-  it: my favorite color
+  my favorite color
   is: red
 ```
 
@@ -26,7 +26,7 @@ Of course, like every human being, we can change our mind after some time. We ca
 
 ```
 remember
-  it: my favorite color
+  my favorite color
   is: blue
 ```
 
@@ -48,7 +48,7 @@ To remember actions, we use a word ```does```:
 
 ```
 remember
-  it: number increment
+  number increment
   does: the number plus: 1
 ```
 
