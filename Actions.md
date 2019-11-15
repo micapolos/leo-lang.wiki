@@ -6,7 +6,7 @@ Let's consider the following example:
 
 ```
 action
-  it: number increment
+  number increment
   does: the number plus: 1
 ```
 
@@ -20,7 +20,7 @@ After we described the action, we can actually **do** it. Use ```do``` word foll
 
 ```
 action
-  it: number increment
+  number increment
   does: plus: 1
 do: 15 increment
 ```
