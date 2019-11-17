@@ -4,4 +4,4 @@ Leonardo language consists of four basic concepts: **script**, **sentence**, **w
 - a **word** consists of one or more **letters**,
 - a letter is... just a letter as you know it. Note, that numbers are not letters.
 
-The [[Syntax]] page describes textual representation of the Leonardo language, which can be used to write Leonardo code.
+The [[Syntax]] page describes textual representation of the language, which is used to write Leonardo code.
