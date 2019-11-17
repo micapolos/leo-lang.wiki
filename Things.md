@@ -26,6 +26,25 @@ To give more freedom when describing things, you can also use adjectives and oth
 my big circle
 ```
 
+### Nothing
+
+```nothing``` is a special word in Leonardo, which does... nothing. You can write ```nothing``` any number of times, and it'll behave as you didn't write anything:
+
+```
+point
+  x: nothing 10.2 nothing
+  y: nothing nothing 13.5 nothing
+nothing
+```
+
+will give:
+
+```
+point
+  x: 10.2
+  y: 13.5
+```
+
 ### Deleting things
 
 You can delete anything you wrote using ```delete``` word like this:
