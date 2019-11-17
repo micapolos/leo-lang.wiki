@@ -83,5 +83,5 @@ numbers
   zero: 0
   positive: 10
   negative: -20
-  floating: 3.1415926 
+  dotted: 3.1415926 
 ```
