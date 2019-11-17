@@ -45,6 +45,19 @@ point
   y: 13.5
 ```
 
+### Comments
+
+You can use ```comment``` word to write anything that is important to you, but is of no importance to Leonardo.
+
+```
+comment: "a point in two-dimensional space"
+point
+  comment: first coordinate
+  x: 10.2
+  comment: second coordinate
+  y: 13.5
+```
+
 ### Deleting things
 
 You can delete anything you wrote using ```delete``` word like this:
