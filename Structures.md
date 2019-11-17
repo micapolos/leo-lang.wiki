@@ -1,16 +1,6 @@
-Things in Leonardo are described using nouns. The simplest thing is described by a single noun:
+The syntax of Leonardo makes it very easy to describe things which have some structure, and to perform operations on these structures.
 
-```
-zero
-```
-
-You can build more complex things like this:
-
-```
-point
-  x: 10.2
-  y: 13.5
-```
+For the purpose of this page, let's describe a little structure:
 
 ```
 circle
@@ -18,12 +8,6 @@ circle
   center: point
     x: 10.2
     y: 13.5
-```
-
-To give more freedom when describing things, you can also use adjectives and other natural language constructs:
-
-```
-my big circle
 ```
 
 ### Nothing
