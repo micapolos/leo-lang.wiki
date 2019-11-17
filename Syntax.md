@@ -1,89 +1,77 @@
-Leonardo syntax defines how to write scripts. In the simplest form, each sentence is written in a block of separate lines. The word which starts the sentence is written in the first line, and the following script is written in the next lines, indented by two spaces.
+Leonardo syntax defines how to write scripts. In the simplest form, each sentence is written using one or more lines, depending how it looks. The word which starts the sentence is written in the first line, and the following script is written in the next lines, indented by two spaces.
 
 Example:
 
 ```
-circle
-  radius
-    10
-  center
-    point
-      x
-        10.2
-      y
-        12.5
+toys
+  ball
+    color
+      red
+  first
+    doll
+      skin
+        color
+          pink
+      eyes
+        color
+          blue
+  second
+    doll
+      skin
+        color
+          pink
+      eyes
+        color
+          blue
 ```
 
+In the example above, the entire script consists of one sentence starting with word `toys`. The script after the `toys` word consists of three sentences, starting with words `balls`, `first` and `second` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence containing just the word `red`. The other two sentences contain similar structure.
 
-
-### Empty script
-
-Empty script contains no sentences. Since it's empty, it looks like this:
+Let's make another example:
 
 ```
+colors
+  red
+  green
+  blue
+  yellow
+  white
+  black
+numbers
+  three
+  five
+  seven
 ```
 
-### Single word script
+Here, we have a script which contains two sentences. The first sentence starts with the word `colors` and is followed by a script containing six single-word sentences. The second sentence starts with the word `numbers` and is followed by a script with three sentences.
 
-A script which contains a single sentence with a single word is written like this:
+### Single-line scripts
 
-```
-color
-```
-
-### Sentence
-
-A sentence which contains a word followed by another non-empty script can be written in two ways, depending on what the script looks like. If the script after the word is simple, in example if it contains just a single word or line, can be written in one line, with word separated from the script using colon and space:
-
-```
-color: red
-```
-
-```
-ball: color: red
-```
-
-If the script after the word is more complex, in example if it contains multiple sentences, it must be written in a new line using two spaces of indentation:
-
-```
-ball
-  color: red
-  size: large
-```
-
-### Complex scripts
-
-If the structure of the script is more deeper, it requires using more indentation:
+The example presented above may seem a little bit too verbose. Fortunately, the syntax of Leonardo defines a couple of improvements to reduce the number of lines. First, scripts which contain just one sentence can be collapsed into one line, where a word is separated from the following script with comma and space:
 
 ```
 toys
-  ball
-    color: red
-    size: large
-  doll
+  ball: color: red
+  first: doll
+    skin: color: pink
+    eyes: color: blue
+  second: doll
     skin: color: pink
     eyes: color: blue
 ```
 
 ### Single-word sentences
 
-In general, each sentence in a script is written in a separate line. However, if a script consists of single-word sentences, instead of writing them in separate lines:
+The second improvement can be used for scripts which contains single-line sentences, like in the second example described above. Such sentences can be written in a single line, with words separated by spaces:
 
 ```
-toys
-ball
-color
-```
-
-they can be written in just a single line, separating the words with spaces:
-
-```
-toys call color
+colors: red green blue yellow white black
+numbers: three five seven
 ```
 
 ### Special syntax
 
-For practical reasons, Leonardo defines additional syntax for text and numbers. 
+For practical reasons, Leonardo defines additional syntax for text and numbers.
 
 ```
 text: "Hello, world!"
@@ -91,5 +79,5 @@ numbers
   zero: 0
   positive: 10
   negative: -20
-  dotted: 3.1415926 
+  floating point: 3.1415926 
 ```
