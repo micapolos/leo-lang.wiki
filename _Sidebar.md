@@ -1,5 +1,5 @@
 * **[[Script]]**
 * **[[Things]]**
 * **[[Types]]**
-* **[[Actions]]**
 * **[[Memory]]**
+* **[[Actions]]**
