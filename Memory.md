@@ -1,4 +1,4 @@
-Leonardo has a memory which can remember things and actions. It works like a dictionary, but instead of words it uses **types**, and the definitions are **things** (or **actions**). Whenever you write a new thing, Leonardo will look into its memory to find a definition which matches the **type** of the thing you wrote. If it finds, it'll **give** you the remembered thing, or **do** the remembered action.
+Leonardo has a memory which is used to remember things and actions. It works like a dictionary, but instead of words it uses **types**, and the definitions are **things** (or **actions**). Whenever you write a new thing, Leonardo will look into its memory to find a definition which matches the **type** of the thing you wrote. If it finds, it'll **give** you the remembered thing, or **do** the remembered action.
 
 ### Remembering things
 
