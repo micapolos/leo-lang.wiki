@@ -65,7 +65,7 @@ For practical reasons, Leonardo defines additional syntax for text and numbers. 
 person
   name: "John Smith"
   age: 42
-  address: "42, Sesame Street"
+  children: "Susie" "Bruce" "Peter"
 ```
 
 ```
