@@ -20,7 +20,7 @@ toys
 
 In the example above, the entire script consists of one sentence starting with the word `toys`. The script after `toys` consists of two sentences, starting with words `balls` and `doll` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence with `red` word only. The same explanation applies to the remaining sentences in the script.
 
-Let's make another example:
+Let's look at another example:
 
 ```
 colors
@@ -40,7 +40,7 @@ Here, we have a script which contains two sentences. The first sentence starts w
 
 ### Single-line scripts
 
-The example presented above may seem a little bit too verbose. Fortunately, the syntax of Leonardo defines a couple of improvements to reduce the number of lines. First, scripts which contain just one sentence can be collapsed into one line, where a word is separated from the following script with comma and space:
+The examples presented above may seem a little bit too verbose. Leonardo syntax defines are a couple of additional rules which reduce the number of lines. First, scripts which contain just one sentence can be collapsed into one line, where a word is separated from the following script with comma and space:
 
 ```
 toys
