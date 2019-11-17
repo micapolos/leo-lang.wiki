@@ -61,12 +61,6 @@ circle
 center point x
 ```
 
-will also give:
-
-```
-x: 10.2
-```
-
 ### Building structures
 
 Using the same syntax, you can build larger structures from smaller structures. If you write a sentence with a word which is not a name of any sub-structure, you'll build a new structure containing the old one:
