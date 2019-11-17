@@ -59,7 +59,7 @@ colors: red green blue yellow white black
 numbers: three five seven
 ```
 
-### Special syntax
+### Text and numbers
 
 For practical reasons, Leonardo defines additional syntax for text and numbers. Examples:
 
