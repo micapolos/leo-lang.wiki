@@ -1,12 +1,28 @@
 Leonardo language defines how to communicate with Leonardo.
 
-The syntax of the Leonardo language consists of four basic concepts: **script**, **sentence**, **word** and **letter**, and can be described as follows:
+The language consists of four basic concepts: **script**, **sentence**, **word** and **letter**, and can be described as follows:
 - a **script** consists of **sentences** and may be empty (have no sentences),
 - a **sentence** is a **word** followed by another **script**,
 - a **word** consists of one or more **letters**,
 - a letter is... just a letter from any alphabet. Note, that numbers are not letters.
 
-The syntax of Leonardo defines how to write scripts. Let's define it by examples.
+Leonardo syntax defines how to write scripts. In the simplest form, each sentence is written in a block of separate lines. The word which starts the sentence is written in the first line, and the following script is written in the next lines, indented by two spaces.
+
+Example:
+
+```
+circle
+  radius
+    10
+  center
+    point
+      x
+        10.2
+      y
+        12.5
+```
+
+
 
 ### Empty script
 
