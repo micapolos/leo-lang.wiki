@@ -37,6 +37,11 @@ point
 delete
 ```
 
+will give:
+
+```
+```
+
 ### Replacing things
 
 If you want to replace the thing you write something else, you can write ```delete``` and then write the new thing. However, you can also write ```give``` word followed by the new thing.
