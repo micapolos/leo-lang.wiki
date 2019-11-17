@@ -79,5 +79,9 @@ For practical reasons, Leonardo defines additional syntax for text and numbers.
 
 ```
 text: "Hello, world!"
-numbers: 0 10 -20 1.5 3.1415926 
+numbers
+  zero: 0
+  positive: 10
+  negative: -20
+  floating: 3.1415926 
 ```
