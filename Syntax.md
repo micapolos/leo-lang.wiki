@@ -18,7 +18,7 @@ toys
         blue
 ```
 
-In the example above, the entire script consists of one sentence starting with word `toys`. The script after the `toys` word consists of two sentences, starting with words `balls`, `doll` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence containing just the word `red`. The other two sentences contain similar structure.
+In the example above, the entire script consists of one sentence starting with the word `toys`. The script after `toys` consists of two sentences, starting with words `balls` and `doll` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence with `red` word only. The same explanation applies to the remaining sentences in the script.
 
 Let's make another example:
 
