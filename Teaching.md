@@ -1,6 +1,6 @@
 ### Remembering things
 
-Leonardo can be taught to remember things. It works like a dictionary, where you can associate anything with anything.
+You can teach Leonardo to remember things. It works like a dictionary, where you can associate anything with anything.
 
 Let's ask Leonardo to remember something:
 
