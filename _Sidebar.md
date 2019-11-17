@@ -1,6 +1,6 @@
 * **[[Language]]**
 * **[[Syntax]]**
 * **[[Structures]]**
-* **[[Memory]]**
+* **[[Teaching]]**
 * **[[Types]]**
 * **[[Actions]]**
