@@ -37,6 +37,23 @@ point
 delete
 ```
 
+### Replacing things
+
+If you want to replace the thing you write something else, you can write ```delete``` and then write the new thing. However, you can also write ```give``` word followed by the new thing.
+
+```
+point
+  x: 10.2
+  y: 13.5
+give: something: else
+```
+
+will give:
+
+```
+something: else
+```
+
 ### Manipulating things
 
 Things form structures. To access anything which is part of some other thing, write its name in a separate line. Assume we have this:
@@ -175,32 +192,6 @@ will give:
 point
   x: 210.2
   y: 3.5
-```
-
-### Replacing things
-
-To replace what you've already typed with something completely different, use ```give``` word:
-
-```
-point
-  x: 10.2
-  y: 13.5
-give: something: else
-```
-
-will give:
-
-```
-something: else
-```
-
-If you want to delete everything, you can write:
-
-```
-point
-  x: 10.2
-  y: 13.5
-give: nothing
 ```
 
 ### Types
