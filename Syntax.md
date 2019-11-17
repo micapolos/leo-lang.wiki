@@ -7,25 +7,16 @@ toys
   ball
     color
       red
-  first
-    doll
-      skin
-        color
-          pink
-      eyes
-        color
-          blue
-  second
-    doll
-      skin
-        color
-          pink
-      eyes
-        color
-          blue
+  doll
+    skin
+      color
+        pink
+    eyes
+      color
+        blue
 ```
 
-In the example above, the entire script consists of one sentence starting with word `toys`. The script after the `toys` word consists of three sentences, starting with words `balls`, `first` and `second` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence containing just the word `red`. The other two sentences contain similar structure.
+In the example above, the entire script consists of one sentence starting with word `toys`. The script after the `toys` word consists of two sentences, starting with words `balls`, `doll` respectively. The sentence starting with `ball` is followed by the script containing one sentence starting with `color`, which in turn contains script with a sentence containing just the word `red`. The other two sentences contain similar structure.
 
 Let's make another example:
 
@@ -52,10 +43,7 @@ The example presented above may seem a little bit too verbose. Fortunately, the 
 ```
 toys
   ball: color: red
-  first: doll
-    skin: color: pink
-    eyes: color: blue
-  second: doll
+  doll
     skin: color: pink
     eyes: color: blue
 ```
