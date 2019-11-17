@@ -1,6 +1,6 @@
-The syntax of Leonardo makes it very easy to describe things which have a structure, and to perform operations on structures. For the purpose of this page, let's assume that structure is just a sentence, where the starting word describes the name of the structure, and the script following the word contains sentences with sub-structures.
+The syntax of Leonardo makes it very easy to describe structures and to perform operations on structures. For the purpose of this page, let's assume that structure is a sentence, where the starting word describes the name of the structure and the script following the word contains sentences with sub-structures.
 
-For the purpose of this page, let's describe a little structure:
+Let's describe a little structure:
 
 ```
 circle
@@ -12,7 +12,7 @@ circle
 
 ### Getting sub-structures
 
-To access a sub-structure, write a word containing its name:
+To access a sub-structure, write a sentence containing a word with its name:
 
 ```
 circle
@@ -31,7 +31,7 @@ center: point
   y: 13.5
 ```
 
-To access deeper structures, write their names in separate lines:
+To access deeper sub-structures, write separate sentence per each name:
 
 ```
 circle
@@ -50,7 +50,7 @@ will give:
 x: 10.2
 ```
 
-In fact, thanks to the special syntax for single-line sentences, you can access deeper structures in one line:
+In fact, thanks to the special syntax for single-word sentences, you can access deeper structures in one line:
 
 ```
 circle
@@ -69,7 +69,7 @@ x: 10.2
 
 ### Building structures
 
-Using the same syntax, you can build larger structures from smaller structures. If you write a word which is not a name of a sub-structure, you'll build a new structure containing the old one:
+Using the same syntax, you can build larger structures from smaller structures. If you write a sentence with a word which is not a name of any sub-structure, you'll build a new structure containing the old one:
 
 ```
 point
@@ -109,7 +109,7 @@ circle
     y: 13.5
 ```
 
-You can change several sub-structures in one go, on any depth level inside the structure:
+You can also change several sub-structures in one go, at any depth level:
 
 ```
 circle
@@ -134,7 +134,7 @@ circle
 
 ### Updating structures
 
-You can update sub-structures by doing actions on previous sub-structure. In this example, we'll do some math operations:
+It's possible to update a sub-structure by doing an action on it. In this example, we'll do some math:
 
 ```
 point
