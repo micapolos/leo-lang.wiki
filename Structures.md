@@ -12,7 +12,7 @@ circle
 
 ### Getting sub-structures
 
-To access a sub-structure, write a sentence containing a word with its name:
+To access sub-structure, write a sentence with its name:
 
 ```
 circle
@@ -31,7 +31,7 @@ center: point
   y: 13.5
 ```
 
-To access deeper sub-structures, write separate sentence per each name:
+To access deeper sub-structures, write their names as separate sentences:
 
 ```
 circle
@@ -50,7 +50,7 @@ will give:
 x: 10.2
 ```
 
-In fact, thanks to the special syntax for single-word sentences, you can access deeper structures in one line:
+Because Leonardo syntax allows collapsing single-word sentences into single line, you can write:
 
 ```
 circle
@@ -63,7 +63,7 @@ center point x
 
 ### Building structures
 
-Using the same syntax, you can build larger structures from smaller structures. If you write a sentence with a word which is not a name of any sub-structure, you'll build a new structure containing the old one:
+The same syntax can be used to build structure from sub-structures. If you write a sentence with a word which is not a name of any sub-structure, you'll get a new structure containing the sub-structures:
 
 ```
 point
