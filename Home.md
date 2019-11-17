@@ -1,8 +1,5 @@
-Leonardo is a general-purpose programming language.
-
-Features:
-* purely functional
-* strict evaluation
+Leonardo is a general-purpose functional programming language, featuring:
+* strict evaluation model
 * structural pattern matching
 * algebraic data types
 * minimal syntax
