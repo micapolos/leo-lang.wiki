@@ -1,7 +1,7 @@
 Leonardo language defines how to communicate with Leonardo.
 
-The syntax of the Leonardo language consists of three basic concepts: **scripts**, **sentences**, **words** and **letters**, and can be described as follows:
-- a **script** consists of **sentences**, and may be empty (have no sentences),
+The syntax of the Leonardo language consists of four basic concepts: **script**, **sentence**, **word** and **letter**, and can be described as follows:
+- a **script** consists of **sentences** and may be empty (have no sentences),
 - a **sentence** is a **word** followed by another **script**,
 - a **word** consists of one or more **letters**,
 - a letter is... just a letter from any alphabet. Note, that numbers are not letters.
