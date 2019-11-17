@@ -26,6 +26,6 @@ choice
 
 ```
 action
-  it: draw
-  does: give: drawing
+  draw
+  doing: drawing
 ```
