@@ -26,6 +26,17 @@ To give more freedom when describing things, you can also use adjectives and oth
 my big circle
 ```
 
+### Deleting things
+
+You can delete anything you wrote using ```delete``` word like this:
+
+```
+point
+  x: 10.2
+  y: 13.5
+delete
+```
+
 ### Manipulating things
 
 Things form structures. To access anything which is part of some other thing, write its name in a separate line. Assume we have this:
