@@ -40,7 +40,7 @@ Here, we have a script which contains two sentences. The first sentence starts w
 
 ### Single-line scripts
 
-The examples presented above may seem a little bit too verbose. Leonardo syntax defines a couple of additional rules which reduce the number of lines. First, scripts which contain just one sentence can be collapsed into one line, where a word is separated from the following script with comma and space:
+The examples presented above may seem a little bit too verbose. Leonardo syntax defines a couple of additional rules which reduce the number of lines to write. First, scripts which contain just one sentence can be collapsed into one line, where a word is separated from the following script with comma and space:
 
 ```
 toys
