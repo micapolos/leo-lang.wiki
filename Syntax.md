@@ -1,4 +1,4 @@
-Leonardo syntax describes the rules of text representation of the Leonardo language. 
+Leonardo syntax defines textual representation of the Leonardo language. 
 
 In the simplest form, each sentence is represented as one or more lines of text. The word which starts the sentence is written in the first line, and the following script is written in the next lines, indented by two spaces.
 
