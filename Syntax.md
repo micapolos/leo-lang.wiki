@@ -59,13 +59,19 @@ numbers: three five seven
 
 ### Special syntax
 
-For practical reasons, Leonardo defines additional syntax for text and numbers.
+For practical reasons, Leonardo defines additional syntax for text and numbers. Examples:
 
 ```
-text: "Hello, world!"
-numbers
-  zero: 0
-  positive: 10
-  negative: -20
-  floating point: 3.1415926 
+person
+  name: "John Doe"
+  age: 42
+  height: 178
+```
+
+```
+circle
+  radius: 2
+  center: point
+    x: 10.2
+    y: 13.5
 ```
