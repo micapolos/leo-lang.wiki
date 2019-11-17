@@ -1,4 +1,4 @@
-The syntax of Leonardo makes it very easy to describe structures and to perform operations on structures. For the purpose of this page, let's assume that a structure is a sentence, where the starting word describes the name of the structure and the script following the word contains sentences with sub-structures.
+The syntax of Leonardo makes it very easy to describe structures and to perform operations on them. For the purpose of this page, let's assume that a structure is a sentence, where the starting word describes the name of the structure and the script following the word contains sentences with sub-structures.
 
 Let's describe a little structure:
 
