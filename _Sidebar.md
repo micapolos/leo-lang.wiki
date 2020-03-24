@@ -4,4 +4,5 @@
 * **[[Teaching]]**
 * **[[Types]]**
 * **[[Actions]]**
+* **[[Recursion]]**
 * **[[Lazy evaluation]]**
