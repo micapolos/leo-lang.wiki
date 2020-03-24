@@ -1,4 +1,4 @@
-Use `recursively` and `recurse` words:
+Leonardo recognizes `recursively` and `recurse` words to implement recursion.
 
 ```
 "Please wait"
