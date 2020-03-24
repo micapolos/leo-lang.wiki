@@ -1,4 +1,6 @@
-### Creating lazy values
+### Lazy values
+
+Lazy value is not evaluated immediately, but only when needed.
 
 ```
 lazy
@@ -6,7 +8,7 @@ lazy
   plus: 2
 ```
 
-gives unevaluated (lazy) value:
+gives:
 
 ```
 lazy
@@ -15,8 +17,6 @@ lazy
 ```
 
 ### Evaluation
-
-Leonardo defers evaluation of lazy values until it's needed.
 
 ```
 lazy
