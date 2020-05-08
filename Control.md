@@ -1,20 +1,19 @@
-### `do` and `given`
+### `give`
 
-The script before the `do` keyword is bound as `given` inside the script after the `do` keyword.
+All sentences before the `give` keyword are available inside the script after the `give` keyword by their words.
 
 ```
-first: name: "John"
-last: name: "Wayne"
-do: full: name
-  given first name text
-  plus " "
-  plus: given last name text
+x 10
+y 20
+give
+  x.number
+  plus y.number
 ```
 
 gives:
 
 ```
-full: name: "John Wayne"
+30
 ```
 
 ### `recursively` and `recurse`
@@ -25,16 +24,16 @@ The script below calculates factorial of `6`, which is `1 * 2 * 3 * 4 * 5 * 6`.
 
 ```
 6
-recursively: do
-  given number
+recursively give
+  number
   equals: 1
   match
-    true: 1
-    false
-      given number
-      minus: 1
+    case true 1
+    case false
+      number
+      minus 1
       recurse
-      times: given number
+      times number
 ```
 
 gives:
