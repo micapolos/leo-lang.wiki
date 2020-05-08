@@ -5,15 +5,17 @@ Every thing in Leonardo has a **type**. A type can be thought as a set of allowe
 Simple choice:
 
 ```
-choice: zero one
+choice
+  case zero
+  case one
 ```
 
 Complex choice:
 
 ```
 choice
-  circle: radius
-  square: side
+  case circle radius
+  case square side
 ```
 
 Impossible choice (no options):
@@ -27,5 +29,5 @@ choice
 ```
 action
   draw
-  doing: drawing
+  doing drawing
 ```
