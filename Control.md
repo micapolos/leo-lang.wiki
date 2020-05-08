@@ -26,7 +26,7 @@ The script below calculates factorial of `6`, which is `1 * 2 * 3 * 4 * 5 * 6`.
 6
 recursively give
   number
-  equals: 1
+  equals 1
   match
     case true 1
     case false
