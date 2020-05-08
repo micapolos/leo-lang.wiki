@@ -40,23 +40,23 @@ Here, we have a script which contains two sentences. The first sentence starts w
 
 ### Single-line scripts
 
-The examples presented above may seem a little bit too verbose. Leonardo syntax defines a couple of additional rules which reduce the number of lines to write. First, sentences which start with a word followed by a script with one sentence can be collapsed into one line, with the word separated from the script using comma and space:
+The examples presented above may seem a little bit too verbose. Leonardo syntax defines a couple of additional rules which reduce the number of lines to write. First, sentences which start with a word followed by a script with one sentence can be collapsed into one line, with the word separated from the script using space:
 
 ```
 toys
-  ball: color: red
+  ball color red
   doll
-    skin: color: pink
-    eyes: color: blue
+    skin color pink
+    eyes color blue
 ```
 
 ### Single-word sentences
 
-There is another syntax rule which applies to scripts containing single-line sentences. Such sentences can be collapsed into single line, where words are separated by spaces:
+There is another syntax rule which applies to scripts containing single-line sentences. Such sentences can be collapsed into single line, where words are separated by dots:
 
 ```
-colors: red green blue yellow white black
-numbers: three five seven
+colors red.green.blue.yellow.white.black
+numbers three.five.seven
 ```
 
 ### Text and numbers
@@ -65,15 +65,15 @@ For practical reasons, Leonardo defines additional syntax for text and numbers. 
 
 ```
 person
-  name: "John Smith"
-  age: 42
-  children: "Susie" "Bruce" "Peter"
+  name "John Smith"
+  age 42
+  children "Susie"."Bruce"."Peter"
 ```
 
 ```
 circle
-  radius: 2
-  center: point
-    x: 10.2
-    y: 13.5
+  radius 2
+  center point
+    x 10.2
+    y 13.5
 ```
