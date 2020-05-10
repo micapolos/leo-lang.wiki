@@ -27,7 +27,11 @@
 
 ### <a name="grammar">Grammar</a>
 
-Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word contains non-empty sequence of letters, in example: "_zero_", "_plus_", "_print_". A sentence is either empty, or consists of a word with two sub-sentences: one of the left, and one on the right.
+Leonardo grammar consists of two terms: ***word*** and ***sentence***. 
+
+A _word_ contains non-empty sequence of _letters_, in example: "_zero_", "_plus_", "_print_".
+
+A _sentence_ is either empty, or consists of a _word_ with two sub-sentences: one of the left, and one on the right.
 
 Examples:
 * "": empty sentence,
