@@ -26,12 +26,12 @@ Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word co
 
 Examples:
 * "": empty sentence,
-* "_run_": a sentence consisting of a single word "_run_", without any sub-sentences,
-* "_minus three_": a sentence consisting of a word "_minus_" and a single sentence on the right: "_three_",
-* "_document, print_": a sentence consisting of a word "_print_" and a single sentence on the left: "_document_",
-* "_two, plus three_": a sentence consisting of a word "_plus_", and two sentences: "_two_" on the left and "_three_" on the right.
-* "_two, plus three, times four_": a sentence consisting of a word "_times_", and two sentences: "_two, plus tree_" on the left and "_four_" on the right.
-* "_two, plus: three, times four_": a sentence consisting of a word "_plus_", and two sentences: "_two_" on the left and "_three, times four_" on the right.
+* "_run_": a sentence consisting of a single word "_run_" without any sub-sentences,
+* "_minus three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
+* "_three, negate_": a sentence consisting of a word "_negate_" and a single sub-sentence on the left: "_three_",
+* "_two, plus three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
+* "_two, plus three, times four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus tree_" on the left and "_four_" on the right.
+* "_two, plus: three, times four_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three, times four_" on the right.
 
 ### <a name="syntax">Syntax</a>
 
