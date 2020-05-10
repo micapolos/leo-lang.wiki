@@ -118,7 +118,7 @@ will give `10`.
 
 ###### Javascript
 
-Trying to access non-existing field in Javascript results in `undefined`.
+Trying to access non-existing field in Javascript object results in `undefined`.
 
 ```
 { 
