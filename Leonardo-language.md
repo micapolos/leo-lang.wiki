@@ -93,7 +93,9 @@ All of these special syntax forms are just a syntactic sugar for sentences. It's
 
 The main realization of Leonardo is, that everything we deal with today can be described using words, so it should be possible to transform any syntax to words and sentences.
 
-### <a name="comments">Comments</a>
+### <a name="comments"/> Comments
+
+Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
 
 ```
 comment
