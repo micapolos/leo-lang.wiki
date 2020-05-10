@@ -2,6 +2,8 @@
 
 ###### Javascript
 
+Javascript has variable and constant declarations:
+
 ```
 var luckyNumber = 5;
 const helloString = "hello";
@@ -9,6 +11,8 @@ luckyNumber = luckyNumber + 2;
 ```
 
 ###### Leonardo
+
+Leonardo is purely-functional and declarations are immutable.
 
 ```
 lucky.number
