@@ -127,11 +127,9 @@ Trying to access non-existing field in Javascript object results in `undefined`.
 }.point
 ```
 
-will give `undefined`.
-
 ###### Leonardo
 
-Leonardo will build a new object with the content inside.
+Leonardo will build a new object containing single field with the given inside.
 
 ```
 x 10
