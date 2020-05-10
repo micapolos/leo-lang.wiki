@@ -119,7 +119,7 @@ will give `10`.
 
 ###### Javascript
 
-Trying to access non-existing field in Javascript results in `undefined`:
+Trying to access non-existing field in Javascript results in `undefined`, and accessing a field or `undefined` will throw an exception:
 
 ```
 { 
@@ -128,9 +128,20 @@ Trying to access non-existing field in Javascript results in `undefined`:
 }.point
 ```
 
+will give `undefined`.
+
+```
+{ 
+  x: 10,
+  y: 20,
+}.point.center
+```
+
+will throw an error.
+
 ###### Leonardo
 
-In Leonardo, it creates new object with a single field:
+Leonardo will build a new object:
 
 ```
 x 10
@@ -142,6 +153,20 @@ will give:
 
 ```
 point
+  x 10
+  y 20
+```
+
+```
+x 10
+y 20
+point.center
+```
+
+will give:
+
+```
+center point
   x 10
   y 20
 ```
