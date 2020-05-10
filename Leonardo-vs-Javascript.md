@@ -1,4 +1,20 @@
-### Comments
+### Table of Contents  
+* [Comments](#comments)
+* [Variables](#variables)
+* [Objects](#objects)
+  * [Field access](#field-access)
+  * [Simple objects](#simple-objects)
+  * [Object content](#content)
+  * [Booleans](#booleans)
+  * [Lists](#lists)
+* [Conditionals](#conditionals)
+* [Local definitions](#local-definitions)
+* [Functions](#functions)
+* [Quoting](#quoting)
+* [Testing](#testing)
+* [Dictionaries](#dictionaries)
+
+### <a name="comments">Comments</a>
 
 ###### Javascript
 
@@ -23,6 +39,8 @@ comment
   this is a comment
   spanning multiple lines
 ```
+
+<a name="variables"/>
 
 ### Variables
 
@@ -192,11 +210,59 @@ x 10
 y 20
 ```
 
-### Booleans
+#### <a name="booleans"/> Booleans
 
 ###### Leonardo
 
 Boolean values in Leonardo are represented as `boolean false` and `boolean true` objects. They can also be written as `true.boolean` and `false.boolean`.
+
+#### <a name="lists"/> Lists
+
+Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
+
+###### Javascript
+
+```
+[10, 20, 30]
+```
+
+###### Leonardo
+
+```
+list
+  item 10
+  item 20
+  item 30
+```
+
+The syntax above is syntactic sugar for:
+
+```
+list link
+  previous list link
+    previous list link
+      previous list empty
+      last 10
+    last 20
+  last 30
+```
+
+It means that accessing list content can be done as follows:
+
+```
+list
+  item 10
+  item 20
+  item 30
+link.previous.list
+link.last.number
+```
+
+will give:
+
+```
+20
+```
 
 ### Conditionals
 
@@ -256,7 +322,7 @@ match
 
 will give `100`.
 
-### Local definitions
+### <a name="local-definitions"/> Local definitions
 
 ###### Javascript
 
@@ -288,7 +354,7 @@ will give:
 "John Doe"
 ```
 
-### Function declaration
+### <a name="functions"/> Functions
 
 ###### Javascript
 
@@ -391,55 +457,7 @@ function
 take "hello"
 ```
 
-### Lists
-
-Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
-
-###### Javascript
-
-```
-[10, 20, 30]
-```
-
-###### Leonardo
-
-```
-list
-  item 10
-  item 20
-  item 30
-```
-
-The syntax above is syntactic sugar for:
-
-```
-list link
-  previous list link
-    previous list link
-      previous list empty
-      last 10
-    last 20
-  last 30
-```
-
-It means that accessing list content can be done as follows:
-
-```
-list
-  item 10
-  item 20
-  item 30
-link.previous.list
-link.last.number
-```
-
-will give:
-
-```
-20
-```
-
-### Quoting and evaluation
+### <a name="quoting"/> Quoting
 
 ###### Javascript
 
@@ -491,7 +509,7 @@ code.evaluate
 
 will give `11`.
 
-### Testing
+### <a name="testing"/> Testing
 
 ###### Javascript
 
@@ -512,7 +530,7 @@ test
   gives "hello!"
 ```
 
-### Modules (or dictionaries)
+### <a name="dictionaries"/> Dictionaries (aka modules)
 
 ###### Javascript
 
