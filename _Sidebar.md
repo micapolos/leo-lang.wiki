@@ -6,4 +6,4 @@
 * **[[Actions]]**
 * **[[Control]]**
 * **[[Lazy evaluation]]**
-* **[[Leonardo vs Java]]**
+* **[[Leonardo vs Javascript]]**
