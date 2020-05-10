@@ -131,7 +131,7 @@ will give `undefined`.
 
 ###### Leonardo
 
-Leonardo will build a new object:
+Leonardo will build a new object with the content inside.
 
 ```
 x 10
@@ -146,6 +146,23 @@ point
   x 10
   y 20
 ```
+
+To access the content of an object, use `content` keyword:
+
+```
+point
+  x 10
+  y 20
+content
+```
+
+will give:
+
+```
+x 10
+y 20
+```
+
 
 ###### Javascript
 
