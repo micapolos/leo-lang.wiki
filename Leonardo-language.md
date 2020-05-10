@@ -172,9 +172,7 @@ With the definitions above:
 
 ### <a name="structures"/> Structures
 
-Structure is represented with a sentence without a left sub-sentence. The starting word is the name of the structure, and the right sub-sentence contains the content of the structure: its fields.
-
-Example: `circle` containing `radius` and `center` fields.
+_Structures_ are represented by prefix sentences (sentences without a left sub-sentence). The starting word serves as the _name_ of the structure, and the right sub-sentence is a _content_ of a structure: a list of its _fields_.
 
 ```
 circle
@@ -183,6 +181,8 @@ circle
     x 10
     y 20
 ```
+
+The structure above is a `circle`, with `radius` and `center` fields. `center` is a `point`, which contains `x` and `y` numbers as its coordinates.
 
 #### <a name="structure-content"/> Structure content
 
