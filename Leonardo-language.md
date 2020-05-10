@@ -48,12 +48,12 @@ In its basic form, each sentence is written in a separate line, and sub-sentence
 
 ```
 two
+minus
+  five
 plus
   three
   times
     four
-minus
-  five
 negate
 inverse
 print
@@ -63,14 +63,14 @@ send
 ```
 
 To make it a bit more practical, Leonardo defines additional syntax rules:
-* using _space_ instead of indentation if the sub-script has single sentence,
-* using _dot_ to connect single-word sentences,
-* using _colon_ and _comma_ for single-line sentences.
+* using _space_ instead of indentation for single-sentence sub-scripts,
+* using _colon_ and _comma_ for single-line sentences,
+* using _dot_ to connect single-word sentences.
 
 ```
 two
-plus: three, times four
 minus five
+plus: three, times four
 negate.inverse.print
 send to everyone
 ```
@@ -82,22 +82,6 @@ person
   name "John"
   age 25
 ```
-
-and a special syntax for lists:
-
-```
-list
-  - apple
-  - orange
-  - banana
-```
-
-or in a single line:
-
-```
-[ apple, banana, orange ]
-```
-
 ### <a name="comments"/> Comments
 
 Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
