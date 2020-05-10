@@ -318,11 +318,11 @@ will give `100`.
 
 ### <a name="control-blocks"/> Control blocks
 
-Leonardo provides control blocks, which allows executing a given program on a given data.
+Leonardo provides several control blocks, which allows executing a given program on a given data.
 
 #### <a name="one-time-execution"/> One time execution
 
-`give` word takes the data on the left, and executes the program on the right with locally defined fields.
+`give` word takes the data on the left, and executes the program on the right where each data field is locally bound by its name.
 
 ```
 first name "John"
@@ -339,7 +339,7 @@ will give:
 "John Doe"
 ```
 
-To better understand the concept of local definitions, the above program is equivalent to:
+To better understand the concept of local bindings, the above program is equivalent to:
 
 ```
 first
@@ -355,7 +355,7 @@ plus last.name.text
 
 #### <a name="repetition"/> Repetition
 
-The program below will print numbers from 1 to 1000 on the console, and at the end give the "done" text.
+To repeat execution of a program on a given data, use `give` word in combination with `repeating`. The program below will print numbers from `1` to `1000` on the console, and evaluate to `"done"` at the end. The `repeat` word repeats the execution of the program with the new data.
 
 ```
 1
@@ -370,11 +370,12 @@ give repeating
       repeat
 ```
 
-Repeating can be used only if `repeat` is the last operation in the program. It's said that `repeat` must be in the tail position, hence it's called tail recursion. Repetition does not use additional space on the execution stack.
+Repeating can be used only if `repeat` is the last operation in the program. It's said that `repeat` must be in the tail position, hence it's called a tail recursion. Repetition does not use additional space on the execution stack; the only thing it consumes is time.
 
 #### <a name="recursion"/> Recursion
 
-If it's not possible to use `repeat` in the tail-position, we can use recursion, which does not have this limitation. However, it uses additional space on the execution stack, proportional to the depth of the recursion.
+If it's not possible to use `repeat` in a tail position, we can use recursion which does not have this limitation. 
+However, recursion uses additional space on the execution stack, proportional to the number of repetitions.
 
 The previous program could potentially be written using recursion:
 
@@ -391,9 +392,7 @@ give recursing
       recurse
 ```
 
-However, depending on the runtime environment, it may run out of memory on the stack and crash.
-
-TODO: Add example where recursion is necessary.
+However, instead of being executed in constant memory, it'll use 1000 "pieces" of memory before it ends.
 
 ### <a name="functions"/> Functions
 
