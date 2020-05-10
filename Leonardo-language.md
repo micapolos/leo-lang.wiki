@@ -351,7 +351,7 @@ will give `boolean false`.
 
 ### <a name="field-matching"/> Field matching
 
-`match` word can be used to match on field names.
+`match` word can be used to match on structure field names and execute different program for different structures.
 
 #### Boolean matching
 
@@ -359,22 +359,37 @@ will give `boolean false`.
 3
 equals 4
 match
-  true "ok"
-  false "not ok"
+  true "equal"
+  false "not equal"
 ```
 
-will give `"not ok"`.
+will give `"not equal"`. Explanation: the `equals` formula gives `boolean false`, `match` will match any structure which contains single `false` field, and will select "equals" program.
 
 #### List matching
 
 ```
-my.list
+empty.list
 match
-  empty "my list is empty"
-  previous.last "my list is not empty"
+  empty "list is empty"
+  previous.last
+    previous.list
+    append
+      last.number
+      plus 1
 ```
 
-The `previous.last` combination matches a structure with two fields: `previous` and `last`.
+will match `empty` field, and will give `"list is empty"`, and:
+
+```
+list
+  - 10
+  - 20
+match
+  empty "list is empty"
+  previous.last "list is not empty"
+```
+
+will match `previous` and `last` fields and will give `"list is not empty"`.
 
 #### General matching
 
@@ -392,9 +407,7 @@ match
     divided by 2
 ```
 
-will give `200`.
-
-And in the following example:
+will give `200`, and:
 
 ```
 shape triangle
