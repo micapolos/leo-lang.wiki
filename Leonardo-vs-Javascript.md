@@ -394,3 +394,68 @@ code.evaluate
 ```
 
 will give `11`.
+
+### Testing
+
+###### Javascript
+
+Java script does not provide built-in support for testing.
+
+###### Leonardo
+
+Testing in Leonardo can be done immediately after the tested code
+
+```
+any.text.exclaim
+gives
+  exclaim.text
+  plus "!"
+
+test
+  "hello".exclaim
+  gives "hello!"
+```
+
+### Modules (or dictionaries)
+
+###### Javascript
+
+TODO: Javascript modules.
+
+###### Leonardo
+
+In Leonardo, a `dictionary` serves as a module: it provides definitions. In Leonardo, dictionary can be defined inside the code. The dictionary below contains two definitions: one constant and one function.
+
+```
+dictionary
+  exclamation.text
+  is "!"
+
+  any.text.exclaim
+  gives
+    exclaim.text
+    plus exclamation.text
+```
+
+Dictionary is a normal object, which can be assigned to a variable:
+
+```
+exclamation.dictionary
+is dictionary
+  exclamation.text
+  is "!"
+
+  any.text.exclaim
+  gives
+    exclaim.text
+    plus exclamation.text
+```
+
+It can be imported into the current program, and then used:
+
+```
+exclamation.dictionary.import
+"hello".exclaim
+```
+
+will give `"hello!"`.
