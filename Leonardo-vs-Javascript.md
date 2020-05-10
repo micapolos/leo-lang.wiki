@@ -192,6 +192,38 @@ x 10
 y 20
 ```
 
+### Local definitions
+
+###### Javascript
+
+```
+with ({
+  first: { name: "John" },
+  last: { name: "Doe" }
+}) {
+  first.name + " " + last.name
+}
+```
+
+will give `John Doe`.
+
+###### Leonardo
+
+```
+first name "John"
+last name "Doe"
+give
+  first.name.text
+  plus " "
+  plus last.name.text
+```
+
+will give:
+
+```
+"John Doe"
+```
+
 ### Function declaration
 
 ###### Javascript
