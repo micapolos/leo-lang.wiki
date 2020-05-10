@@ -224,15 +224,29 @@ will give:
 "John Doe"
 ```
 
-### Pattern matching
+### Conditionals
 
 ###### Javascript
 
-Javascript does not provide a syntax to do pattern matching on objects.
+Javascript provides conditional `?` expression which can be used to select one of two expressions, based on the boolean value.
 
 ###### Leonardo
 
-Leonardo can pattern match on everything. The `match` keyword can be used to match on a single-field objects.
+Leonardo provides `match` keyword, which can be used to match on field name.
+
+It can be used to match on boolean value:
+
+```
+3
+equals 4
+match
+  true "ok"
+  false "not ok"
+```
+
+will give `"not ok"`.
+
+But it can be used to match on a field of any single-field object. In the example below, the `shape` object contains single `rectangle` field, which can be matched on:
 
 ```
 shape rectangle
@@ -249,6 +263,8 @@ match
 ```
 
 will give `200`.
+
+And in the following example:
 
 ```
 shape triangle
