@@ -149,7 +149,7 @@ point
 
 ###### Javascript
 
-Accessing anything inside `undefined` will throw an error.
+Accessing anything inside `undefined` will throw an error:
 
 ```
 { 
@@ -158,11 +158,9 @@ Accessing anything inside `undefined` will throw an error.
 }.point.center
 ```
 
-will throw an error.
-
 ###### Leonardo 
 
-Leonardo will always create a new object:
+Leonardo provides more symmetry, and it will create a new object instead.
 
 ```
 x 10
