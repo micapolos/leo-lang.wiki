@@ -331,7 +331,7 @@ will give `11`.
 
 ###### Leonardo
 
-Leonardo is homoiconic, which means that it uses the same syntax for code and for data. Quoting is like putting a code inside a string:
+Leonardo is homoiconic, which means that it uses the same syntax for code and data. Quoting is like putting a piece of code into a string.
 
 ```
 quote
