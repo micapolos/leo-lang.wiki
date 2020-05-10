@@ -116,13 +116,14 @@ The first thing Leonardo does when executing a program is "normalization", which
 The following sentences:
 
 ```
-zero.negate
+zero
+negate
+
+my.document.print
 
 x 10
 y 20
-point
-
-my.document.print
+point.center
 ``` 
 
 will be converted to:
@@ -130,13 +131,12 @@ will be converted to:
 ```
 negate zero
 
-point
+print document my
+
+center point
   x 10
   y 20
-
-print document my
 ```
-
 ### Definitions
 
 Definitions are the way to "teach" Leonardo new things.
