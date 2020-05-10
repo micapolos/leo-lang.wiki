@@ -10,7 +10,10 @@
   * [Booleans](#booleans)
   * [Lists](#lists)
 * [Conditionals](#conditionals)
-* [Local definitions](#local-definitions)
+* [Control blocks](#control-blocks)
+  * [One time execution](#one-time-execution)
+  * [Repetition](#repetition)
+  * [Recursion](#recursion)
 * [Functions](#functions)
   * [Definition](#function-definition)
   * [Parameters](#function-parameters)
@@ -313,9 +316,13 @@ match
 
 will give `100`.
 
-### <a name="local-definitions"/> Local definitions
+### <a name="control-blocks"/> Control blocks
 
-`give` word takes the fields on the left, and binds them as local definitions inside the program on the right.
+Leonardo provides control blocks, which allows executing a given program on a given data.
+
+#### <a name="one-time-execution"/> One time execution
+
+`give` word takes the data on the left, and executes the program on the right with locally defined fields.
 
 ```
 first name "John"
@@ -331,6 +338,62 @@ will give:
 ```
 "John Doe"
 ```
+
+To better understand the concept of local definitions, the above program is equivalent to:
+
+```
+first
+is first name "John"
+
+second
+is second name "Doe"
+
+first.name.text
+plus " "
+plus last.name.text
+```
+
+#### <a name="repetition"/> Repetition
+
+The program below will print numbers from 1 to 1000 on the console, and at the end give the "done" text.
+
+```
+1
+give repeating
+  number.printed
+  equals 1000
+  match
+    true "done"
+    false
+      number
+      plus 1
+      repeat
+```
+
+Repeating can be used only if `repeat` is the last operation in the program. It's said that `repeat` must be in the tail position, hence it's called tail recursion. Repetition does not use additional space on the execution stack.
+
+#### <a name="recursion"/> Recursion
+
+If it's not possible to use `repeat` in the tail-position, we can use recursion, which does not have this limitation. However, it uses additional space on the execution stack, proportional to the depth of the recursion.
+
+The previous program could potentially be written using recursion:
+
+```
+1
+give recursing
+  number.printed
+  equals 1000
+  match
+    true "done"
+    false
+      number
+      plus 1
+      recurse
+```
+
+However, depending on the runtime environment, it may run out of memory on the stack and crash.
+
+TODO: Add example where recursion is necessary.
 
 ### <a name="functions"/> Functions
 
