@@ -65,7 +65,7 @@ send
     everyone
 ```
 
-Leonardo defines few additional syntax rules which makes a little bit more practical. You can use _space_ instead of indentation if the right sub-sentence is simple, and _dot_ to connect single-word sentences:
+Leonardo defines additional syntax rules which makes it a little bit more practical. You can use _space_ instead of indentation if the right sub-sentence is simple, and _dot_ to connect single-word sentences:
 
 ```
 two
@@ -77,7 +77,7 @@ negate.inverse.print
 send to everyone
 ```
 
-There's a special syntax for numbers and text literals:
+There's a special syntax for number and text literals:
 
 ```
 person
@@ -95,7 +95,7 @@ list
   - banana
 ```
 
-It's important to understand, that all of these syntax extensions are just a syntactic sugar over sentences. Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words.
+It's important to understand, that all of these syntax rules are just a syntactic "sugar" for sentences. Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words.
 
 The main realization of Leonardo is, that everything we deal with can be described using words, so it should be possible to transform any syntax to words and sentences.
 
@@ -116,7 +116,7 @@ plus 2
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is "normalization", which converts all postfix sentences to prefix sentences. Infix sentences remain unchanged. The idea behind this conversion is, that there is no semantic difference between "_zero, negate_" and "_negate: zero_" sentences.
+The first thing Leonardo does when executing a program is "normalization", which is a conversion from postfix sentences to prefix sentences. The idea behind this conversion is, that there is no semantic difference between "_zero, negate_" and "_negate: zero_" sentences.
 
 In example, the sentences below:
 
@@ -153,13 +153,22 @@ is 5
 hello.text
 is "hello"
 
+unlucky.number
+is
+  lucky.number
+  plus 10
+
 lucky.number
 is
   lucky.number
   plus 2
 ```
 
-With the definitions above, `lucky.number` will give `7` and `hello.text` will give `"hello"`.
+With the definitions above:
+
+* `hello.text` will give `"hello"`,
+* `unlucky.number` will give `15` (because it was defined before `lucky.number` was re-defined), 
+* `lucky.number` will give `7` (because it was redefined based on the previous definition).
 
 ### <a name="structures"/> Structures
 
