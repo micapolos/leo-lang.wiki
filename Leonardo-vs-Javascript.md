@@ -114,9 +114,11 @@ const extendedArray = [...myArray, 40]
 
 Functional operations:
 
+```
 [10, 20, 30]
   .map(number => number + 1)
   .reduce((reduced, next) => reduced + next, 0)
+```
 
 ##### Leonardo
 
