@@ -186,6 +186,14 @@ Boolean values in Leonardo are represented as `boolean false` and `boolean true`
 
 #### <a name="lists"/> Lists
 
+Empty list:
+
+```
+empty.list
+```
+
+Non-empty list:
+
 ```
 list
   - 10
@@ -199,7 +207,7 @@ The syntax above is syntactic sugar for:
 list
   previous list
     previous list
-      previous list empty
+      previous empty.list
       last 10
     last 20
   last 30
