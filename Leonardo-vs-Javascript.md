@@ -320,7 +320,7 @@ Javascript let's you put a piece of code inside a string:
 const code = "x + 1"
 ```
 
-and then evaluate it respecting current definitions:
+and then evaluate it using current definitions:
 
 ```
 const x = 10
