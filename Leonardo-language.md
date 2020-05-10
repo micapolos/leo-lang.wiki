@@ -89,7 +89,7 @@ list
   - banana
 ```
 
-All of these special syntax forms are just a syntactic sugar for sentences. It's worth mentioning, that Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words, etc...
+All of these special syntax forms are just a syntactic sugar for sentences. It's worth mentioning, that Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words, etc... In the end, everything we deal with can be described using words.
 
 ### <a name="comments">Comments</a>
 
