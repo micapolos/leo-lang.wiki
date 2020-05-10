@@ -60,7 +60,7 @@ minus
 negate
 inverse
 print
-sent
+send
   to
     everyone
 ```
