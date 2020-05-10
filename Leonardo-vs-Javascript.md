@@ -134,3 +134,18 @@ list link
   last 30
 ```
 
+It means that accessing list content can be done as follows:
+
+```
+list
+  item 10
+  item 20
+  item 30
+previous.list.last.number
+```
+
+will give:
+
+```
+20
+```
