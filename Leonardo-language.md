@@ -32,15 +32,15 @@ Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word co
 Examples:
 * "": empty sentence,
 * "_run_": a sentence consisting of a single word "_run_" without any sub-sentences,
-* "_minus three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
+* "_minus: three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
 * "_three, negate_": a sentence consisting of a word "_negate_" and a single sub-sentence on the left: "_three_",
-* "_two, plus three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
-* "_two, plus three, times four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus tree_" on the left and "_four_" on the right.
-* "_two, plus: three, times four_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three, times four_" on the right.
+* "_two, plus: three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
+* "_two, plus: three, times: four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus: tree_" on the left and "_four_" on the right.
+* "_two, plus: three, times: four_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three, times: four_" on the right.
 
 ### <a name="syntax">Syntax</a>
 
-The natural notation based on words and punctuation signs stops being functional pretty quickly. For this purpose, Leonardo defines a syntax based on indentation. In the basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
+Leonardo defines a syntax based on indentation. In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
 
 Example:
 
@@ -60,7 +60,7 @@ sent
     everyone
 ```
 
-There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the sub-sentence on the right is simple, and _dot_ to connect sentences which contain just a single word.
+Leonardo defines few additional syntax rules which makes a little bit more practical. You can use _space_ instead of indentation if the right sub-sentence is simple, and _dot_ to connect single-word sentences:
 
 ```
 two
@@ -72,7 +72,7 @@ negate.inverse.print
 send to everyone
 ```
 
-There's a special syntax for numbers and texts:
+There's a special syntax for numbers and text literals:
 
 ```
 person
@@ -81,7 +81,7 @@ person
   age 25
 ```
 
-And a special syntax for lists:
+and a special syntax for lists:
 
 ```
 list
@@ -90,9 +90,9 @@ list
   - banana
 ```
 
-All of these special syntax forms are just a syntactic sugar for sentences. It's worth mentioning, that Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words.
+It's important to understand, that all of these syntax extensions are just a syntactic sugar over sentences. Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words.
 
-The main realization of Leonardo is, that everything we deal with today can be described using words, so it should be possible to transform any syntax to words and sentences.
+The main realization of Leonardo is, that everything we deal with can be described using words, so it should be possible to transform any syntax to words and sentences.
 
 ### <a name="comments"/> Comments
 
@@ -111,9 +111,9 @@ plus 2
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is "normalization", which is conversion from postfix to prefix notation.
+The first thing Leonardo does when executing a program is "normalization", which converts all postfix sentences to prefix sentences. Infix sentences remain unchanged. The idea behind this conversion is, that there is no semantic difference between "_zero, negate_" and "_negate: zero_" sentences.
 
-The following sentences:
+In example, the sentences below:
 
 ```
 zero
