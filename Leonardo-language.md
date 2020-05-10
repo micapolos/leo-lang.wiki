@@ -79,9 +79,10 @@ person
 And a special syntax for lists:
 
 ```
-- apple
-- orange
-- banana
+list
+  - apple
+  - orange
+  - banana
 ```
 
 ### <a name="comments">Comments</a>
