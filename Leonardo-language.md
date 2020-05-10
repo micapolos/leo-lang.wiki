@@ -114,15 +114,9 @@ is
 
 ### <a name="structures"/> Structures
 
-```
-circle
-  radius 10
-  center point
-    x 10
-    y 20
-```
+Structure is represented with a sentence without a left sub-sentence. The starting word is the name of the structure, and the right sub-sentence contains the content of the structure: its fields.
 
-#### <a name="field-access"/> Field access
+Example: `circle` containing `radius` and `center` fields.
 
 ```
 circle
@@ -130,50 +124,11 @@ circle
   center point
     x 10
     y 20
-radius.center.point.x.number
-```
-
-will give `10`.
-
-#### <a name="simple-structures"/> Simple structures
-
-###### Javascript
-
-Leonardo will build a new object containing single field with the given inside.
-
-```
-x 10
-y 20
-point
-```
-
-will give:
-
-```
-point
-  x 10
-  y 20
-```
-
-The same rule applied twice:
-
-```
-x 10
-y 20
-point.center
-```
-
-will give:
-
-```
-center point
-  x 10
-  y 20
 ```
 
 #### <a name="structure-content"/> Structure content
 
-The `content` keyword can be used to access the content of a single-field object:
+The `content` keyword can be used to access the content of a structure:
 
 ```
 point
@@ -189,9 +144,77 @@ x 10
 y 20
 ```
 
+#### <a name="field-access"/> Field access
+
+Structure fields can be accessed by its name:
+
+```
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+center
+```
+
+will give:
+
+```
+center point
+  x 10
+  y 20
+```
+
+Accessing deeper fields can be done using dot-notation:
+
+```
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+radius.center.point.x.number
+```
+
+will give `10`.
+
+#### <a name="simple-structures"/> Building simple structures
+
+Structures can be built in reverse order: content first followed by structure name.
+
+```
+x 10
+y 20
+point
+```
+
+will give:
+
+```
+point
+  x 10
+  y 20
+```
+
+Dot notation can also be used:
+
+```
+x 10
+y 20
+point.center
+```
+
+will give:
+
+```
+center point
+  x 10
+  y 20
+```
+
 #### <a name="booleans"/> Booleans
 
-Boolean values in Leonardo are represented as `boolean false` and `boolean true` objects. They can also be written as `true.boolean` and `false.boolean`.
+Boolean values in Leonardo are represented as `boolean false` and `boolean true` structures. They are usually written using dot-notation as: `true.boolean` and `false.boolean`.
 
 #### <a name="lists"/> Lists
 
@@ -210,7 +233,7 @@ list
   - 30
 ```
 
-The syntax above is syntactic sugar for:
+The syntax above is syntactic sugar for singly-linked list:
 
 ```
 list
@@ -222,7 +245,7 @@ list
   last 30
 ```
 
-It means that accessing list content can be done as follows:
+Accessing list items can be done as follows:
 
 ```
 list
@@ -241,9 +264,7 @@ will give:
 
 ### Conditionals
 
-Leonardo provides `match` keyword, which can be used to match on field names.
-
-It can be used to match on boolean value:
+Leonardo provides `match` keyword, which can be used to match on structure names.
 
 ```
 3
@@ -253,9 +274,9 @@ match
   false "not ok"
 ```
 
-will give `"not ok"`. Note, that boolean in Leonardo is represented either as `boolean false` or `boolean true` object.
+will give `"not ok"`.
 
-But it can be used to match on a field of any single-field object. In the example below, the `shape` object contains single `rectangle` field, which can be matched on:
+In the example below, the `shape` object contains single `rectangle` field, which can be matched on:
 
 ```
 shape rectangle
@@ -292,6 +313,8 @@ match
 will give `100`.
 
 ### <a name="local-definitions"/> Local definitions
+
+`give` word takes the fields on the left, and binds them as local definitions inside the program on the right.
 
 ```
 first name "John"
