@@ -540,6 +540,28 @@ test
   gives "hello!"
 ```
 
+In case of failure, the test will stop the execution of the program immediately and report an error:
+
+```
+any.text.exclaim
+gives
+  exclaim.text
+  plus "?"
+
+test
+  "hello".exclaim
+  gives "hello!"
+```
+
+will stop the execution and report the following error:
+
+```
+test error
+  it "hello".exclaim
+  gave "hello?"
+  should give "hello!"
+```
+
 ### <a name="dictionaries"/> Dictionaries (aka modules)
 
 ###### Javascript
