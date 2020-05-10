@@ -80,7 +80,7 @@ is
     y 20
 ```
 
-### Field access
+#### Field access
 
 ###### Javascript
 
@@ -93,6 +93,20 @@ circle.center.point.x
 ```
 circle.center.point.x
 ```
+
+#### Building objects
+
+###### Javascript
+
+```
+const shape = {
+  shape: circle
+}
+```
+
+###### Leonardo
+
+circle.shape
 
 ### Function declaration
 
