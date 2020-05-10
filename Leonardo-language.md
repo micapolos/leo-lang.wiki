@@ -321,18 +321,30 @@ will give:
 
 ### <a name="equality"/> Equality
 
-All objects in Leonardo can be compared using structural equality.
+All objects in Leonardo can be compared using structural equality. All of these:
 
 ```
 2
 equals 2
+
+point
+  x 10
+  y 20
+equals point
+  x 10
+  y 20
 ```
 
-will give `boolean true`, and:
+will give `boolean true`, and all of these:
 
 ```
 2
-equals banana
+equals 3
+
+2
+equals point
+  x 10
+  y 20
 ```
 
 will give `boolean false`.
