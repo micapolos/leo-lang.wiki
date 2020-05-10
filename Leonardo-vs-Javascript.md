@@ -1,4 +1,6 @@
 ### Table of Contents  
+* [Grammar](#grammar)
+* [Syntax](#syntax)
 * [Comments](#comments)
 * [Variables](#variables)
 * [Objects](#objects)
@@ -17,6 +19,22 @@
 * [Quoting](#quoting)
 * [Testing](#testing)
 * [Dictionaries](#dictionaries)
+
+### <a name="grammar">Grammar</a>
+
+The entire grammar of Leonardo consists only of two objects: *word* and *sentence*. A word contains non-empty sequence of letters, in example: _zero_, _plus_, _print_. A sentence may be empty, or consist of two sentences and a word in a middle.
+
+Examples:
+* _two, plus three_: a sentence consisting of a word _plus_, and two sentences: _two_ on the left and _three_ on the right.
+* _minus three_: a sentence consisting of a word _minus_ and a single sentence on the right: _three_.
+* _document, print_: a sentence consisting of a word _print_ and a single sentence on the left: _document_.
+* _run_: a sentence consisting of a single word _run_.
+
+Another example:
+
+### <a name="syntax">Syntax</a>
+
+The syntax of Leonardo is designed to be minimalistic, yet functional.
 
 ### <a name="comments">Comments</a>
 
