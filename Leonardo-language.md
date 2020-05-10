@@ -2,6 +2,7 @@
 * [Grammar](#grammar)
 * [Syntax](#syntax)
 * [Comments](#comments)
+* [Normalization](#normalization)
 * [Definitions](#definitions)
 * [Structures](#structures)
   * [Field access](#field-access)
@@ -107,6 +108,34 @@ plus 2
 ```
 
 <a name="definitions"/>
+
+### <a name="normalization"/> Normalization
+
+The first thing Leonardo does when executing a program is "normalization", which is conversion from postfix to prefix notation.
+
+The following sentences:
+
+```
+zero.negate
+
+x 10
+y 20
+point
+
+my.document.print
+``` 
+
+will be converted to:
+
+```
+negate zero
+
+point
+  x 10
+  y 20
+
+print document my
+```
 
 ### Definitions
 
