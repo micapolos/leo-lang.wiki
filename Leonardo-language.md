@@ -182,25 +182,23 @@ y 20
 
 #### <a name="booleans"/> Booleans
 
-###### Leonardo
-
 Boolean values in Leonardo are represented as `boolean false` and `boolean true` objects. They can also be written as `true.boolean` and `false.boolean`.
 
 #### <a name="lists"/> Lists
 
 ```
 list
-  item 10
-  item 20
-  item 30
+  - 10
+  - 20
+  - 30
 ```
 
 The syntax above is syntactic sugar for:
 
 ```
-list link
-  previous list link
-    previous list link
+list
+  previous list
+    previous list
       previous list empty
       last 10
     last 20
@@ -211,11 +209,11 @@ It means that accessing list content can be done as follows:
 
 ```
 list
-  item 10
-  item 20
-  item 30
-link.previous.list
-link.last.number
+  - 10
+  - 20
+  - 30
+previous.list
+last.number
 ```
 
 will give:
