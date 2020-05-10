@@ -1,19 +1,29 @@
-### Constants
+### Variable declaration
 
 ###### Java
 
 ```
-String text = "Hello, world!"
+Number luckyNumber = 5;
+String helloString = "hello";
+luckyNumber = 7;
 ```
 
 ###### Leonardo
 
+Leonardo uses `text` notation for strings, and `number` for decimal numbers.
+
 ```
-text
-is "Hello, world!"
+lucky.number
+is 5
+
+hello.text
+is "hello"
+
+lucky.number
+is 7
 ```
 
-### Functions
+### Method declaration
 
 ###### Java
 
@@ -27,18 +37,15 @@ class StringUtils {
 }
 ```
 
+and invocation:
+
+```
+StringUtils.exclaim("hello")
+```
+
 ###### Leonardo
 
-In Leonardo, there are no classes:
-
-```
-exclaim text any
-gives
-  exclaim.text 
-  plus "!"
-```
-
-or using prefix notation (recommended):
+In Leonardo, there are no classes. Functions are defined using pattern matching, where `any` matches anything.
 
 ```
 any.text.exclaim
@@ -47,17 +54,40 @@ gives
   plus "!"
 ```
 
-###### Invocation
-
-### Java
-
-```
-StringUtils.exclaim("Hello")
-```
-
-### Leonardo
+and invocation:
 
 ```
 "Hello".exclaim
 ```
 
+###### Functions
+
+### Java
+
+```
+Function<String, String> stringExclaimFunction = (string) -> string + "!";
+```
+
+and invocation:
+
+```
+stringExclaimFunction.apply("hello");
+```
+
+### Leonardo
+
+```
+exclaim.function
+is function
+  any.text.exclaim
+  gives
+    exclaim.text
+    plus "!"
+```
+
+and invocation:
+
+```
+exlaim.function
+take "hello"
+```
