@@ -491,20 +491,23 @@ Repetition will take place only if the `repeating` program ends with `repeat`. I
 Recursion is like repetition, but it allows repeating from any place in the program, not only from the end.
 
 ```
-6
+10
 give recursing
   number
-  equals 1
+  is less than 2
   match
-    true 1
+    true number
     false
       number
-      minus 1
+      minus 2
       recurse
-      times number
+      plus
+        number
+        minus 1
+        recurse
 ```
 
-will calculate a factorial of `6` (`1 * 2 * 3 * 4 * 5 * 6`).
+will calculate _10-th_ Fibonacci number, which is `55`.
 
 ### <a name="functions"/> Functions
 
