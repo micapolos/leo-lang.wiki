@@ -17,6 +17,7 @@
   * [Application](#function-application)
   * [Expression](#function-expression)
 * [Quoting](#quoting)
+* [Macros](#macros)
 * [Testing](#testing)
 * [Dictionaries](#dictionaries)
 
@@ -424,6 +425,10 @@ code.evaluate
 ```
 
 will give `21`.
+
+### <a name="Macros"/> Macros
+
+TBD
 
 ### <a name="testing"/> Testing
 
