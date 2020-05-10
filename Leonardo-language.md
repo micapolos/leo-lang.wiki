@@ -99,9 +99,9 @@ plus 2
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is "normalization", which is a conversion from postfix sentences to prefix sentences. The idea behind this conversion is, that there is no semantic difference between "_zero, negate_" and "_negate: zero_" sentences.
+The first thing Leonardo does when executing a program is script "normalization", which is a conversion to a prefix notation. The idea behind this is to make prefix and postfix notation equivalent. So, `red.color` will be normalized as `color red`.
 
-In example, the sentences below:
+More normalization examples:
 
 ```
 zero
@@ -125,9 +125,10 @@ center point
   x 10
   y 20
 ```
+
 ### Definitions
 
-Definitions are the way to "teach" Leonardo new things.
+Definitions are the way to "teach" Leonardo new things. `is` is used to define a constant, and `gives` is used to define a function.
 
 ```
 lucky.number
@@ -145,17 +146,21 @@ lucky.number
 is
   lucky.number
   plus 2
+
+any.number.increment
+gives: number, plus 1
 ```
 
 With the definitions above:
 
 * `hello.text` will give `"hello"`,
 * `unlucky.number` will give `15` (because it was defined before `lucky.number` was re-defined), 
-* `lucky.number` will give `7` (because it was redefined based on the previous definition).
+* `lucky.number` will give `7` (because it was redefined based on the previous definition),
+* `10.increment` will give `11`.
 
 ### <a name="structures"/> Structures
 
-_Structures_ are represented by prefix sentences (sentences without a left sub-sentence). The starting word serves as the _name_ of the structure, and the right sub-sentence is a _content_ of a structure: a list of its _fields_.
+_Structure_ is represented as a sentence. The starting word is its _name_ and the following sub-script is its _content_, where each sentence is a _field_.
 
 ```
 circle
@@ -165,11 +170,11 @@ circle
     y 20
 ```
 
-The structure above is a `circle`, with `radius` and `center` fields. `radius` is number `10`, and `center` is a `point`, which contains `x` and `y` coordinates.
+The structure above is a `circle`, with `radius` and `center` fields. `radius` is a structure with number `10`, and `center` is a structure with a `point`, which contains `x` and `y` fields.
 
 #### <a name="structure-content"/> Structure content
 
-The `content` keyword can be used to access the content of a structure:
+`content` word is used to access the content of a structure:
 
 ```
 point
@@ -221,7 +226,7 @@ will give `10`.
 
 #### <a name="simple-structures"/> Building structures
 
-Because of normalization, structures can be built using both prefix and postfix notation.
+Because of normalization, structures can be created using both prefix and postfix notation.
 
 ```
 x 10
@@ -266,10 +271,7 @@ Empty list can be written as `list empty` or `empty.list`.
 Non-empty list:
 
 ```
-list
-  - 10
-  - 20
-  - 30
+list: 10, 20, 30
 ```
 
 The above syntax is a syntactic sugar for:
@@ -287,10 +289,7 @@ list
 Accessing list items can be done as follows:
 
 ```
-list
-  - 10
-  - 20
-  - 30
+list: 10, 20, 30
 previous.list
 last.number
 ```
@@ -306,8 +305,7 @@ will give:
 All objects in Leonardo can be compared using structural equality. All of these:
 
 ```
-2
-equals 2
+2.equals 2
 
 point
   x 10
@@ -320,11 +318,9 @@ equals point
 will give `boolean true`, and all of these:
 
 ```
-2
-equals 3
+2.equals 3
 
-2
-equals point
+2.equals point
   x 10
   y 20
 ```
