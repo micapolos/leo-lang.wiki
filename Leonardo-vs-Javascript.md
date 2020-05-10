@@ -107,8 +107,6 @@ take "hello"
 
 Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
 
-#### Literals
-
 ###### Javascript
 
 ```
@@ -124,42 +122,15 @@ list
   item 30
 ```
 
-#### Appending
-
-###### Javascript
+The syntax above is syntactic sugar for:
 
 ```
-[...[10, 20, 30], 40]
+list link
+  previous list link
+    previous list link
+      previous list empty
+      last 10
+    last 20
+  last 30
 ```
 
-###### Leonardo
-
-```
-list
-  item 10
-  item 20
-  item 30
-append 40
-```
-
-#### Mapping
-
-###### Javascript
-
-```
-[10, 20, 30].map(number => number + 1)
-```
-
-###### Leonardo
-
-```
-list
-  item 10
-  item 20
-  item 30
-map function
-  any.number
-  gives
-    number
-    plus 1
-```
