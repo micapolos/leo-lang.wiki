@@ -31,7 +31,7 @@ Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word co
 
 Examples:
 * "": empty sentence,
-* "_run_": a sentence consisting of a single word "_run_" without any sub-sentences,
+* "_zero_": a sentence consisting of a single word "_run_" without any sub-sentences,
 * "_minus: three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
 * "_three, negate_": a sentence consisting of a word "_negate_" and a single sub-sentence on the left: "_three_",
 * "_two, plus: three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
