@@ -88,8 +88,8 @@ or using lambda notation:
 
 ```
 const stringExclaimFunction = string => string + "!";
-
 ```
+
 Invocation:
 
 ```
@@ -97,6 +97,8 @@ stringExclaimFunction("hello");
 ```
 
 ##### Leonardo
+
+Leonardo does not have lambda notation:
 
 ```
 exclaim.function
