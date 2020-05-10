@@ -100,6 +100,8 @@ circle
 }.circle.radius.center.point.x
 ```
 
+will give `10`.
+
 ###### Leonardo
 
 ```
@@ -111,14 +113,37 @@ circle
 radius.center.point.x.number
 ```
 
-#### Building objects
+will give `10`.
+
+#### Single-field objects
 
 ###### Javascript
 
+Trying to access non-existing field in Javascript results in `undefined`:
+
 ```
-const shape = {
-  shape: circle
-}
+{ 
+  x: 10,
+  y: 20,
+}.point
+```
+
+###### Leonardo
+
+In Leonardo, it creates new object with a single field:
+
+```
+x 10
+y 20
+point
+```
+
+will give:
+
+```
+point
+  x 10
+  y 20
 ```
 
 ###### Leonardo
