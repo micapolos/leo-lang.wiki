@@ -193,9 +193,6 @@ will give:
 x 10
 y 20
 ```
-###### Leonardo
-
-circle.shape
 
 ### Function declaration
 
@@ -226,6 +223,29 @@ any.text.exclaim
 gives
   exclaim.text
   plus "!"
+```
+
+#### Multi-parameter functions
+
+###### Javascript
+
+```
+String.prototype.wrap = function(leftString, rightString) { 
+  return leftString + this + rightString;
+}
+```
+
+###### Leonardo
+
+```
+any.text
+wrap
+  left any.text
+  right any.text
+gives
+  wrap.left.text
+  plus text
+  plus wrap.right.text
 ```
 
 ### Function application
