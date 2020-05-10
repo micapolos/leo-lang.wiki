@@ -22,7 +22,7 @@
 
 ### <a name="grammar">Grammar</a>
 
-The entire grammar of Leonardo consists only of two entities: ***word*** and ***sentence***. A word contains non-empty sequence of letters, in example: "_zero_", "_plus_", "_print_". A sentence is either empty, or consists of a word with two sub-sentences: one of the left, and one on the right.
+Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word contains non-empty sequence of letters, in example: "_zero_", "_plus_", "_print_". A sentence is either empty, or consists of a word with two sub-sentences: one of the left, and one on the right.
 
 Examples:
 * "": empty sentence,
