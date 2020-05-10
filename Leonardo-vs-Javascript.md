@@ -224,6 +224,48 @@ will give:
 "John Doe"
 ```
 
+### Pattern matching
+
+###### Javascript
+
+Javascript does not provide a syntax to do pattern matching on objects.
+
+###### Leonardo
+
+Leonardo can pattern match on everything. The `match` keyword can be used to match on a single-field objects.
+
+```
+shape rectangle
+  base 20
+  height 10
+match
+  rectangle
+    rectangle.base.number
+    times rectangle.height.number
+  triangle
+    triangle.base.number
+    times triangle.height.number
+    divided by 2
+```
+
+will give `200`.
+
+```
+shape triangle
+  base 20
+  height 10
+match
+  rectangle
+    rectangle.base.number
+    times rectangle.height.number
+  triangle
+    triangle.base.number
+    times triangle.height.number
+    divided by 2
+```
+
+will give `100`.
+
 ### Function declaration
 
 ###### Javascript
