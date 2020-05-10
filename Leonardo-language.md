@@ -82,8 +82,7 @@ There's a special syntax for number and text literals:
 
 ```
 person
-  first name "John"
-  last name "Doe"
+  name "John"
   age 25
 ```
 
