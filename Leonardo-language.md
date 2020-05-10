@@ -182,7 +182,7 @@ circle
     y 20
 ```
 
-The structure above is a `circle`, with `radius` and `center` fields. `center` is a `point`, which contains `x` and `y` numbers as its coordinates.
+The structure above is a `circle`, with `radius` and `center` fields. `radius` is number `10`, and `center` is a `point`, which contains `x` and `y` coordinates.
 
 #### <a name="structure-content"/> Structure content
 
