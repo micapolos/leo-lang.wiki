@@ -99,8 +99,10 @@ Comments has no meaning to Leonardo. They only provide additional information to
 
 ```
 comment
-  this is a comment
-  spanning multiple lines
+  the program below
+  should give 4
+2
+plus 2
 ```
 
 <a name="variables"/>
