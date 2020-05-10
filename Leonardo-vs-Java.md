@@ -1,6 +1,6 @@
 ### Variable declaration
 
-###### Java
+##### Java
 
 ```
 Number luckyNumber = 5;
@@ -8,7 +8,7 @@ String helloString = "hello";
 luckyNumber = luckyNumber + 2;
 ```
 
-###### Leonardo
+##### Leonardo
 
 Leonardo uses `text` notation for strings, and `number` for decimal numbers.
 
@@ -27,7 +27,7 @@ is
 
 ### Method declaration
 
-###### Java
+##### Java
 
 In Java, methods must be defined inside a class.
 
@@ -45,7 +45,7 @@ and invocation:
 StringUtils.exclaim("hello")
 ```
 
-###### Leonardo
+##### Leonardo
 
 In Leonardo, there are no classes. Functions are defined using pattern matching, where `any` matches anything.
 
@@ -62,9 +62,9 @@ and invocation:
 "Hello".exclaim
 ```
 
-###### Functions
+### Functions
 
-### Java
+##### Java
 
 ```
 Function<String, String> stringExclaimFunction = (string) -> string + "!";
@@ -76,7 +76,7 @@ and invocation:
 stringExclaimFunction.apply("hello");
 ```
 
-### Leonardo
+##### Leonardo
 
 ```
 exclaim.function
