@@ -24,15 +24,6 @@ comment
   spanning multiple lines
 ```
 
-Leonardo uses the same syntax for code and for data, so you can put any code inside comments:
-
-```
-comment
-  2
-  plus 3
-  times 5
-```
-
 ### Variables
 
 ###### Javascript
@@ -318,3 +309,55 @@ will give:
 ```
 20
 ```
+
+### Quoting and evaluation
+
+###### Javascript
+
+Javascript let's you put a piece of code inside a string:
+
+```
+const code = "x + 1"
+```
+
+and then evaluate it respecting current definitions:
+
+```
+const x = 10
+eval(code)
+```
+
+will give `11`.
+
+###### Leonardo
+
+Leonardo is homoiconic, which means that it uses the same syntax for code and for data. Quoting is like putting a code inside a string:
+
+```
+quote
+  x
+  plus 1
+```
+
+will give:
+
+```
+x
+plus 1
+```
+
+It can be later evaluated:
+
+```
+code
+is
+  x
+  plus 1
+
+x
+is 10
+
+code.evaluate
+```
+
+will give `11`.
