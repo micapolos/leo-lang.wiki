@@ -10,7 +10,8 @@
 or
 
 ```
-/* This is a comment
+/* 
+ * This is a comment
  * spanning multiple lines
  */
 ```
