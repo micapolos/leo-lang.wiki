@@ -147,25 +147,6 @@ point
   y 20
 ```
 
-#### Object content
-
-The `content` keyword can be used to access the content of a single-field object:
-
-```
-point
-  x 10
-  y 20
-content
-```
-
-will give:
-
-```
-x 10
-y 20
-```
-
-
 ###### Javascript
 
 Accessing anything inside `undefined` will throw an error.
@@ -197,6 +178,23 @@ center point
   y 20
 ```
 
+#### Object content
+
+The `content` keyword can be used to access the content of a single-field object:
+
+```
+point
+  x 10
+  y 20
+content
+```
+
+will give:
+
+```
+x 10
+y 20
+```
 ###### Leonardo
 
 circle.shape
