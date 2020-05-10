@@ -2,7 +2,7 @@
 * [Grammar](#grammar)
 * [Syntax](#syntax)
 * [Comments](#comments)
-* [Variables](#variables)
+* [Definitions](#definitions)
 * [Structures](#structures)
   * [Field access](#field-access)
   * [Simple structures](#simple-structures)
@@ -101,15 +101,16 @@ Comments has no meaning to Leonardo. They only provide additional information to
 comment
   the program below
   should give 4
+
 2
 plus 2
 ```
 
-<a name="variables"/>
+<a name="definitions"/>
 
-### Variables
+### Definitions
 
-All declarations in Leonardo are immutable. Expressions in Leonardo can only use previously defined declarations. Variable assignment can be "simulated" by re-declaring a variable.
+Definitions are the way to "teach" Leonardo new things.
 
 ```
 lucky.number
@@ -123,6 +124,8 @@ is
   lucky.number
   plus 2
 ```
+
+With the definitions above, `lucky.number` will give `7` and `hello.text` will give `"hello"`.
 
 ### <a name="structures"/> Structures
 
