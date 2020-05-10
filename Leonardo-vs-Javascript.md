@@ -30,11 +30,48 @@ Examples:
 * "_document, print_": a sentence consisting of a word "_print_" and a single sentence on the left: "_document_".
 * "_run_": a sentence consisting of a single word "_run_".
 
-Another example:
+Sentences may be deeply nested, and the natural notation using words and punctuation stops being functional pretty quickly. For this purpose, Leonardo defines a syntax which allows representing arbitrary complex sentences.
 
 ### <a name="syntax">Syntax</a>
 
-The syntax of Leonardo is designed to be minimalistic, yet functional.
+Leonardo syntax is based on indentation. In the basic form, every sentence is written in a separate line (or multiple lines), followed by word, followed by a sentence indented by two spaces.
+
+```
+two
+plus
+  three
+  times
+    four
+minus
+  five
+negate
+inverse
+print
+sent
+  to
+    everyone
+```
+
+There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the right-hand-side sentence is simple, and _dot_ for sentences which consists of single word only.
+
+```
+two
+plus
+  three
+  times four
+minus five
+negate.inverse.print
+send to everyone
+```
+
+In additional to that, there's a special syntax for number and text:
+
+person
+  first name "John"
+  last name "Doe"
+  age 25
+
+#####
 
 ### <a name="comments">Comments</a>
 
