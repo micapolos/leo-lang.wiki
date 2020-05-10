@@ -103,7 +103,23 @@ plus 2
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is script "normalization", which is a conversion to a prefix notation. The idea behind this is to make prefix and postfix notation equivalent. So, `red.color` will be normalized as `color red`.
+The first thing Leonardo does when executing a program is script "normalization", which is a conversion to a prefix notation. The idea behind this is to make prefix and postfix notation equivalent. 
+
+As a result, `red.color` will be normalized to `color red`, and:
+
+```
+x 10
+y 20
+point.center
+```
+
+will be normalized to:
+
+```
+center point
+  x 10
+  y 20
+```
 
 ### Definitions
 
