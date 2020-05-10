@@ -129,7 +129,7 @@ gives: number, plus 1
 With the definitions above:
 
 * `hello.text` will give `"hello"`,
-* `lucky.number` will give `7` (because it was redefined based on the previous definition),
+* `lucky.number` will give `7` (because it was re-defined while it was `5`),
 * `unlucky.number` will give `15` (because it was defined while `lucky.number` was `5`), 
 * `10.increment` will give `11`.
 
