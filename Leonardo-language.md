@@ -67,13 +67,22 @@ negate.inverse.print
 send to everyone
 ```
 
-Additionally, there's a special syntax for numbers and texts:
+There's a special syntax for numbers and texts:
 
 ```
 person
   first name "John"
   last name "Doe"
   age 25
+```
+
+And a special syntax for lists:
+
+```
+list
+  - apple
+  - orange
+  - banana
 ```
 
 ### <a name="comments">Comments</a>
