@@ -16,13 +16,21 @@ or
  */
 ```
 
-
 ###### Leonardo
 
 ```
 comment
   this is a comment
   spanning multiple lines
+```
+
+Leonardo uses the same syntax for code and for data, so you can put any code inside comments:
+
+```
+comment
+  2
+  plus 3
+  times 5
 ```
 
 ### Variables
