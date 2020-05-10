@@ -10,7 +10,7 @@
   * [Building structures](#simple-structures)
   * [Booleans](#booleans)
   * [Lists](#lists)
-* [Conditionals](#conditionals)
+  * [Field matching](#field-matching)
 * [Control blocks](#control-blocks)
   * [One time execution](#one-time-execution)
   * [Repetition](#repetition)
@@ -318,7 +318,7 @@ will give:
 20
 ```
 
-### Conditionals
+### <a name="field-matching"/> Field matching
 
 Leonardo provides `match` keyword, which can be used to match on field names.
 
@@ -340,8 +340,10 @@ will give `"not ok"`.
 my.list
 match
   empty "my list is empty"
-  else "my list is not empty"
+  previous.last "my list is not empty"
 ```
+
+The `previous.last` combination matches a structure with two fields: `previous` and `last`.
 
 #### General matching
 
