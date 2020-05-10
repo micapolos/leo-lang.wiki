@@ -10,6 +10,10 @@
 * [Conditionals](#conditionals)
 * [Local definitions](#local-definitions)
 * [Functions](#functions)
+  * [Definition](#function-definition)
+  * [Parameters](#function-parameters)
+  * [Application](#function-application)
+  * [Expression](#function-expression)
 * [Quoting](#quoting)
 * [Testing](#testing)
 * [Dictionaries](#dictionaries)
@@ -356,6 +360,8 @@ will give:
 
 ### <a name="functions"/> Functions
 
+#### <a name="function-definition"/> Function definition
+
 ###### Javascript
 
 Functions can be defined on a prototype:
@@ -366,7 +372,7 @@ String.prototype.exclaim = function() {
 }
 ```
 
-or standalone:
+or as standalone:
 
 ```
 function stringExclaim(string) {
@@ -376,7 +382,7 @@ function stringExclaim(string) {
 
 ###### Leonardo
 
-Functions are defined using pattern matching, where `any` stands for anything.
+Functions are defined using pattern matching. To define a function, write a pattern followed by `gives` containing the program to execute. Inside the pattern, `any` keyword matches any object.
 
 ```
 any.text.exclaim
@@ -385,9 +391,11 @@ gives
   plus "!"
 ```
 
-#### Functions with many parameters
+#### <a name="function-parameters"/> Functions parameters
 
 ###### Javascript
+
+A function in Javascript can take any number of named parameters:
 
 ```
 String.prototype.wrap = function(leftString, rightString) { 
@@ -396,6 +404,8 @@ String.prototype.wrap = function(leftString, rightString) {
 ```
 
 ###### Leonardo
+
+Patterns can be used for single- and multi- parameter functions:
 
 ```
 any.text
@@ -408,7 +418,7 @@ gives
   plus wrap.right.text
 ```
 
-### Function application
+#### <a name="function-application"/> Function application
 
 ###### Javascript 
 
@@ -428,7 +438,7 @@ stringExclaim("hello")
 "Hello".exclaim
 ```
 
-### Function (lambda) expressions
+#### <a name="function-expression"/> Function expression (aka lambda)
 
 ###### Javascript
 
