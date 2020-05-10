@@ -523,11 +523,11 @@ will give `11`.
 
 ###### Javascript
 
-Java script does not provide built-in support for testing.
+Java script does not provide built-in support for testing. Usually, tests are written in separate files and executed separately from the actual code.
 
 ###### Leonardo
 
-Testing in Leonardo can be done immediately after the tested code
+Tests are written directly after the code to be tested.
 
 ```
 any.text.exclaim
