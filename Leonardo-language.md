@@ -55,7 +55,7 @@ sent
     everyone
 ```
 
-There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the sub-sentence on the right is simple, and _dot_ to connect sentences which contain just the word.
+There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the sub-sentence on the right is simple, and _dot_ to connect sentences which contain just a single word.
 
 ```
 two
@@ -67,7 +67,7 @@ negate.inverse.print
 send to everyone
 ```
 
-Additionally, there's a special syntax for number and text:
+Additionally, there's a special syntax for numbers and texts:
 
 person
   first name "John"
