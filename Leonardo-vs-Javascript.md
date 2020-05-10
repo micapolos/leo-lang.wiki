@@ -59,12 +59,14 @@ is
 ###### Javascript
 
 ```
-const circle = {
-  radius: 10,
-  center: {
-    point: {
-      x: 10,
-      y: 20,
+{ 
+  circle: {
+    radius: 10,
+    center: {
+      point: {
+        x: 10,
+        y: 20
+      }
     }
   }
 }
@@ -74,7 +76,6 @@ const circle = {
 
 ```
 circle
-is
   radius 10
   center point
     x 10
@@ -86,13 +87,28 @@ is
 ###### Javascript
 
 ```
-circle.center.point.x
+{ 
+  circle: {
+    radius: 10,
+    center: {
+      point: {
+        x: 10,
+        y: 20
+      }
+    }
+  }
+}.circle.radius.center.point.x
 ```
 
 ###### Leonardo
 
 ```
-circle.center.point.x
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+radius.center.point.x.number
 ```
 
 #### Building objects
