@@ -13,7 +13,7 @@
   * [Equality](#equality)
   * [Field matching](#field-matching)
 * [Control blocks](#control-blocks)
-  * [One time execution](#one-time-execution)
+  * [One time execution](#single-execution)
   * [Repetition](#repetition)
   * [Recursion](#recursion)
 * [Functions](#functions)
@@ -407,44 +407,36 @@ will give `100`.
 
 ### <a name="control-blocks"/> Control blocks
 
-`give` word allows executing a given program with a given sentence.
+`give` executes a program with a given data. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are bound as definitions inside the program.
 
-#### <a name="one-time-execution"/> One time execution
-
-`give` word takes the sentence on the left, and executes the program on the right where each data field is locally bound by their name.
+#### <a name="single-execution"/> Single execution
 
 ```
-first name "John"
-last name "Doe"
+x 10
+y 20
 give
-  first.name.text
-  plus " "
-  plus last.name.text
+  x.number
+  plus y.number
 ```
 
-will give:
-
-```
-"John Doe"
-```
+will give `30`.
 
 To better understand the concept of local bindings, the above program is equivalent to:
 
 ```
-first
-is first name "John"
+x
+is x 10
 
-second
-is second name "Doe"
+y
+is y 20
 
-first.name.text
-plus " "
-plus last.name.text
+x.number
+plus y.number
 ```
 
 #### <a name="repetition"/> Repetition
 
-To repeat execution of a program, use `give` word in combination with `repeating` word. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end. The `repeat` word will repeat the execution of the program with a new sentence.
+To repeat execution of a program, use `give` in combination in `repeating` and `repeat`. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end. The `repeat` word will repeat the execution of the program with a new sentence.
 
 ```
 1
@@ -459,11 +451,11 @@ give repeating
       repeat
 ```
 
-Repetition will take place only if the `repeating` program ends with `repeat`. In the above example, if the number is equal to `1000`, the `repeating` program will give `"done"`, and the `give` program will not repeat. If the number is different than `1000` though, the `repeating` program will give `repeat` with a number increased by `1`, so the `give` program will repeat.
+Repetition will take place if the `repeating` program returns `repeat`. In the above example, if the number is equal to `1000`, the `repeating` program will give `"done"`, and the `give` program will not repeat. If the number is different than `1000` though, the `repeating` program will give `repeat` with a number increased by `1`, so the `give` program will repeat.
 
 #### <a name="recursion"/> Recursion
 
-Recursion is like repetition, but it allows repeating from any place in the program, not only from the end.
+Recursion is like repetition, but it allows recursing from any place in the program, not just from the end.
 
 ```
 10
@@ -482,7 +474,7 @@ give recursing
         recurse
 ```
 
-will calculate _10-th_ Fibonacci number, which is `55`.
+The above program will calculate _10-th_ Fibonacci number, which is `55`.
 
 Note: this is not the most efficient way to calculate Fibonacci number.
 
