@@ -147,7 +147,9 @@ point
   y 20
 ```
 
-To access the content of an object, use `content` keyword:
+#### Object content
+
+The `content` keyword can be used to access the content of a single-field object:
 
 ```
 point
