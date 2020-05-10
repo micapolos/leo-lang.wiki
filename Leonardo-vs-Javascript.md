@@ -1,3 +1,29 @@
+### Comments
+
+###### Javascript
+
+```
+// This is a comment
+// spanning multiple lines
+```
+
+or
+
+```
+/* This is a comment
+ * spanning multiple lines
+ */
+```
+
+
+###### Leonardo
+
+```
+comment
+  this is a comment
+  spanning multiple lines
+```
+
 ### Variables
 
 ###### Javascript
