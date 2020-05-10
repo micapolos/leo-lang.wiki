@@ -6,8 +6,8 @@
 * [Definitions](#definitions)
 * [Structures](#structures)
   * [Field access](#field-access)
-  * [Simple structures](#simple-structures)
   * [Structure content](#structure-content)
+  * [Building structures](#simple-structures)
   * [Booleans](#booleans)
   * [Lists](#lists)
 * [Conditionals](#conditionals)
@@ -204,7 +204,7 @@ y 20
 
 #### <a name="field-access"/> Field access
 
-Structure fields can be accessed by its name:
+Structure fields can be accessed by their name:
 
 ```
 circle
@@ -223,7 +223,7 @@ center point
   y 20
 ```
 
-Accessing deeper fields can be done using dot-notation:
+Deeper fields can be accessed using dot-notation:
 
 ```
 circle
@@ -236,9 +236,9 @@ radius.center.point.x.number
 
 will give `10`.
 
-#### <a name="simple-structures"/> Building simple structures
+#### <a name="simple-structures"/> Building structures
 
-Structures can be built in reverse order: content first followed by structure name.
+Because of normalization, structures can be built using both prefix and postfix notation.
 
 ```
 x 10
@@ -254,7 +254,7 @@ point
   y 20
 ```
 
-Dot notation can also be used:
+Dot notation can be used to build deeper structures:
 
 ```
 x 10
@@ -272,15 +272,13 @@ center point
 
 #### <a name="booleans"/> Booleans
 
-Boolean values in Leonardo are represented as `boolean false` and `boolean true` structures. They are usually written using dot-notation as: `true.boolean` and `false.boolean`.
+Boolean values in Leonardo are represented as `boolean false` and `boolean true` structures. Because of normalization, they can be written using dot-notation: `true.boolean` and `false.boolean`.
 
 #### <a name="lists"/> Lists
 
-Empty list:
+Lists in Leonardo are singly-linked.
 
-```
-empty.list
-```
+Empty list can be written as `list empty` or `empty.list`.
 
 Non-empty list:
 
@@ -291,12 +289,12 @@ list
   - 30
 ```
 
-The syntax above is syntactic sugar for singly-linked list:
+The above syntax is a syntactic sugar for:
 
 ```
-list link
-  previous list link
-    previous list link
+list
+  previous list
+    previous list
       previous empty.list
       last 10
     last 20
@@ -310,8 +308,8 @@ list
   - 10
   - 20
   - 30
-link.previous.list
-link.last.number
+previous.list
+last.number
 ```
 
 will give:
@@ -322,7 +320,9 @@ will give:
 
 ### Conditionals
 
-Leonardo provides `match` keyword, which can be used to match on structure names.
+Leonardo provides `match` keyword, which can be used to match on field names.
+
+#### Boolean matching
 
 ```
 3
@@ -334,7 +334,16 @@ match
 
 will give `"not ok"`.
 
-In the example below, the `shape` object contains single `rectangle` field, which can be matched on:
+#### List matching
+
+```
+my.list
+match
+  empty "my list is empty"
+  else "my list is not empty"
+```
+
+#### General matching
 
 ```
 shape rectangle
