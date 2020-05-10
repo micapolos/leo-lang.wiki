@@ -39,7 +39,7 @@ class StringUtils {
 }
 ```
 
-and invocation:
+Invocation:
 
 ```
 StringUtils.exclaim("hello")
@@ -56,7 +56,7 @@ gives
   plus "!"
 ```
 
-and invocation:
+Invocation:
 
 ```
 "Hello".exclaim
@@ -70,7 +70,7 @@ and invocation:
 Function<String, String> stringExclaimFunction = (string) -> string + "!";
 ```
 
-and invocation:
+Invocation:
 
 ```
 stringExclaimFunction.apply("hello");
@@ -87,7 +87,7 @@ is function
     plus "!"
 ```
 
-and invocation:
+Invocation:
 
 ```
 exlaim.function
