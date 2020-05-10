@@ -5,7 +5,7 @@
 ```
 Number luckyNumber = 5;
 String helloString = "hello";
-luckyNumber = 7;
+luckyNumber = luckyNumber + 2;
 ```
 
 ###### Leonardo
@@ -20,7 +20,9 @@ hello.text
 is "hello"
 
 lucky.number
-is 7
+is
+  lucky.number
+  plus 2
 ```
 
 ### Method declaration
