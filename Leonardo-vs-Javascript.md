@@ -1,3 +1,45 @@
+
+### Objects
+
+###### Javascript
+
+```
+const circle = {
+  radius: 10,
+  center: {
+    point: {
+      x: 10,
+      y: 20,
+    }
+  }
+}
+```
+
+###### Leonardo
+
+```
+circle
+is
+  radius 10
+  center point
+    x 10
+    y 20
+```
+
+### Field access
+
+###### Javascript
+
+```
+circle.center.point.x
+```
+
+###### Leonardo
+
+```
+circle.center.point.x
+```
+
 ### Variable declaration
 
 ###### Javascript
