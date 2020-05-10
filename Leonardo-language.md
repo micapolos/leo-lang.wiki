@@ -72,7 +72,9 @@ To make it a bit more practical, Leonardo defines additional syntax rules:
 ```
 two
 minus five
-plus: screen.height, times screen.width
+plus
+  screen.height
+  times screen.width
 negate, inverse, print
 send to everyone
 ```
