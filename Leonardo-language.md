@@ -39,7 +39,7 @@ Examples:
 
 ### <a name="syntax">Syntax</a>
 
-The natural notation based on words and punctuation signs stops being functional pretty quickly. For this purpose, Leonardo defines a syntax based on indentation. In the basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence in lines indented by two spaces.
+The natural notation based on words and punctuation signs stops being functional pretty quickly. For this purpose, Leonardo defines a syntax based on indentation. In the basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
 
 Example:
 
