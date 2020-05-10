@@ -1,6 +1,6 @@
 ### Variable declaration
 
-##### Javascript
+###### Javascript
 
 ```
 var luckyNumber = 5;
@@ -8,7 +8,7 @@ const helloString = "hello";
 luckyNumber = luckyNumber + 2;
 ```
 
-##### Leonardo
+###### Leonardo
 
 ```
 lucky.number
@@ -25,7 +25,7 @@ is
 
 ### Function declaration
 
-##### Javascript
+###### Javascript
 
 Functions can be defined on a prototype:
 
@@ -43,7 +43,7 @@ function stringExclaim(string) {
 }
 ```
 
-##### Leonardo
+###### Leonardo
 
 Functions are defined using pattern matching, where `any` stands for anything.
 
@@ -54,7 +54,9 @@ gives
   plus "!"
 ```
 
-Invocation:
+### Function application
+
+###### Javascript 
 
 ```
 "hello".exclaim()
@@ -66,17 +68,15 @@ or:
 stringExclaim("hello")
 ```
 
-##### Leonardo
-
-Invocation:
+###### Leonardo
 
 ```
 "Hello".exclaim
 ```
 
-### Function expressions
+### Function (lambda) expressions
 
-##### Javascript
+###### Javascript
 
 Function expression and its invocation:
 
@@ -92,7 +92,7 @@ or using lambda notation:
 (string => string + "!")("hello");
 ```
 
-##### Leonardo
+###### Leonardo
 
 ```
 function
@@ -107,12 +107,44 @@ take "hello"
 
 Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
 
+#### Literals
+
+###### Javascript
+
 ```
-const myArray = [10, 20, 30]
-const extendedArray = [...myArray, 40]
+[10, 20, 30]
 ```
 
-Functional operations:
+###### Leonardo
+
+```
+list
+  item 10
+  item 20
+  item 30
+```
+
+#### Appending
+
+###### Javascript
+
+```
+[...[10, 20, 30], 40]
+```
+
+###### Leonardo
+
+```
+list
+  item 10
+  item 20
+  item 30
+append 40
+```
+
+#### Functional goodies
+
+###### Javascript
 
 ```
 [10, 20, 30]
@@ -120,7 +152,7 @@ Functional operations:
   .reduce((reduced, next) => reduced + next, 0)
 ```
 
-##### Leonardo
+###### Leonardo
 
 Leonardo has immutable singly-linked list. Appending at the end of the list has constant time.
 
