@@ -3,7 +3,7 @@
 * [Syntax](#syntax)
 * [Comments](#comments)
 * [Variables](#variables)
-* [Objects](#objects)
+* [Data](#data)
   * [Field access](#field-access)
   * [Simple objects](#simple-objects)
   * [Object content](#content)
@@ -22,19 +22,22 @@
 
 ### <a name="grammar">Grammar</a>
 
-The entire grammar of Leonardo consists only of two entities: ***words*** and ***sentences***. A word contains non-empty sequence of letters, in example: "_zero_", "_plus_", "_print_". A sentence may be empty or consist of two sentences with a word in a middle.
+The entire grammar of Leonardo consists only of two entities: ***word*** and ***sentence***. A word contains non-empty sequence of letters, in example: "_zero_", "_plus_", "_print_". A sentence is either empty, or consists of a word with two sub-sentences: one of the left, and one on the right.
 
 Examples:
+* "": empty sentence,
+* "_run_": a sentence consisting of a single word "_run_", without any sub-sentences,
+* "_minus three_": a sentence consisting of a word "_minus_" and a single sentence on the right: "_three_",
+* "_document, print_": a sentence consisting of a word "_print_" and a single sentence on the left: "_document_",
 * "_two, plus three_": a sentence consisting of a word "_plus_", and two sentences: "_two_" on the left and "_three_" on the right.
-* "_minus three_": a sentence consisting of a word "_minus_" and a single sentence on the right: "_three_".
-* "_document, print_": a sentence consisting of a word "_print_" and a single sentence on the left: "_document_".
-* "_run_": a sentence consisting of a single word "_run_".
-
-Sentences may be deeply nested, and the natural notation using words and punctuation stops being functional pretty quickly. For this purpose, Leonardo defines a syntax which allows representing arbitrary complex sentences.
+* "_two, plus three, times four_": a sentence consisting of a word "_times_", and two sentences: "_two, plus tree_" on the left and "_four_" on the right.
+* "_two, plus: three, times four_": a sentence consisting of a word "_plus_", and two sentences: "_two_" on the left and "_three, times four_" on the right.
 
 ### <a name="syntax">Syntax</a>
 
-Leonardo syntax is based on indentation. In the basic form, every sentence is written in a separate line (or multiple lines), followed by word, followed by a sentence indented by two spaces.
+The natural notation based on words and punctuation signs stops being functional pretty quickly. For this purpose, Leonardo defines a syntax based on indentation. In the basic form, the left sentence is written in a separate line (or multiple lines), followed by word in the next line, followed by a right sentence indented by two spaces.
+
+Example:
 
 ```
 two
@@ -52,7 +55,7 @@ sent
     everyone
 ```
 
-There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the right-hand-side sentence is simple, and _dot_ for sentences which consists of single word only.
+There are few additional rules which makes this syntax a little bit more practical. You can use _space_ if the sub-sentence on the right is simple, and _dot_ to connect sentences which contain just the word.
 
 ```
 two
@@ -64,34 +67,14 @@ negate.inverse.print
 send to everyone
 ```
 
-In additional to that, there's a special syntax for number and text:
+Additionally, there's a special syntax for number and text:
 
 person
   first name "John"
   last name "Doe"
   age 25
 
-#####
-
 ### <a name="comments">Comments</a>
-
-###### Javascript
-
-```
-// This is a comment
-// spanning multiple lines
-```
-
-or
-
-```
-/* 
- * This is a comment
- * spanning multiple lines
- */
-```
-
-###### Leonardo
 
 ```
 comment
@@ -102,18 +85,6 @@ comment
 <a name="variables"/>
 
 ### Variables
-
-###### Javascript
-
-Javascript has variable and constant declarations:
-
-```
-var luckyNumber = 5;
-const helloString = "hello";
-luckyNumber = luckyNumber + 2;
-```
-
-###### Leonardo
 
 All declarations in Leonardo are immutable. Expressions in Leonardo can only use previously defined declarations. Variable assignment can be "simulated" by re-declaring a variable.
 
@@ -130,25 +101,7 @@ is
   plus 2
 ```
 
-### Objects
-
-###### Javascript
-
-```
-{ 
-  circle: {
-    radius: 10,
-    center: {
-      point: {
-        x: 10,
-        y: 20
-      }
-    }
-  }
-}
-```
-
-###### Leonardo
+### Data
 
 ```
 circle
@@ -159,26 +112,6 @@ circle
 ```
 
 #### Field access
-
-###### Javascript
-
-```
-{ 
-  circle: {
-    radius: 10,
-    center: {
-      point: {
-        x: 10,
-        y: 20
-      }
-    }
-  }
-}.circle.radius.center.point.x
-```
-
-will give `10`.
-
-###### Leonardo
 
 ```
 circle
@@ -194,17 +127,6 @@ will give `10`.
 #### Single-field objects
 
 ###### Javascript
-
-Trying to access non-existing field in Javascript object results in `undefined`.
-
-```
-{ 
-  x: 10,
-  y: 20,
-}.point
-```
-
-###### Leonardo
 
 Leonardo will build a new object containing single field with the given inside.
 
@@ -222,20 +144,7 @@ point
   y 20
 ```
 
-###### Javascript
-
-Accessing anything inside `undefined` will throw an error:
-
-```
-{ 
-  x: 10,
-  y: 20,
-}.point.center
-```
-
-###### Leonardo 
-
-Leonardo provides more symmetry, and it will create a new object instead.
+The same rule applied twice:
 
 ```
 x 10
@@ -251,7 +160,7 @@ center point
   y 20
 ```
 
-#### Object content
+#### Content
 
 The `content` keyword can be used to access the content of a single-field object:
 
@@ -276,16 +185,6 @@ y 20
 Boolean values in Leonardo are represented as `boolean false` and `boolean true` objects. They can also be written as `true.boolean` and `false.boolean`.
 
 #### <a name="lists"/> Lists
-
-Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
-
-###### Javascript
-
-```
-[10, 20, 30]
-```
-
-###### Leonardo
 
 ```
 list
@@ -324,12 +223,6 @@ will give:
 ```
 
 ### Conditionals
-
-###### Javascript
-
-Javascript provides conditional `?` expression which can be used to select one of two expressions, based on the boolean value.
-
-###### Leonardo
 
 Leonardo provides `match` keyword, which can be used to match on field names.
 
@@ -383,21 +276,6 @@ will give `100`.
 
 ### <a name="local-definitions"/> Local definitions
 
-###### Javascript
-
-```
-with ({
-  first: { name: "John" },
-  last: { name: "Doe" }
-}) {
-  first.name + " " + last.name
-}
-```
-
-will give `John Doe`.
-
-###### Leonardo
-
 ```
 first name "John"
 last name "Doe"
@@ -417,26 +295,6 @@ will give:
 
 #### <a name="function-definition"/> Function definition
 
-###### Javascript
-
-Functions can be defined on a prototype:
-
-```
-String.prototype.exclaim = function() { 
-  return this + "!";
-}
-```
-
-or as standalone:
-
-```
-function stringExclaim(string) {
-  return string + "!";
-}
-```
-
-###### Leonardo
-
 Functions are defined using pattern matching. To define a function, write a pattern followed by `gives` containing the program to execute. Inside the pattern, `any` keyword matches any object.
 
 ```
@@ -447,18 +305,6 @@ gives
 ```
 
 #### <a name="function-parameters"/> Functions parameters
-
-###### Javascript
-
-A function in Javascript can take any number of named parameters:
-
-```
-String.prototype.wrap = function(leftString, rightString) { 
-  return leftString + this + rightString;
-}
-```
-
-###### Leonardo
 
 Patterns can be used for single- and multi- parameter functions:
 
@@ -475,43 +321,11 @@ gives
 
 #### <a name="function-application"/> Function application
 
-###### Javascript 
-
-```
-"hello".exclaim()
-```
-
-or:
-
-```
-stringExclaim("hello")
-```
-
-###### Leonardo
-
 ```
 "Hello".exclaim
 ```
 
 #### <a name="function-expression"/> Function expression (aka lambda)
-
-###### Javascript
-
-Function expression and its invocation:
-
-```
-function(string) {
-  return string + "!";
-}("hello")
-```
-
-or using lambda notation:
-
-```
-(string => string + "!")("hello");
-```
-
-###### Leonardo
 
 ```
 function
@@ -523,25 +337,6 @@ take "hello"
 ```
 
 ### <a name="quoting"/> Quoting
-
-###### Javascript
-
-Javascript let's you put a piece of code inside a string:
-
-```
-const code = "x + 1"
-```
-
-and then evaluate it using current definitions:
-
-```
-const x = 10
-eval(code)
-```
-
-will give `11`.
-
-###### Leonardo
 
 Leonardo is homoiconic, which means that it uses the same syntax for code and data. Quoting is like putting a piece of code into a string.
 
@@ -575,12 +370,6 @@ code.evaluate
 will give `11`.
 
 ### <a name="testing"/> Testing
-
-###### Javascript
-
-Java script does not provide built-in support for testing. Usually, tests are written in separate files and executed separately from the actual code.
-
-###### Leonardo
 
 Tests are written directly after the code to be tested.
 
@@ -619,13 +408,7 @@ test error
 
 ### <a name="dictionaries"/> Dictionaries (aka modules)
 
-###### Javascript
-
-TODO: Javascript modules.
-
-###### Leonardo
-
-In Leonardo, a `dictionary` serves the same role as Javascript module: it provides definitions. In Leonardo, dictionary can be defined directly inside the code, but usually will be stored in `.leo` files on the file system.
+In Leonardo, a `dictionary` consists of definitions. Dictionaries can be defined directly inside the code, but usually will be stored in `.leo` files on the file system.
 
 The dictionary below contains two definitions: one constant and one function.
 
