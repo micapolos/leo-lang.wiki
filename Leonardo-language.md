@@ -509,6 +509,8 @@ give recursing
 
 will calculate _10-th_ Fibonacci number, which is `55`.
 
+Note: this is not the most efficient way to calculate Fibonacci number.
+
 ### <a name="functions"/> Functions
 
 #### <a name="function-definition"/> Function definition
