@@ -367,6 +367,8 @@ gives
 
 #### <a name="function-expression"/> Function expression (aka lambda)
 
+`function` word is used to specify function expression, and `take` word is used for function application.
+
 ```
 function
   any.text.exclaim
@@ -378,36 +380,50 @@ take "hello"
 
 ### <a name="quoting"/> Quoting
 
-Leonardo is homoiconic, which means that it uses the same syntax for code and data. Quoting is like putting a piece of code into a string.
+Leonardo uses the same syntax for code and data. Leonardo evaluates processed sentences on-the-fly, assuming that they represent the code. To represent a sentence as data, use `quote`.
 
 ```
 quote
-  x
-  plus 1
+  2
+  plus 3
 ```
 
-will give:
+will not evaluate the sentence, and will give:
 
 ```
-x
-plus 1
+2
+plus 3
 ```
 
-It can be later evaluated:
+To evaluate a data using current definitions, use `evaluate` word:
 
 ```
-code
-is
-  x
-  plus 1
+quote
+  2
+  plus 3
+evaluate
+```
 
+will give `5`.
+
+Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting.
+
+```
 x
 is 10
+
+code
+is quote
+  x
+  plus 1
+
+x
+is 20
 
 code.evaluate
 ```
 
-will give `11`.
+will give `21`.
 
 ### <a name="testing"/> Testing
 
