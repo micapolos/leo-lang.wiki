@@ -10,6 +10,7 @@
   * [Building structures](#simple-structures)
   * [Booleans](#booleans)
   * [Lists](#lists)
+  * [Equality](#equality)
   * [Field matching](#field-matching)
 * [Control blocks](#control-blocks)
   * [One time execution](#one-time-execution)
@@ -317,6 +318,24 @@ will give:
 ```
 20
 ```
+
+### <a name="equality"/> Equality
+
+All objects in Leonardo can be compared using structural equality.
+
+```
+circle radius 10
+equals circle radius 10
+```
+
+will give `boolean true`, and:
+
+```
+circle radius 10
+equals square side 10
+```
+
+will give `boolean false`.
 
 ### <a name="field-matching"/> Field matching
 
