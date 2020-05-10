@@ -3,10 +3,10 @@
 * [Syntax](#syntax)
 * [Comments](#comments)
 * [Variables](#variables)
-* [Data](#data)
+* [Structures](#structures)
   * [Field access](#field-access)
-  * [Simple objects](#simple-objects)
-  * [Object content](#content)
+  * [Simple structures](#simple-structures)
+  * [Structure content](#structure-content)
   * [Booleans](#booleans)
   * [Lists](#lists)
 * [Conditionals](#conditionals)
@@ -112,7 +112,7 @@ is
   plus 2
 ```
 
-### Data
+### <a name="structures"/> Structures
 
 ```
 circle
@@ -122,7 +122,7 @@ circle
     y 20
 ```
 
-#### Field access
+#### <a name="field-access"/> Field access
 
 ```
 circle
@@ -135,7 +135,7 @@ radius.center.point.x.number
 
 will give `10`.
 
-#### Single-field objects
+#### <a name="simple-structures"/> Simple structures
 
 ###### Javascript
 
@@ -171,7 +171,7 @@ center point
   y 20
 ```
 
-#### Content
+#### <a name="structure-content"/> Structure content
 
 The `content` keyword can be used to access the content of a single-field object:
 
