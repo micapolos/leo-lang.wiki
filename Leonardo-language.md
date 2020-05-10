@@ -324,15 +324,15 @@ will give:
 All objects in Leonardo can be compared using structural equality.
 
 ```
-circle radius 10
-equals circle radius 10
+2
+equals 2
 ```
 
 will give `boolean true`, and:
 
 ```
-circle radius 10
-equals square side 10
+2
+equals banana
 ```
 
 will give `boolean false`.
