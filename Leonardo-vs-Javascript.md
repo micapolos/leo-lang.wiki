@@ -37,7 +37,7 @@ String.prototype.exclaim = function() {
 }
 ```
 
-or as standalone functions:
+or standalone:
 
 ```
 function stringExclaim(string) {
@@ -57,7 +57,7 @@ or:
 stringExclaim("hello")
 ```
 
-##### Functions
+##### Leonardo
 
 Functions are defined using pattern matching, where `any` stands for anything.
 
