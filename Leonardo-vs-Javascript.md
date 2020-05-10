@@ -225,7 +225,7 @@ gives
   plus "!"
 ```
 
-#### Multi-parameter functions
+#### Functions with many parameters
 
 ###### Javascript
 
