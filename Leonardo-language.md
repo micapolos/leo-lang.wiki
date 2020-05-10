@@ -363,7 +363,12 @@ match
   false "not equal"
 ```
 
-will give `"not equal"`. Explanation: the `equals` formula gives `boolean false`, `match` will match any structure which contains single `false` field, and will select "equals" program.
+will give `"not equal"`.
+
+Explanation:
+* `equals` will give `boolean false`,
+* `match` will match a structure with single `false` field,
+* the matching program will give "not equals".
 
 #### List matching
 
@@ -389,7 +394,7 @@ match
   previous.last "list is not empty"
 ```
 
-will match `previous` and `last` fields and will give `"list is not empty"`.
+will match a structure with `previous` and `last` fields, and will give `"list is not empty"`.
 
 #### General matching
 
