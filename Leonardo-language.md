@@ -101,41 +101,16 @@ plus 2
 
 The first thing Leonardo does when executing a program is script "normalization", which is a conversion to a prefix notation. The idea behind this is to make prefix and postfix notation equivalent. So, `red.color` will be normalized as `color red`.
 
-More normalization examples:
-
-```
-zero
-negate
-
-my.document.print
-
-x 10
-y 20
-point.center
-``` 
-
-will be converted to:
-
-```
-negate zero
-
-print document my
-
-center point
-  x 10
-  y 20
-```
-
 ### Definitions
 
 Definitions are the way to "teach" Leonardo new things. `is` is used to define a constant, and `gives` is used to define a function.
 
 ```
-lucky.number
-is 5
-
 hello.text
 is "hello"
+
+lucky.number
+is 5
 
 unlucky.number
 is
@@ -154,8 +129,8 @@ gives: number, plus 1
 With the definitions above:
 
 * `hello.text` will give `"hello"`,
-* `unlucky.number` will give `15` (because it was defined before `lucky.number` was re-defined), 
 * `lucky.number` will give `7` (because it was redefined based on the previous definition),
+* `unlucky.number` will give `15` (because it was defined while `lucky.number` was `5`), 
 * `10.increment` will give `11`.
 
 ### <a name="structures"/> Structures
