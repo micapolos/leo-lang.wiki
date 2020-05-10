@@ -28,27 +28,23 @@
 
 ### <a name="grammar">Grammar</a>
 
-Leonardo grammar consists of two terms: ***word*** and ***sentence***. 
-
-A _word_ contains non-empty sequence of _letters_, in example: "_zero_", "_plus_", "_print_".
-
-A _sentence_ is either empty, or consists of a _word_ with two sub-sentences: one of the left, and one on the right.
+Leonardo grammar consists of four terms: ***letter***, ***word*** and ***sentence*** and ***script***:
+* `letter` is... just a letter,
+* `word` is a non empty sequence of `letters`,
+* `sentence` starts with a `word` followed by a `script`,
+* `script` is a sequence of `sentences`, possibly empty.
 
 Examples:
-* "": empty sentence,
-* "_zero_": a sentence consisting of a single word "_zero_" without any sub-sentences,
-* "_minus three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
-* "_three, negate_": a sentence consisting of a word "_negate_" and a single sub-sentence on the left: "_three_",
-* "_two, plus three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
-* "_two, plus three, times four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus tree_" on the left and "_four_" on the right.
+* `zero` - a script with a single sentence with a word `zero`,
+* `minus three` - a script with a single sentence starting with word `minus` followed by a script `three`,
+* `three, negate` - a script with two sentences: `three` and `negate`,
+* `two, plus three, times four` - a script with three sentences: `two`, `plus tree` and `times four`.
 
 ### <a name="syntax">Syntax</a>
 
 Syntax based on words and interpunction becomes limiting very quickly. Leonardo defines a syntax based on indentation, which allows representing arbitrary complex sentences. 
 
-In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
-
-Example:
+In its basic form, each sentence is written in a separate line, and sub-sentences are indented using two spaces:
 
 ```
 two
@@ -66,13 +62,14 @@ send
     everyone
 ```
 
-Leonardo defines additional syntax rules which makes it a little bit more practical. You can use _space_ instead of indentation if the right sub-sentence is simple, and _dot_ to connect single-word sentences:
+To make it a bit more practical, Leonardo defines additional syntax rules:
+* using _space_ instead of indentation if the sub-script has single sentence,
+* using _dot_ to connect single-word sentences,
+* using _colon_ and _comma_ for single-line sentences.
 
 ```
 two
-plus
-  three
-  times four
+plus: three, times four
 minus five
 negate.inverse.print
 send to everyone
@@ -95,9 +92,11 @@ list
   - banana
 ```
 
-It's important to understand, that all of these syntax rules are just a syntactic "sugar" for sentences. Leonardo will eventually allow defining custom syntax rules, suitable for custom use-cases. In example: it'll possible to define custom syntax for math formulas instead of using `plus`, `minus` and `times` words.
+or in a single line:
 
-The main realization of Leonardo is, that everything we deal with can be described using words, so it should be possible to transform any syntax to words and sentences.
+```
+[ apple, banana, orange ]
+```
 
 ### <a name="comments"/> Comments
 
