@@ -320,7 +320,7 @@ will give:
 
 ### <a name="field-matching"/> Field matching
 
-Leonardo provides `match` keyword, which can be used to match on field names.
+`match` word can be used to match on field names.
 
 #### Boolean matching
 
