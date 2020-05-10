@@ -78,40 +78,27 @@ Invocation:
 
 ##### Javascript
 
+Function expression and its invocation:
+
 ```
-const stringExclaimFunction = function(string) {
+function(string) {
   return string + "!";
-}
+}("hello")
 ```
 
 or using lambda notation:
 
 ```
-const stringExclaimFunction = string => string + "!";
-```
-
-Invocation:
-
-```
-stringExclaimFunction("hello");
+(string => string + "!")("hello");
 ```
 
 ##### Leonardo
 
-Leonardo does not have lambda notation:
-
 ```
-exclaim.function
-is function
+function
   any.text.exclaim
   gives
     exclaim.text
     plus "!"
-```
-
-Invocation:
-
-```
-exlaim.function
 take "hello"
 ```
