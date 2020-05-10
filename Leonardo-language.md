@@ -69,10 +69,12 @@ send to everyone
 
 Additionally, there's a special syntax for numbers and texts:
 
+```
 person
   first name "John"
   last name "Doe"
   age 25
+```
 
 ### <a name="comments">Comments</a>
 
