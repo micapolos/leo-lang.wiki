@@ -38,7 +38,7 @@ luckyNumber = luckyNumber + 2;
 
 ###### Leonardo
 
-Leonardo is purely functional language, and declarations are immutable. Expressions in Leonardo can only see previous declarations, so variables can be "simulated" by re-declaring the same thing.
+Leonardo is purely functional, and all declarations are immutable. Expressions in Leonardo can only see the previous declarations. Variable assignment can be "simulated" by re-declaring a variable.
 
 ```
 lucky.number
