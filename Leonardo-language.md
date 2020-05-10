@@ -39,7 +39,9 @@ Examples:
 
 ### <a name="syntax">Syntax</a>
 
-Syntax based on words and interpunction becomes limiting very quickly. Leonardo defines a syntax based on indentation, which allows representing arbitrary complex sentences. In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
+Syntax based on words and interpunction becomes limiting very quickly. Leonardo defines a syntax based on indentation, which allows representing arbitrary complex sentences. 
+
+In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
 
 Example:
 
