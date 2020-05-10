@@ -51,9 +51,11 @@ two
 minus
   five
 plus
-  three
+  screen
+  width
   times
-    four
+    screen
+    height
 negate
 inverse
 print
@@ -64,14 +66,14 @@ send
 
 To make it a bit more practical, Leonardo defines additional syntax rules:
 * using _space_ instead of indentation for single-sentence sub-scripts,
-* using _colon_ and _comma_ for single-line sentences,
+* using _colon_ and _comma_ to separate sub-sentences,
 * using _dot_ to connect single-word sentences.
 
 ```
 two
 minus five
-plus: three, times four
-negate.inverse.print
+plus: screen.height, times screen.width
+negate, inverse, print
 send to everyone
 ```
 
