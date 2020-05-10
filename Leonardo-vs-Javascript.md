@@ -553,7 +553,7 @@ test
   gives "hello!"
 ```
 
-will stop the execution and report the following error:
+will report the following error:
 
 ```
 test error
