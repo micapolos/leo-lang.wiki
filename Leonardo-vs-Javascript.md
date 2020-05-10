@@ -102,3 +102,57 @@ function
     plus "!"
 take "hello"
 ```
+
+### Lists
+
+Javascript does not have built-in immutable list data type. It only provides mutable Array, which can be used in immutable way:
+
+```
+const myArray = [10, 20, 30]
+const extendedArray = [...myArray, 40]
+```
+
+Functional operations:
+
+[10, 20, 30]
+  .map(number => number + 1)
+  .reduce((reduced, next) => reduced + next, 0)
+
+##### Leonardo
+
+Leonardo has immutable singly-linked list. Appending at the end of the list has constant time.
+
+```
+my.list
+is list
+  item 10
+  item 20
+  item 30
+
+extended.list
+is
+  my.list
+  append 40
+```
+
+Functional operations:
+
+```
+list
+  item 10
+  item 20
+  item 30
+map function
+  any.number
+  gives
+    number
+    plus 1
+fold
+  initial 0
+  function
+    folded any.number
+    next any.number
+    gives
+      folded.number
+      plus next.number
+```
