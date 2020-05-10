@@ -89,6 +89,8 @@ list
   - banana
 ```
 
+All of these special syntax forms are just a syntactic sugar for sentences. It's worth mentioning, that Leonardo allows defining custom syntax rules, suitable for custom use-cases. In example: it's possible to define custom syntax for math operators instead of using `plus`, `minus` and `times` words.
+
 ### <a name="comments">Comments</a>
 
 ```
@@ -240,9 +242,9 @@ list
 The syntax above is syntactic sugar for singly-linked list:
 
 ```
-list
-  previous list
-    previous list
+list link
+  previous list link
+    previous list link
       previous empty.list
       last 10
     last 20
@@ -256,8 +258,8 @@ list
   - 10
   - 20
   - 30
-previous.list
-last.number
+link.previous.list
+link.last.number
 ```
 
 will give:
