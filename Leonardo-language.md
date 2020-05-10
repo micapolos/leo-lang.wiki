@@ -103,7 +103,7 @@ The first thing Leonardo does when executing a program is script "normalization"
 
 ### Definitions
 
-Definitions are the way to "teach" Leonardo new things. `is` is used to define a constant, and `gives` is used to define a function.
+The word `is` defines a constant, and the word `gives` defines a function.
 
 ```
 hello.text
