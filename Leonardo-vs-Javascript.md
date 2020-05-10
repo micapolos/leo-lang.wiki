@@ -424,7 +424,9 @@ TODO: Javascript modules.
 
 ###### Leonardo
 
-In Leonardo, a `dictionary` serves as a module: it provides definitions. In Leonardo, dictionary can be defined inside the code. The dictionary below contains two definitions: one constant and one function.
+In Leonardo, a `dictionary` serves the same role as Javascript module: it provides definitions. In Leonardo, dictionary can be defined directly inside the code, but usually will be stored in `.leo` files on the file system.
+
+The dictionary below contains two definitions: one constant and one function.
 
 ```
 dictionary
@@ -437,7 +439,7 @@ dictionary
     plus exclamation.text
 ```
 
-Dictionary is a normal object, which can be assigned to a variable:
+Dictionary acts as every object in Leonardo, and can be assigned to a variable:
 
 ```
 exclamation.dictionary
@@ -451,10 +453,10 @@ is dictionary
     plus exclamation.text
 ```
 
-It can be imported into the current program, and then used:
+To use definitions provided by a dictionary, it needs to be imported:
 
 ```
-exclamation.dictionary.import
+import exclamation.dictionary
 "hello".exclaim
 ```
 
