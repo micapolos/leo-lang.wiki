@@ -192,37 +192,11 @@ x 10
 y 20
 ```
 
-### Local definitions
-
-###### Javascript
-
-```
-with ({
-  first: { name: "John" },
-  last: { name: "Doe" }
-}) {
-  first.name + " " + last.name
-}
-```
-
-will give `John Doe`.
+### Booleans
 
 ###### Leonardo
 
-```
-first name "John"
-last name "Doe"
-give
-  first.name.text
-  plus " "
-  plus last.name.text
-```
-
-will give:
-
-```
-"John Doe"
-```
+Boolean values in Leonardo are represented as `boolean false` and `boolean true` objects. They can also be written as `true.boolean` and `false.boolean`.
 
 ### Conditionals
 
@@ -232,7 +206,7 @@ Javascript provides conditional `?` expression which can be used to select one o
 
 ###### Leonardo
 
-Leonardo provides `match` keyword, which can be used to match on field name.
+Leonardo provides `match` keyword, which can be used to match on field names.
 
 It can be used to match on boolean value:
 
@@ -244,7 +218,7 @@ match
   false "not ok"
 ```
 
-will give `"not ok"`.
+will give `"not ok"`. Note, that boolean in Leonardo is represented either as `boolean false` or `boolean true` object.
 
 But it can be used to match on a field of any single-field object. In the example below, the `shape` object contains single `rectangle` field, which can be matched on:
 
@@ -281,6 +255,38 @@ match
 ```
 
 will give `100`.
+
+### Local definitions
+
+###### Javascript
+
+```
+with ({
+  first: { name: "John" },
+  last: { name: "Doe" }
+}) {
+  first.name + " " + last.name
+}
+```
+
+will give `John Doe`.
+
+###### Leonardo
+
+```
+first name "John"
+last name "Doe"
+give
+  first.name.text
+  plus " "
+  plus last.name.text
+```
+
+will give:
+
+```
+"John Doe"
+```
 
 ### Function declaration
 
