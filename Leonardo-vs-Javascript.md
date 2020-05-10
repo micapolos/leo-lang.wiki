@@ -12,7 +12,7 @@ luckyNumber = luckyNumber + 2;
 
 ###### Leonardo
 
-Leonardo is purely-functional and declarations are immutable.
+Leonardo is purely-functional and declarations are immutable. Re-declarations shadows previous declarations.
 
 ```
 lucky.number
