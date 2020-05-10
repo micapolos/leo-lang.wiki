@@ -10,8 +10,6 @@ luckyNumber = luckyNumber + 2;
 
 ##### Leonardo
 
-Leonardo uses `text` notation for strings, and `number` for decimal numbers.
-
 ```
 lucky.number
 is 5
@@ -45,6 +43,17 @@ function stringExclaim(string) {
 }
 ```
 
+##### Leonardo
+
+Functions are defined using pattern matching, where `any` stands for anything.
+
+```
+any.text.exclaim
+gives
+  exclaim.text
+  plus "!"
+```
+
 Invocation:
 
 ```
@@ -58,15 +67,6 @@ stringExclaim("hello")
 ```
 
 ##### Leonardo
-
-Functions are defined using pattern matching, where `any` stands for anything.
-
-```
-any.text.exclaim
-gives
-  exclaim.text
-  plus "!"
-```
 
 Invocation:
 
