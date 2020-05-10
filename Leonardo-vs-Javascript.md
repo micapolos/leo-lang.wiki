@@ -141,7 +141,8 @@ list
   item 10
   item 20
   item 30
-previous.list.last.number
+link.previous.list
+link.last.number
 ```
 
 will give:
