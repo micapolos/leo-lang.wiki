@@ -142,34 +142,15 @@ list
 append 40
 ```
 
-#### Functional goodies
+#### Mapping
 
 ###### Javascript
 
 ```
-[10, 20, 30]
-  .map(number => number + 1)
-  .reduce((reduced, next) => reduced + next, 0)
+[10, 20, 30].map(number => number + 1)
 ```
 
 ###### Leonardo
-
-Leonardo has immutable singly-linked list. Appending at the end of the list has constant time.
-
-```
-my.list
-is list
-  item 10
-  item 20
-  item 30
-
-extended.list
-is
-  my.list
-  append 40
-```
-
-Functional operations:
 
 ```
 list
@@ -181,12 +162,4 @@ map function
   gives
     number
     plus 1
-fold
-  initial 0
-  function
-    folded any.number
-    next any.number
-    gives
-      folded.number
-      plus next.number
 ```
