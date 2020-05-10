@@ -143,7 +143,9 @@ is
   plus 2
 
 any.number.increment
-gives: number, plus 1
+gives
+  number
+  plus 1
 ```
 
 With the definitions above:
