@@ -432,11 +432,11 @@ will give `100`.
 
 ### <a name="control-blocks"/> Control blocks
 
-Leonardo provides several control blocks, which allows executing a given program on a given data.
+`give` word allows executing a given program with a given sentence.
 
 #### <a name="one-time-execution"/> One time execution
 
-`give` word takes the data on the left, and executes the program on the right where each data field is locally bound by its name.
+`give` word takes the sentence on the left, and executes the program on the right where each data field is locally bound by their name.
 
 ```
 first name "John"
@@ -469,7 +469,7 @@ plus last.name.text
 
 #### <a name="repetition"/> Repetition
 
-To repeat execution of a program on a given data, use `give` word in combination with `repeating`. The program below will print numbers from `1` to `1000` on the console, and evaluate to `"done"` at the end. The `repeat` word repeats the execution of the program with the new data.
+To repeat execution of a program, use `give` word in combination with `repeating` word. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end. The `repeat` word will repeat the execution of the program with a new sentence.
 
 ```
 1
@@ -484,29 +484,27 @@ give repeating
       repeat
 ```
 
-Repeating can be used only if `repeat` is the last operation in the program. It's said that `repeat` must be in the tail position, hence it's called a tail recursion. Repetition does not use additional space on the execution stack; the only thing it consumes is time.
+Repetition will take place only if the `repeating` program ends with `repeat`. In the above example, if the number is equal to `1000`, the `repeating` program will give `"done"`, and the `give` program will not repeat. If the number is different than `1000` though, the `repeating` program will give `repeat` with a number increased by `1`, so the `give` program will repeat.
 
 #### <a name="recursion"/> Recursion
 
-If it's not possible to use `repeat` in a tail position, we can use recursion which does not have this limitation. 
-However, recursion uses additional space on the execution stack, proportional to the number of repetitions.
-
-The previous program could potentially be written using recursion:
+Recursion is like repetition, but it allows repeating from any place in the program, not only from the end.
 
 ```
-1
+6
 give recursing
-  number.printed
-  equals 1000
+  number
+  equals 1
   match
-    true "done"
+    true 1
     false
       number
-      plus 1
+      minus 1
       recurse
+      times number
 ```
 
-However, instead of being executed in constant memory, it'll use 1000 "pieces" of memory before it ends.
+will calculate a factorial of `6` (`1 * 2 * 3 * 4 * 5 * 6`).
 
 ### <a name="functions"/> Functions
 
