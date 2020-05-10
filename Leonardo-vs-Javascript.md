@@ -1,3 +1,27 @@
+### Variables
+
+###### Javascript
+
+```
+var luckyNumber = 5;
+const helloString = "hello";
+luckyNumber = luckyNumber + 2;
+```
+
+###### Leonardo
+
+```
+lucky.number
+is 5
+
+hello.text
+is "hello"
+
+lucky.number
+is
+  lucky.number
+  plus 2
+```
 
 ### Objects
 
@@ -38,31 +62,6 @@ circle.center.point.x
 
 ```
 circle.center.point.x
-```
-
-### Variable declaration
-
-###### Javascript
-
-```
-var luckyNumber = 5;
-const helloString = "hello";
-luckyNumber = luckyNumber + 2;
-```
-
-###### Leonardo
-
-```
-lucky.number
-is 5
-
-hello.text
-is "hello"
-
-lucky.number
-is
-  lucky.number
-  plus 2
 ```
 
 ### Function declaration
