@@ -31,16 +31,15 @@ Leonardo grammar consists of two terms: ***word*** and ***sentence***. A word co
 
 Examples:
 * "": empty sentence,
-* "_zero_": a sentence consisting of a single word "_run_" without any sub-sentences,
-* "_minus: three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
+* "_zero_": a sentence consisting of a single word "_zero_" without any sub-sentences,
+* "_minus three_": a sentence consisting of a word "_minus_" and a single sub-sentence on the right: "_three_",
 * "_three, negate_": a sentence consisting of a word "_negate_" and a single sub-sentence on the left: "_three_",
-* "_two, plus: three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
-* "_two, plus: three, times: four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus: tree_" on the left and "_four_" on the right.
-* "_two, plus: three, times: four_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three, times: four_" on the right.
+* "_two, plus three_": a sentence consisting of a word "_plus_" and two sub-sentences: "_two_" on the left and "_three_" on the right.
+* "_two, plus three, times four_": a sentence consisting of a word "_times_" and two sub-sentences: "_two, plus tree_" on the left and "_four_" on the right.
 
 ### <a name="syntax">Syntax</a>
 
-Leonardo defines a syntax based on indentation. In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
+Syntax based on words and interpunction becomes limiting very quickly. Leonardo defines a syntax based on indentation, which allows representing arbitrary complex sentences. In its basic form, the left sub-sentence is written first, followed by word in a new line, followed by a right sub-sentence indented using two spaces.
 
 Example:
 
