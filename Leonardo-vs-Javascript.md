@@ -585,7 +585,7 @@ dictionary
     plus exclamation.text
 ```
 
-Dictionary acts as every object in Leonardo, and can be assigned to a variable:
+Dictionaries are ordinary Leonardo objects, so they can be assigned to a variable:
 
 ```
 exclamation.dictionary
@@ -599,10 +599,10 @@ is dictionary
     plus exclamation.text
 ```
 
-To use definitions provided by a dictionary, it needs to be imported:
+To use definitions provided by a dictionary, use `use` keyword:
 
 ```
-import exclamation.dictionary
+use exclamation.dictionary
 "hello".exclaim
 ```
 
