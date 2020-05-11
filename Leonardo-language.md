@@ -361,12 +361,10 @@ match
 will match `empty` field, and will give `"list is empty"`, and:
 
 ```
-list
-  - 10
-  - 20
+list: 10, 20
 match
-  empty "list is empty"
-  previous.last "list is not empty"
+  empty: "list is empty"
+  previous, last: "list is not empty"
 ```
 
 will match a structure with `previous` and `last` fields, and will give `"list is not empty"`.
