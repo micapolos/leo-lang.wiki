@@ -276,9 +276,9 @@ list: 10, 20, 30
 The above syntax is a syntactic sugar for:
 
 ```
-list
-  previous list
-    previous list
+list linked
+  previous list linked
+    previous list linked
       previous empty.list
       last 10
     last 20
@@ -289,8 +289,8 @@ Accessing list items can be done as follows:
 
 ```
 list: 10, 20, 30
-previous.list
-last.number
+linked.previous.list
+linked.last.number
 ```
 
 will give:
@@ -353,23 +353,19 @@ Explanation:
 empty.list
 match
   empty "list is empty"
-  previous.last
-    previous.list
-    append
-      last.number
-      plus 1
+  linked: "list is not empty"
 ```
 
-will match `empty` field, and will give `"list is empty"`, and:
+will match `empty` field, and give `"list is empty"`, while:
 
 ```
 list: 10, 20
 match
   empty: "list is empty"
-  previous, last: "list is not empty"
+  linked: "list is not empty"
 ```
 
-will match a structure with `previous` and `last` fields, and will give `"list is not empty"`.
+will match `linked` field, and give `"list is not empty"`.
 
 #### General matching
 
