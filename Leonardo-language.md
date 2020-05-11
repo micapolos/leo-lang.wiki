@@ -29,7 +29,7 @@
 ### <a name="grammar">Grammar</a>
 
 Leonardo grammar consists of four terms: ***letter***, ***word*** and ***sentence*** and ***script***:
-* `letter` is... just a letter,
+* `letter` is any Unicode letter,
 * `word` is a non empty sequence of `letters`,
 * `sentence` starts with a `word` followed by a `script`,
 * `script` is a sequence of `sentences`, possibly empty.
