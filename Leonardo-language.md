@@ -29,7 +29,7 @@
 ### <a name="grammar">Grammar</a>
 
 Leonardo grammar consists of four terms: ***letter***, ***word*** and ***sentence*** and ***script***:
-* `letter` is any Unicode letter,
+* `letter` is any lower-case Unicode letter,
 * `word` is a non empty sequence of `letters`,
 * `sentence` starts with a `word` followed by a `script`,
 * `script` is a sequence of `sentences`, possibly empty.
@@ -61,7 +61,9 @@ inverse
 print
 send
   to
-    everyone
+    john
+    peter
+    annie
 ```
 
 To make it a bit more practical, Leonardo defines additional syntax rules:
@@ -76,7 +78,7 @@ plus
   screen.height
   times screen.width
 negate, inverse, print
-send to everyone
+send to: john, peter, annie
 ```
 
 There's a special syntax for number and text literals:
