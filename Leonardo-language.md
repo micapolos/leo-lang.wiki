@@ -66,7 +66,7 @@ send
     annie
 ```
 
-To make it a bit more practical, Leonardo defines additional syntax rules:
+To make it a bit more practical, Leonardo has additional syntax rules:
 * using _space_ instead of indentation for single-sentence sub-scripts,
 * using _colon_ and _comma_ to separate sub-sentences,
 * using _dot_ to connect single-word sentences.
