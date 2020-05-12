@@ -414,7 +414,7 @@ do
 
 will give `30`.
 
-To better understand the concept of local definitions, the above program is equivalent to:
+The program above is equivalent to:
 
 ```
 x
