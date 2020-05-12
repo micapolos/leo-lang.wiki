@@ -271,7 +271,11 @@ Empty list can be written as `list empty` or `empty.list`.
 Non-empty list:
 
 ```
-list: 10, 20, 30
+list
+  - 10
+  - 3.14159
+  - "hello"
+  - something completely different
 ```
 
 The above syntax is a syntactic sugar for:
@@ -281,15 +285,22 @@ list linked
   previous list linked
     previous list linked
       previous empty.list
-      last 10
-    last 20
-  last 30
+        previous empty.list
+        last 10
+      last 3.14159
+    last "hello"
+  last something completely different
 ```
 
 Accessing list items can be done as follows:
 
 ```
-list: 10, 20, 30
+list
+  - 10
+  - 3.14159
+  - "hello"
+  - something completely different
+linked.previous.list
 linked.previous.list
 linked.last.number
 ```
@@ -297,7 +308,7 @@ linked.last.number
 will give:
 
 ```
-20
+3.14159
 ```
 
 ### <a name="equality"/> Equality
@@ -360,7 +371,9 @@ match
 will match `empty` field, and give `"list is empty"`, while:
 
 ```
-list: 10, 20
+list
+  - 10
+  - 20
 match
   empty: "list is empty"
   linked: "list is not empty"
