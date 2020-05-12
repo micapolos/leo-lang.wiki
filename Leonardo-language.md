@@ -429,26 +429,27 @@ plus y.number
 
 #### <a name="repeating"/> Repeating (tail recursion)
 
-To repeat execution of a program, use `repeat` word inside `give` program. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end.
+To repeat execution of a program, use `repeat` word inside `give` program. The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
-1
+factorial 1
+count 1
 give
-  number.printed
-  equals 1000
+  count.number
+  greater than 10
   match
-    true "done"
+    true factorial.number    
     false
-      number
-      plus 1
+      factorial
+        factorial.number
+        times count.number
+      count
+        count.number
+        plus 1
       repeat
 ```
 
-When `repeat` appears as the last word in the program, we are dealing with tail recursion.
-
 #### <a name="recursion"/> Recursion (general)
-
-When `repeat` appears in the middle of the program, we are dealing with general recursion.
 
 ```
 10
