@@ -12,8 +12,8 @@
   * [Lists](#lists)
   * [Equality](#equality)
   * [Field matching](#field-matching)
-* [Give sentence](#give-sentence)
-  * [Repeating](#repeating)
+* [Do command](#do-command)
+  * [Loops](#loops)
   * [Recursion](#recursion)
 * [Functions](#functions)
   * [Definition](#function-definition)
@@ -400,9 +400,9 @@ match
 
 will give `100`.
 
-### <a name="give-sentence"/> Do block
+### <a name="do-command"/> Do command
 
-`do` executes program on data. The script before `do` is the _data_, and the script after `do` is the _program_. The fields of the data are passed as local definitions.
+`do` executes a program on a data. The script before `do` is the _data_, and the script after `do` is the _program_. The data is passed to the program as local definitions.
 
 ```
 x 10
@@ -427,15 +427,15 @@ x.number
 plus y.number
 ```
 
-#### <a name="repeating"/> Repeating
+#### <a name="loops"/> Loops
 
-To repeat execution of a program, use `repeat` word inside `do` program. The simplest program which does nothing but repeats forever is:
+To repeat execution of a program, use `repeat` inside `do`. The simplest program which does nothing but repeats forever is:
 
 ```
 do repeat
 ```
 
-This program starts with number `1`, prints it on the console, adds `1` and repeats:
+This program will also repeat forever, but each time it will print a number on the console and increase it by one:
 
 ```
 1
@@ -445,7 +445,7 @@ do
   repeat 
 ```
 
-The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
+This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
 factorial 1
@@ -467,6 +467,7 @@ do
 
 #### <a name="recursion"/> Recursion (general)
 
+This program will calculate _10-th_ Fibonacci number, which is `55`.
 ```
 10
 do
@@ -483,8 +484,6 @@ do
         minus 1
         recurse
 ```
-
-The above program will calculate _10-th_ Fibonacci number, which is `55`.
 
 Note: this is not the most efficient way to calculate Fibonacci number.
 
