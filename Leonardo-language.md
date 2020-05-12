@@ -124,7 +124,7 @@ center point
 
 ### Definitions
 
-The word `is` defines a constant, and the word `gives` defines a function.
+The word `is` defines a constant, and the word `does` defines a function.
 
 ```
 hello.text
@@ -144,7 +144,7 @@ is
   plus 2
 
 any.number.increment
-gives
+does
   number
   plus 1
 ```
@@ -400,14 +400,14 @@ match
 
 will give `100`.
 
-### <a name="give-sentence"/> Give sentence
+### <a name="give-sentence"/> Do block
 
-`give` takes the already evaluated data and _gives_ it to the given program. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are passed as local definitions.
+`do` executes program on data. The script before `do` is the _data_, and the script after `do` is the _program_. The fields of the data are passed as local definitions.
 
 ```
 x 10
 y 20
-give
+do
   x.number
   plus y.number
 ```
@@ -429,12 +429,12 @@ plus y.number
 
 #### <a name="repeating"/> Repeating (tail recursion)
 
-To repeat execution of a program, use `repeat` word inside `give` program. The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
+To repeat execution of a program, use `repeat` word inside `do` program. The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
 factorial 1
 count 10
-give
+do
   count.number
   equals 0
   match
@@ -453,7 +453,7 @@ give
 
 ```
 10
-give
+do
   number
   is less than 2
   match
@@ -476,11 +476,11 @@ Note: this is not the most efficient way to calculate Fibonacci number.
 
 #### <a name="function-definition"/> Function definition
 
-Functions are defined using pattern matching. To define a function, write a pattern followed by `gives` containing the program to execute. Inside the pattern, `any` keyword matches any object.
+Functions are defined using pattern matching. To define a function, write a pattern followed by `does` containing the program to execute. Inside the pattern, `any` keyword matches any object.
 
 ```
 any.text.exclaim
-gives
+does
   exclaim.text
   plus "!"
 ```
@@ -494,7 +494,7 @@ any.text
 wrap
   left any.text
   right any.text
-gives
+does
   wrap.left.text
   plus text
   plus wrap.right.text
@@ -513,7 +513,7 @@ gives
 ```
 function
   any.text.exclaim
-  gives
+  does
     exclaim.text
     plus "!"
 take "hello"
@@ -576,26 +576,26 @@ Tests are written directly after the code to be tested.
 
 ```
 any.text.exclaim
-gives
+does
   exclaim.text
   plus "!"
 
 test
   "hello".exclaim
-  gives "hello!"
+  does "hello!"
 ```
 
 In case of failure, the test will stop the execution of the program immediately and report an error:
 
 ```
 any.text.exclaim
-gives
+does
   exclaim.text
   plus "?"
 
 test
   "hello".exclaim
-  gives "hello!"
+  does "hello!"
 ```
 
 will report the following error:
@@ -603,8 +603,8 @@ will report the following error:
 ```
 test error
   it "hello".exclaim
-  gave "hello?"
-  should give "hello!"
+  equals "hello?"
+  should equal "hello!"
 ```
 
 ### <a name="dictionaries"/> Dictionaries (aka modules)
@@ -619,7 +619,7 @@ dictionary
   is "!"
 
   any.text.exclaim
-  gives
+  does
     exclaim.text
     plus exclamation.text
 ```
@@ -633,7 +633,7 @@ is dictionary
   is "!"
 
   any.text.exclaim
-  gives
+  does
     exclaim.text
     plus exclamation.text
 ```
