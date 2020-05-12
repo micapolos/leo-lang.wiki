@@ -433,19 +433,19 @@ To repeat execution of a program, use `repeat` word inside `give` program. The p
 
 ```
 factorial 1
-count 1
+count 10
 give
   count.number
-  greater than 10
+  equals 0
   match
-    true factorial.number    
+    true factorial.number
     false
       factorial
         factorial.number
         times count.number
       count
         count.number
-        plus 1
+        minus 1
       repeat
 ```
 
