@@ -13,7 +13,7 @@
   * [Equality](#equality)
   * [Field matching](#field-matching)
 * [Do command](#do-command)
-  * [Loops](#loops)
+  * [Repetition](#repetition)
   * [Recursion](#recursion)
 * [Functions](#functions)
   * [Definition](#function-definition)
@@ -427,9 +427,11 @@ x.number
 plus y.number
 ```
 
-#### <a name="loops"/> Loops
+#### <a name="repetition"/> Repetition
 
-To repeat execution of a program, use `repeat` inside `do`. The simplest program which does nothing but repeats forever is:
+To repeat execution of a program, use `repeat` anywhere inside `do`.
+
+The simplest program which does nothing but repeats forever is:
 
 ```
 do repeat
@@ -447,7 +449,7 @@ do
 
 #### <a name="recursion"/> Recursion
 
-Recursion is a special form of repetition. This program will calculate 10-th factorial number: `10 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1`.
+Recursion is a special form of repetition, where `repeat` appears somewhere in the middle of the program, instead of the end. This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
 10
@@ -458,10 +460,9 @@ do
     true number
     false
       number
-      times
-        number
-        minus 1
-        repeat
+      minus 1
+      repeat
+      times number
 ```
 
 Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form recursion instead of a tail recursion.
