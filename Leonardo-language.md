@@ -12,9 +12,8 @@
   * [Lists](#lists)
   * [Equality](#equality)
   * [Field matching](#field-matching)
-* [Control blocks](#control-blocks)
-  * [One time execution](#single-execution)
-  * [Repetition](#repetition)
+* [Give sentence](#give-sentence)
+  * [Repeating](#repeating)
   * [Recursion](#recursion)
 * [Functions](#functions)
   * [Definition](#function-definition)
@@ -401,11 +400,9 @@ match
 
 will give `100`.
 
-### <a name="control-blocks"/> Control blocks
+### <a name="give-sentence"/> Give sentence
 
-`give` executes a program with a given data. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are bound as definitions inside the program.
-
-#### <a name="single-execution"/> Single execution
+`give` executes a program with a given data. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are provided as local definitions.
 
 ```
 x 10
@@ -417,7 +414,7 @@ give
 
 will give `30`.
 
-To better understand the concept of local bindings, the above program is equivalent to:
+To better understand the concept of local definitions, the above program is equivalent to:
 
 ```
 x
@@ -430,13 +427,13 @@ x.number
 plus y.number
 ```
 
-#### <a name="repetition"/> Repetition
+#### <a name="repeating"/> Repeating (tail recursion)
 
-To repeat execution of a program, use `give` in combination in `repeating` and `repeat`. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end. The `repeat` word will repeat the execution of the program with a new sentence.
+To repeat execution of a program, use `repeat` word inside `give` program. The program below will print numbers from `1` to `1000` on the console, and give `"done"` at the end.
 
 ```
 1
-give repeating
+give
   number.printed
   equals 1000
   match
@@ -447,15 +444,15 @@ give repeating
       repeat
 ```
 
-Repetition will take place if the `repeating` program returns `repeat`. In the above example, if the number is equal to `1000`, the `repeating` program will give `"done"`, and the `give` program will not repeat. If the number is different than `1000` though, the `repeating` program will give `repeat` with a number increased by `1`, so the `give` program will repeat.
+When `repeat` appears as the last word in the program, we are dealing with tail recursion.
 
-#### <a name="recursion"/> Recursion
+#### <a name="recursion"/> Recursion (general)
 
-Recursion is like repetition, but it allows recursing from any place in the program, not just from the end.
+When `repeat` appears in the middle of the program, we are dealing with general recursion.
 
 ```
 10
-give recursing
+give
   number
   is less than 2
   match
