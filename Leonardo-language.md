@@ -1,9 +1,9 @@
 ### Table of Contents  
 * [Grammar](#grammar)
 * [Syntax](#syntax)
-* [Comments](#comments)
 * [Normalization](#normalization)
 * [Definitions](#definitions)
+* [Comments](#comments)
 * [Structures](#structures)
   * [Field access](#field-access)
   * [Structure content](#structure-content)
@@ -87,26 +87,15 @@ person
   name "John"
   age 25
 ```
-### <a name="comments"/> Comments
-
-Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
-
-```
-comment
-  the program below
-  should give 4
-
-2
-plus 2
-```
-
 <a name="definitions"/>
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is script "normalization", which is a conversion to a prefix notation. The idea behind this is to make prefix and postfix notation equivalent. 
+The first thing Leonardo does when executing a program is *normalization*, which conversion from postfix to prefix notation.
 
-As a result, `red.color` will be normalized to `color red`, and:
+As a result, `red.color` will be normalized to `color red`, and both scripts will become equivalent.
+
+The script below will:
 
 ```
 x 10
@@ -124,7 +113,7 @@ center point
 
 ### Definitions
 
-The word `is` defines a constant, and the word `does` defines a function.
+`is` defines a constant, and `does` defines a function.
 
 ```
 hello.text
@@ -155,6 +144,19 @@ With the definitions above:
 * `lucky.number` will give `7` (because it was re-defined while it was `5`),
 * `unlucky.number` will give `15` (because it was defined while `lucky.number` was `5`), 
 * `10.increment` will give `11`.
+
+### <a name="comments"/> Comments
+
+Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
+
+```
+comment
+  the program below
+  should give 4
+
+2
+plus 2
+```
 
 ### <a name="structures"/> Structures
 
