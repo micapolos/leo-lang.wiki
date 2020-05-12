@@ -95,7 +95,7 @@ The first thing Leonardo does when executing a program is *normalization*, which
 
 As a result, `red.color` will be normalized to `color red`, and both scripts will become equivalent.
 
-The script below will:
+The script below:
 
 ```
 x 10
