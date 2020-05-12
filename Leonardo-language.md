@@ -429,7 +429,7 @@ plus y.number
 
 #### <a name="repetition"/> Repetition
 
-To repeat execution of a program, use `repeat` anywhere inside `do`.
+To repeat execution of a program, use `repeat` word anywhere inside `do` program. The execution of the program will restart from currently evaluated data.
 
 The simplest program which does nothing but repeats forever is:
 
@@ -465,7 +465,7 @@ do
       times number
 ```
 
-Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form recursion instead of a tail recursion.
+Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form of recursion instead of a tail recursion.
 
 ### <a name="functions"/> Functions
 
