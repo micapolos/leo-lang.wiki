@@ -402,7 +402,7 @@ will give `100`.
 
 ### <a name="give-sentence"/> Give sentence
 
-`give` executes a program with a given data. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are provided as local definitions.
+`give` takes the already evaluated data and _gives_ it to the given program. The script before `give` is the _data_, and the script after `give` is the _program_. The fields of the data are passed as local definitions.
 
 ```
 x 10
