@@ -427,9 +427,25 @@ x.number
 plus y.number
 ```
 
-#### <a name="repeating"/> Repeating (tail recursion)
+#### <a name="repeating"/> Repeating
 
-To repeat execution of a program, use `repeat` word inside `do` program. The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
+To repeat execution of a program, use `repeat` word inside `do` program. The simplest program which does nothing but repeats forever is:
+
+```
+do repeat
+```
+
+This program starts with number `1`, prints it on the console, adds `1` and repeats:
+
+```
+1
+do
+  number.printing
+  plus 1
+  repeat 
+```
+
+The program below will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
 factorial 1
