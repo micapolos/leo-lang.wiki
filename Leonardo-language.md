@@ -27,7 +27,7 @@
 
 ### <a name="grammar">Grammar</a>
 
-Leonardo grammar consists of four terms: ***letter***, ***word*** and ***sentence*** and ***script***:
+Leonardo grammar consists of four terms: ***letter***, ***word***, ***sentence*** and ***script***:
 * `letter` is any lower-case Unicode letter,
 * `word` is a non empty sequence of `letters`,
 * `sentence` starts with a `word` followed by a `script`,
