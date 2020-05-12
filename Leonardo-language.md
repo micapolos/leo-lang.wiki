@@ -445,47 +445,26 @@ do
   repeat 
 ```
 
-This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
+#### <a name="recursion"/> Recursion
 
-```
-factorial 1
-count 10
-do
-  count.number
-  equals 0
-  match
-    true factorial.number
-    false
-      factorial
-        factorial.number
-        times count.number
-      count
-        count.number
-        minus 1
-      repeat
-```
+Recursion is a special form of repetition. This program will calculate 10-th factorial number: `10 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1`.
 
-#### <a name="recursion"/> Recursion (general)
-
-This program will calculate _10-th_ Fibonacci number, which is `55`.
 ```
 10
 do
   number
-  is less than 2
+  equals 1
   match
     true number
     false
       number
-      minus 2
-      recurse
-      plus
+      times
         number
         minus 1
-        recurse
+        repeat
 ```
 
-Note: this is not the most efficient way to calculate Fibonacci number.
+Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form recursion instead of a tail recursion.
 
 ### <a name="functions"/> Functions
 
