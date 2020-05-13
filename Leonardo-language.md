@@ -485,7 +485,7 @@ Note: this is not the most efficient way to calculate Fibonacci number, because 
 
 #### <a name="lazy-evaluation"/> Lazy evaluation
 
-`lazy` leaves its sub-script unevaluated, and it requires `force` to be evaluated:
+`lazy` keeps its sub-script unevaluated, and requires `force` to be evaluated:
 
 ```
 lazy
@@ -587,7 +587,7 @@ evaluate
 
 will give `5`.
 
-Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting. It makes it different from `lazy`, which uses definitions from the moment of declaration.
+Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting.
 
 ```
 x
@@ -605,6 +605,8 @@ code.evaluate
 ```
 
 will give `21`.
+
+The difference between `quote` and `lazy` is, that `quote` does not capture the definitions at the moment of quoting, and `lazy` does.
 
 ### <a name="Macros"/> Macros
 
