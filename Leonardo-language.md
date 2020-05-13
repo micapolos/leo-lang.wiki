@@ -15,6 +15,7 @@
 * [Do command](#do-command)
   * [Repetition](#repetition)
   * [Recursion](#recursion)
+  * [Lazy evaluation](#lazy-evaluation)
 * [Functions](#functions)
   * [Definition](#function-definition)
   * [Parameters](#function-parameters)
@@ -482,6 +483,35 @@ do
 
 Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form of recursion instead of a tail recursion.
 
+#### <a name="lazy-evaluation"/> Lazy evaluation
+
+`lazy` leaves its sub-script unevaluated, and it requires `force` to be evaluated:
+
+```
+lazy
+  1
+  plus 2
+```
+
+will give:
+
+```
+lazy
+  1
+  plus 2
+```
+
+Use `force` to force the evaluation:
+
+```
+lazy
+  1
+  plus 2
+force
+```
+
+will give `3`.
+
 ### <a name="functions"/> Functions
 
 #### <a name="function-definition"/> Function definition
@@ -557,7 +587,7 @@ evaluate
 
 will give `5`.
 
-Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting.
+Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting. It makes it different from `lazy`, which uses definitions from the moment of declaration.
 
 ```
 x
