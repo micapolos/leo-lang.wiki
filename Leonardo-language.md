@@ -24,7 +24,6 @@
 * [Quoting](#quoting)
 * [Macros](#macros)
 * [Testing](#testing)
-* [Dictionaries](#dictionaries)
 
 ### <a name="grammar">Grammar</a>
 
@@ -648,43 +647,3 @@ test error
   equals "hello?"
   should equal "hello!"
 ```
-
-### <a name="dictionaries"/> Dictionaries (aka modules)
-
-In Leonardo, a `dictionary` consists of definitions. Dictionaries can be defined directly inside the code, but usually will be stored in `.leo` files on the file system.
-
-The dictionary below contains two definitions: one constant and one function.
-
-```
-dictionary
-  exclamation.text
-  is "!"
-
-  any.text.exclaim
-  does
-    exclaim.text
-    plus exclamation.text
-```
-
-Dictionaries are ordinary Leonardo objects, so they can be assigned to a variable:
-
-```
-exclamation.dictionary
-is dictionary
-  exclamation.text
-  is "!"
-
-  any.text.exclaim
-  does
-    exclaim.text
-    plus exclamation.text
-```
-
-To use definitions provided by a dictionary, use `use` keyword:
-
-```
-use exclamation.dictionary
-"hello".exclaim
-```
-
-will give `"hello!"`.
