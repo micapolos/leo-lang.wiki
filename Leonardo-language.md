@@ -219,7 +219,7 @@ circle
   center point
     x 10
     y 20
-radius.center.point.x.number
+center.point.x.number
 ```
 
 will give `10`.
