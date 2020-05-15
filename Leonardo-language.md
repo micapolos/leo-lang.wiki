@@ -316,7 +316,8 @@ will give:
 All objects in Leonardo can be compared using structural equality. All of these:
 
 ```
-2.equals 2
+2
+equals 2
 
 point
   x 10
@@ -329,9 +330,11 @@ equals point
 will give `boolean true`, and all of these:
 
 ```
-2.equals 3
+2
+equals 3
 
-2.equals point
+2
+equals point
   x 10
   y 20
 ```
