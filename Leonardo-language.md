@@ -368,7 +368,7 @@ Explanation:
 empty.list
 match
   empty "list is empty"
-  linked: "list is not empty"
+  linked "list is not empty"
 ```
 
 will match `empty` field, and give `"list is empty"`, while:
@@ -378,8 +378,8 @@ list
   - 10
   - 20
 match
-  empty: "list is empty"
-  linked: "list is not empty"
+  empty "list is empty"
+  linked "list is not empty"
 ```
 
 will match `linked` field, and give `"list is not empty"`.
