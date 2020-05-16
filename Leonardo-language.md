@@ -8,6 +8,7 @@
   * [`boolean`](#boolean)
   * [`list`](#list)
   * [`equals`](#equals)
+  * [`hash`](#hash)
   * [`match`](#match)
 * [Definitions](#definitions)
   * [`is`](#is)
@@ -231,7 +232,7 @@ will give:
 3.14159
 ```
 
-### <a name="equals"/> `equals`
+#### <a name="equals"/> `equals`
 
 All objects in Leonardo can be compared using structural equality. All of these:
 
@@ -261,7 +262,20 @@ equals point
 
 will give `boolean false`.
 
-### <a name="match"/> `match`
+#### <a name="hash"/> `hash`
+
+`hash` calculates hash number for any script.
+
+```
+point
+  x 10
+  y 20
+hash
+```
+
+will give `hash 845455345`... or something similar.
+
+#### <a name="match"/> `match`
 
 `match` word can be used to match on structure field names and execute different program for different structures.
 
