@@ -26,7 +26,8 @@
   * [Application](#function-application)
   * [Expression](#function-expression)
 * [Quoting](#quoting)
-* [Macros](#macros)
+  * [Script](#script)
+  * [Word](#word)
 * [Testing](#testing)
 
 ### <a name="grammar">Grammar</a>
@@ -620,12 +621,12 @@ take "hello"
 
 Leonardo uses the same syntax for code and data. Everything you type will be evaluated according to the current definitions. Quoting is used to exclude certain parts of a program from evaluation.
 
-#### <a name="quote"/> Quote
+#### <a name="script"/> Script
 
-`quote` excludes its sub-script from evaluation.
+`script` exclude the entire script from evaluation.
 
 ```
-quote
+script
   2
   plus 3
 ```
@@ -640,7 +641,7 @@ plus 3
 To evaluate a data using current definitions, use `evaluate` word:
 
 ```
-quote
+script
   2
   plus 3
 evaluate
@@ -655,7 +656,7 @@ x
 is 10
 
 code
-is quote
+is script
   x
   plus 1
 
@@ -667,11 +668,9 @@ code.evaluate
 
 will give `21`.
 
-The difference between `quote` and `lazy` is, that `quote` does not capture the definitions at the moment of quoting, and `lazy` does.
-
 #### <a name="word"/> Word
 
-`word` excludes a single word from evaluation.
+`word` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
 
 ```
 2
