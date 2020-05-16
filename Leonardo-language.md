@@ -2,11 +2,6 @@
 * [Grammar](#grammar)
 * [Syntax](#syntax)
 * [Normalization](#normalization)
-* [Definitions](#definitions)
-  * [`is`](#is)
-  * [`has`](#has)
-  * [`does`](#does)
-  * [`expands`](#expands)
 * [`comment`](#comment)
 * [Structures](#structures)
   * [Field access](#field-access)
@@ -15,6 +10,11 @@
   * [`list`](#list)
   * [`equals`](#equals)
   * [`match`](#match)
+* [Definitions](#definitions)
+  * [`is`](#is)
+  * [`has`](#has)
+  * [`does`](#does)
+  * [`expands`](#expands)
 * [`do`](#do)
   * [`repeat`](#repeat)
   * [`lazy` and `force`](#lazy-and-force)
@@ -88,7 +88,6 @@ person
   name "John"
   age 25
 ```
-<a name="definitions"/>
 
 ### <a name="normalization"/> Normalization
 
@@ -113,120 +112,6 @@ center point
 ```
 
 Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing fields. Infix notation remain unchanged.
-
-### Definitions
-
-Every definitions is built from a *pattern* and a *body*. A definition can be applied to any script which matches the pattern, and evaluates to another script. There are three types of definitions:
-
-* constant definitions: `is` and `has`,
-* function definitions: `does`,
-* macro definitions: `expands`.
-
-When evaluating a script, Leonardo finds the last matching definition and applies it. If no matching definition is found, the script remains unchanged.
-
-#### <a name="is"/> `is`
-
-`is` defines a constants. 
-
-```
-lucky.number
-is 5
-
-unlucky.number
-is
-  lucky.number
-  minus 2
-
-lucky.number
-plus unlucky.number
-```
-
-will give `8`.
-
-#### <a name="has"/> `has`
-
-`has` is similar to `is`, but defines a constant structure with a given content.
-
-```
-my.favorite.point
-has
-  x lucky.number
-  y unlucky.number
-
-my.favorite.point
-```
-
-will give:
-
-```
-point
-  x 5
-  y 3
-```
-
-#### <a name="does"/> `does`
-
-`does` defines a function, where `any` inside the pattern matches any content. When executing function body, all fields from the matching script are declared as local definitions inside the body.
-
-```
-any.text
-comma any.text
-does
-  text
-  plus ", "
-  plus comma.text
-
-"Hello"
-comma "world!"
-```
-
-will give `"Hello, world!"`.
-
-To visualize the concept of local definitions, when the function is applied, the body is evaluates as:
-
-```
-text
-is "Hello"
-
-comma text
-is "world!"
-
-text
-plus ", "
-plus comma.text
-```
-
-#### <a name="expands"/> `expands`
-
-`expands` defines a macro which expands a piece of program to execute.
-
-```
-any.number
-make lucky
-expands
-  lucky.number
-  word is number
-
-7
-make lucky
-
-lucky.number
-```
-
-will give `7`.
-
-### <a name="comment"/> `comment`
-
-`comment` has no meaning to Leonardo. Its only purpose is to provide additional information to the reader of the script.
-
-```
-comment
-  the program below
-  should give 4
-
-2
-plus 2
-```
 
 ### <a name="structures"/> Structures
 
@@ -454,6 +339,107 @@ match
 
 will give `100`.
 
+### <a name="definitions"/> Definitions
+
+Every definitions is built from a *pattern* and a *body*. A definition can be applied to any script which matches the pattern, and evaluates to another script. There are three types of definitions:
+
+* constant definitions: `is` and `has`,
+* function definitions: `does`,
+* macro definitions: `expands`.
+
+When evaluating a script, Leonardo finds the last matching definition and applies it. If no matching definition is found, the script remains unchanged.
+
+#### <a name="is"/> `is`
+
+`is` defines a constants. 
+
+```
+lucky.number
+is 5
+
+unlucky.number
+is
+  lucky.number
+  minus 2
+
+lucky.number
+plus unlucky.number
+```
+
+will give `8`.
+
+#### <a name="has"/> `has`
+
+`has` is similar to `is`, but defines a constant structure with a given content.
+
+```
+my.favorite.point
+has
+  x lucky.number
+  y unlucky.number
+
+my.favorite.point
+```
+
+will give:
+
+```
+point
+  x 5
+  y 3
+```
+
+#### <a name="does"/> `does`
+
+`does` defines a function, where `any` inside the pattern matches any content. When executing function body, all fields from the matching script are declared as local definitions inside the body.
+
+```
+any.text
+comma any.text
+does
+  text
+  plus ", "
+  plus comma.text
+
+"Hello"
+comma "world!"
+```
+
+will give `"Hello, world!"`.
+
+To visualize the concept of local definitions, when the function is applied, the body is evaluates as:
+
+```
+text
+is "Hello"
+
+comma text
+is "world!"
+
+text
+plus ", "
+plus comma.text
+```
+
+#### <a name="expands"/> `expands`
+
+`expands` defines a macro which expands a piece of program to execute.
+
+```
+any.number
+make lucky
+expands
+  lucky.number
+  word is number
+
+7
+make lucky
+
+lucky.number
+```
+
+will give `7`.
+
 ### <a name="do"/> `do`
 
 `do` executes a program on a data. The script before `do` is the _data_, and the script after `do` is the _program_. The data is passed to the program as local definitions.
@@ -667,4 +653,17 @@ test error
   it "hello".exclaim
   equals "hello?"
   should equal "hello!"
+```
+
+### <a name="comment"/> `comment`
+
+`comment` has no meaning to Leonardo. Its only purpose is to provide additional information to the reader of the script.
+
+```
+comment
+  the program below
+  should give 4
+
+2
+plus 2
 ```
