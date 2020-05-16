@@ -114,7 +114,7 @@ center point
   y 20
 ```
 
-Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing fields. Infix notation remain infix.
+Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing fields. Infix notation remain unchanged.
 
 ### Definitions
 
