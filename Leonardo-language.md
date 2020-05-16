@@ -533,7 +533,9 @@ do
       times number
 ```
 
-Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form of recursion instead of a tail recursion.
+The reason tail recursion is different from general recursion is, that tail recursion can be executed without using additional memory, while general recursion requires additional memory proportional to the number of repetitions.
+
+Note: the program above is not the most efficient way to calculate Fibonacci number, because it uses general recursion instead of tail recursion.
 
 #### <a name="lazy-and-force"/> `lazy` and `force`
 
