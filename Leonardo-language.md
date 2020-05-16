@@ -328,7 +328,7 @@ match
   linked linked.last.number
 ```
 
-will match `linked` field, and give `10`.
+will match `linked` field, and give `20`.
 
 #### General matching
 
