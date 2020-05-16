@@ -10,12 +10,12 @@
 * [`comment`](#comment)
 * [Structures](#structures)
   * [Field access](#field-access)
-  * [Structure content](#structure-content)
+  * [`content`](#content)
   * [Building structures](#simple-structures)
-  * [Booleans](#booleans)
-  * [Lists](#lists)
-  * [Equality](#equality)
-  * [Field matching](#field-matching)
+  * [`boolean`](#boolean)
+  * [`list`](#list)
+  * [`equals`](#equals)
+  * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
   * [`lazy` and `force`](#lazy-and-force)
@@ -243,7 +243,7 @@ circle
 
 The structure above is a `circle`, with `radius` and `center` fields. `radius` is a structure with number `10`, and `center` is a structure with a `point`, which contains `x` and `y` fields.
 
-#### <a name="structure-content"/> Structure content
+#### <a name="content"/> `content`
 
 `content` word is used to access the content of a structure:
 
@@ -329,11 +329,11 @@ center point
   y 20
 ```
 
-#### <a name="booleans"/> Booleans
+#### <a name="boolean"/> `boolean`
 
 Boolean values in Leonardo are represented as `boolean false` and `boolean true` structures. Because of normalization, they can be written using dot-notation: `true.boolean` and `false.boolean`.
 
-#### <a name="lists"/> Lists
+#### <a name="list"/> `list`
 
 Lists in Leonardo are singly-linked.
 
@@ -382,7 +382,7 @@ will give:
 3.14159
 ```
 
-### <a name="equality"/> Equality
+### <a name="equals"/> `equals`
 
 All objects in Leonardo can be compared using structural equality. All of these:
 
@@ -412,7 +412,7 @@ equals point
 
 will give `boolean false`.
 
-### <a name="field-matching"/> Field matching
+### <a name="match"/> `match`
 
 `match` word can be used to match on structure field names and execute different program for different structures.
 
