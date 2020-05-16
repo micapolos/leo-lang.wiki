@@ -101,7 +101,7 @@ list
   - something completely different
 ```
 
-Each of these syntax extensions in fact are just a "syntactic sugar" for words and sentences. In example, the list above expands to: 
+Each of these special syntax extensions are just a "syntactic sugar", and internally are expanded to words and sentences. In example, the list above expands to: 
 
 ```
 list linked
