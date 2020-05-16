@@ -308,6 +308,8 @@ Explanation:
 
 #### List matching
 
+List matching is performed on an expanded structure, and is no different from matching other structures.
+
 ```
 empty.list
 match
@@ -323,10 +325,10 @@ list
   - 20
 match
   empty "list is empty"
-  linked "list is not empty"
+  linked linked.last.number
 ```
 
-will match `linked` field, and give `"list is not empty"`.
+will match `linked` field, and give `10`.
 
 #### General matching
 
