@@ -517,7 +517,7 @@ do
   repeat 
 ```
 
-Recursion is a special form of repetition, where `repeat` appears somewhere in the middle of the program, instead of the end. This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
+If `repeat` appears as the last word in a program, we are dealing with so called tail recursion. General recursion is when `repeat` appears somewhere in the middle of the program. This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
 10
