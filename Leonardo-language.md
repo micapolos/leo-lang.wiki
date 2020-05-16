@@ -119,9 +119,7 @@ list linked
 
 The first thing Leonardo does when executing a program is *normalization*, which is a conversion from postfix to prefix notation.
 
-So, `red.color` will be normalized to `color red`.
-
-The script below:
+So, `red.color` will be normalized to `color red`, and the following script:
 
 ```
 x 10
@@ -137,7 +135,7 @@ center point
   y 20
 ```
 
-Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing fields. Infix notation remain unchanged.
+Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing structure fields. Infix notation remain unchanged.
 
 ### <a name="structures"/> Structures
 
