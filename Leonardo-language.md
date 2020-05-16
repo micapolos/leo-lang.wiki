@@ -183,14 +183,14 @@ will give `"Hello, world!"`.
 
 #### <a name="expands"/> Expands
 
-`expands` defines a macro, which is a function but instead of returning a structure, it returns a program to be executed.
+`expands` defines a macro which expands to a program.
 
 ```
 any.number
 make lucky
 expands
   lucky.number
-  meta is number
+  word is number
 
 7
 make lucky
@@ -200,7 +200,7 @@ lucky.number
 
 will give `7`.
 
-TODO: Explain the use of `meta`.
+TODO: Explain the use of `word`.
 
 ### <a name="comments"/> Comments
 
