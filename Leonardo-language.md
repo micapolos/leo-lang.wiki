@@ -116,12 +116,13 @@ Normalization allows you to use both prefix or postfix notation. Prefix notation
 
 ### Definitions
 
-Every definitions is built from a *pattern* and a *body*. A definition can be applied to any sentence which matches its pattern, and evaluates to another sentence. There are three types of definitions:
+Every definitions is built from a *pattern* and a *body*. A definition can be applied to any sentence which matches the pattern, and evaluates to another sentence. There are three types of definitions:
 
 * constant definitions: `is` and `has`,
 * function definitions: `does`,
 * macro definitions: `expands`.
 
+When evaluating a script, Leonardo will apply the latest matching definition. If there's no matching definition, the script remains as it is.
 #### <a name="is"/> Is
 
 `is` defines a constants. 
@@ -164,7 +165,7 @@ point
 
 #### <a name="does"/> Does
 
-`does` defines a function, where `any` matches any content.
+`does` defines a function, where `any` inside the pattern matches any content. When executing function body, all fields from the matching script are declared as local definitions inside the body.
 
 ```
 any.text
@@ -179,6 +180,20 @@ comma "world!"
 ```
 
 will give `"Hello, world!"`.
+
+To better understand the concept of local definitions, before the body of the function is evaluated, it's expanded to the following script:
+
+```
+text
+is "Hello"
+
+comma text
+is "world!'
+
+text
+plus ", "
+plus comma.text
+```
 
 #### <a name="expands"/> Expands
 
