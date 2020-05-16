@@ -118,13 +118,14 @@ Normalization allows you to use both prefix or postfix notation. Prefix notation
 
 ### Definitions
 
-Every definitions is built from a *pattern* and a *body*. A definition can be applied to any sentence which matches the pattern, and evaluates to another sentence. There are three types of definitions:
+Every definitions is built from a *pattern* and a *body*. A definition can be applied to any script which matches the pattern, and evaluates to another script. There are three types of definitions:
 
 * constant definitions: `is` and `has`,
 * function definitions: `does`,
 * macro definitions: `expands`.
 
-When evaluating a script, Leonardo will apply the latest matching definition. If there's no matching definition, the script remains as it is.
+When evaluating a script, Leonardo finds the last matching definition and applies it. If no matching definition is found, the script remains unchanged.
+
 #### <a name="is"/> Is
 
 `is` defines a constants. 
