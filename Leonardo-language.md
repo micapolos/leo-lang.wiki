@@ -82,12 +82,37 @@ negate, inverse, print
 send to: john, peter, annie
 ```
 
-There's a special syntax for number and text literals:
+There's a special syntax for decimal numbers and text literals:
 
 ```
 person
   name "John"
-  age 25
+  age years 25
+  height inches 70.25
+```
+
+...and a syntax for lists:
+
+```
+list
+  - 10
+  - 3.14159
+  - "hello"
+  - something completely different
+```
+
+Each of these syntax extensions in fact are just a "syntactic sugar" for words and sentences. In example, the list above expands to: 
+
+```
+list linked
+  previous list linked
+    previous list linked
+      previous list linked
+        previous list empty
+        last 10
+      last 3.14159
+    last "hello"
+  last something completely different
 ```
 
 ### <a name="normalization"/> Normalization
@@ -186,11 +211,9 @@ Boolean values in Leonardo are represented as `boolean false` and `boolean true`
 
 #### <a name="list"/> `list`
 
-Lists in Leonardo are singly-linked.
-
+Lists in Leonardo are singly-linked. 
 Empty list can be written as `list empty` or `empty.list`.
-
-Non-empty list:
+Non-empty list can be written using special syntax, which internally is represented in an expanded form.
 
 ```
 list
@@ -198,20 +221,6 @@ list
   - 3.14159
   - "hello"
   - something completely different
-```
-
-The above syntax is a syntactic sugar for:
-
-```
-list linked
-  previous list linked
-    previous list linked
-      previous empty.list
-        previous empty.list
-        last 10
-      last 3.14159
-    last "hello"
-  last something completely different
 ```
 
 Accessing list items can be done as follows:
