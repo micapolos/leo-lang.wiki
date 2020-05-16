@@ -351,7 +351,7 @@ comma "world!"
 
 will give `"Hello, world!"`.
 
-To visualize the concept of local definitions, when the function is applied, the body is evaluates as:
+To visualize the concept of local definitions: when the function above is applied, its body is expanded to:
 
 ```
 text
