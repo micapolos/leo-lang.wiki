@@ -113,7 +113,7 @@ center point
 
 ### Definitions
 
-`is` defines a constant, and `does` defines a function.
+`is` and `has` define constants, and `does` defines function.
 
 ```
 hello.text
@@ -144,6 +144,23 @@ With the definitions above:
 * `lucky.number` will give `7` (because it was re-defined while it was `5`),
 * `unlucky.number` will give `15` (because it was defined while `lucky.number` was `5`), 
 * `10.increment` will give `11`.
+
+`has` is similar to `is`, but defines a constant structure with a given content.
+
+```
+my.favourite.point
+has
+  x 10
+  y 20
+```
+
+With the definition above, `my.favourite.point` will give:
+
+```
+point
+  x 10
+  y 20
+```
 
 ### <a name="comments"/> Comments
 
