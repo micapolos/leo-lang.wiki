@@ -18,7 +18,7 @@
 * [`do`](#do)
   * [`repeat`](#repeat)
   * [`lazy` and `force`](#lazy-and-force)
-* [`function` and `take`](#function)
+* [`function`](#function)
 * [Quoting](#quoting)
   * [`script`](#script)
   * [`word`](#word)
@@ -548,14 +548,14 @@ force
 
 will give `3`.
 
-### <a name="function"/> `function` and `take`
+### <a name="function"/> `function`
 
-`function` is function declaration, and `take` is function application.
+`function` can `take` any script which matches the pattern, and `does` a program on that script.
 
 ```
 function
   any.text.exclaim
-  doing
+  does
     exclaim.text
     plus "!"
 take "hello"
