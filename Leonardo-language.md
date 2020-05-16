@@ -139,7 +139,7 @@ Normalization allows you to use both prefix or postfix notation. Prefix notation
 
 ### <a name="structures"/> Structures
 
-_Structure_ is represented as a sentence. The starting word is its _name_ and the following sub-script is its _content_, where each sentence is a _field_.
+The grammar of Leonardo can be easily used to describe data structures. _Structure_ is represented as a sentence. The starting word is structure _name_ and the following sub-script is structure _content_, where each sentence is a _field_.
 
 ```
 circle
