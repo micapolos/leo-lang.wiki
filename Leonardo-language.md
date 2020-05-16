@@ -20,11 +20,7 @@
   * [Repetition](#repetition)
   * [Recursion](#recursion)
   * [Lazy evaluation](#lazy-evaluation)
-* [Functions](#functions)
-  * [Definition](#function-definition)
-  * [Parameters](#function-parameters)
-  * [Application](#function-application)
-  * [Expression](#function-expression)
+* [Function](#function)
 * [Quoting](#quoting)
   * [Script](#script)
   * [Word](#word)
@@ -572,43 +568,8 @@ force
 
 will give `3`.
 
-### <a name="functions"/> Functions
-
-#### <a name="function-definition"/> Function definition
-
-Functions are defined using pattern matching. To define a function, write a pattern followed by `does` containing the program to execute. Inside the pattern, `any` keyword matches any object.
-
-```
-any.text.exclaim
-does
-  exclaim.text
-  plus "!"
-```
-
-#### <a name="function-parameters"/> Functions parameters
-
-Patterns can be used for single- and multi- parameter functions:
-
-```
-any.text
-wrap
-  left any.text
-  right any.text
-does
-  wrap.left.text
-  plus text
-  plus wrap.right.text
-```
-
-#### <a name="function-application"/> Function application
-
-```
-"Hello".exclaim
-```
-
-#### <a name="function-expression"/> Function expression (aka lambda)
-
-`function` word is used to specify function expression, and `take` word is used for function application.
+### <a name="function"/> Function
+`function` is function declaration, and `take` is function application.
 
 ```
 function
@@ -618,6 +579,8 @@ function
     plus "!"
 take "hello"
 ```
+
+will give `"hello!"`.
 
 ### <a name="quoting"/> Quoting
 
