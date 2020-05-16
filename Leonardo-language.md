@@ -438,14 +438,16 @@ The definition below will calculate the area of a shape, assuming it's a `rectan
 
 ```
 any.shape.area
-does area match
-  rectangle
-    rectangle.base.number
-    times rectangle.height.number
-  triangle
-    triangle.base.number
-    times triangle.height.number
-    divided by 2
+does area
+  area.shape
+  match
+    rectangle
+      rectangle.base.number
+      times rectangle.height.number
+    triangle
+      triangle.base.number
+      times triangle.height.number
+      divided by 2
 ```
 
 With this definition:
