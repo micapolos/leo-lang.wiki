@@ -29,10 +29,10 @@
 ### <a name="grammar">Grammar</a>
 
 Leonardo grammar consists of four terms: ***letter***, ***word***, ***sentence*** and ***script***:
-* `letter` is any lower-case Unicode letter,
-* `word` is a non empty sequence of `letters`,
-* `sentence` starts with a `word` followed by a `script`,
-* `script` is a sequence of `sentences`, possibly empty.
+* ***letter*** is any lower-case Unicode letter,
+* ***word*** is a non empty sequence of ***letters***,
+* ***sentence*** starts with a ***word*** followed by a ***script***,
+* ***script*** is a sequence of ***sentences***, possibly empty.
 
 Examples:
 * `zero` - a script with a single sentence with a word `zero`,
