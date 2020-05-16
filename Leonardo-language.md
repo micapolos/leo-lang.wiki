@@ -3,6 +3,10 @@
 * [Syntax](#syntax)
 * [Normalization](#normalization)
 * [Definitions](#definitions)
+  * [Is](#is)
+  * [Has](#has)
+  * [Does](#does)
+  * [Expands](#expands)
 * [Comments](#comments)
 * [Structures](#structures)
   * [Field access](#field-access)
@@ -113,54 +117,90 @@ center point
 
 ### Definitions
 
-`is` and `has` define constants, and `does` defines function.
+Every definitions is built from a *pattern* and a *body*. A definition can be applied to any sentence which matches its pattern, and evaluates to another sentence. There are three types of definitions:
+
+* constant definitions: `is` and `has`,
+* function definitions: `does`,
+* macro definitions: `expands`.
+
+#### <a name="is"/> Is
+
+`is` defines a constants. 
 
 ```
-hello.text
-is "hello"
-
 lucky.number
 is 5
 
 unlucky.number
 is
   lucky.number
-  plus 10
+  minus 2
 
 lucky.number
-is
-  lucky.number
-  plus 2
-
-any.number.increment
-does
-  number
-  plus 1
+plus unlucky.number
 ```
 
-With the definitions above:
+will give `8`.
 
-* `hello.text` will give `"hello"`,
-* `lucky.number` will give `7` (because it was re-defined while it was `5`),
-* `unlucky.number` will give `15` (because it was defined while `lucky.number` was `5`), 
-* `10.increment` will give `11`.
+#### <a name="has"/> Has
 
 `has` is similar to `is`, but defines a constant structure with a given content.
 
 ```
-my.favourite.point
+my.favorite.point
 has
-  x 10
-  y 20
+  x lucky.number
+  y unlucky.number
+
+my.favorite.point
 ```
 
-With the definition above, `my.favourite.point` will give:
+will give:
 
 ```
 point
-  x 10
-  y 20
+  x 5
+  y 3
 ```
+
+#### <a name="does"/> Does
+
+`does` defines a function, where `any` matches any content.
+
+```
+any.text
+comma any.text
+does
+  text
+  plus ", "
+  plus comma.text
+
+"Hello"
+comma "world!"
+```
+
+will give `"Hello, world!"`.
+
+#### <a name="expands"/> Expands
+
+`expands` defines a macro, which is a function but instead of returning a structure, it returns a program to be executed.
+
+```
+any.number
+make lucky
+expands
+  lucky.number
+  meta is number
+
+7
+make lucky
+
+lucky.number
+```
+
+will give `7`.
+
+TODO: Explain the use of `meta`.
 
 ### <a name="comments"/> Comments
 
