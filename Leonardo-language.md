@@ -200,8 +200,6 @@ lucky.number
 
 will give `7`.
 
-TODO: Explain the use of `word`.
-
 ### <a name="comments"/> Comments
 
 Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
@@ -620,7 +618,11 @@ take "hello"
 
 ### <a name="quoting"/> Quoting
 
-Leonardo uses the same syntax for code and data. Leonardo evaluates processed sentences on-the-fly, assuming that they represent the code. To represent a sentence as data, use `quote`.
+Leonardo uses the same syntax for code and data. Everything you type will be evaluated according to the current definitions. Quoting is used to exclude certain parts of a program from evaluation.
+
+#### <a name="quote"/> Quote
+
+`quote` excludes its sub-script from evaluation.
 
 ```
 quote
@@ -667,9 +669,23 @@ will give `21`.
 
 The difference between `quote` and `lazy` is, that `quote` does not capture the definitions at the moment of quoting, and `lazy` does.
 
-### <a name="Macros"/> Macros
+#### <a name="word"/> Word
 
-TBD
+`word` excludes a single word from evaluation.
+
+```
+2
+word plus
+  3
+  times 4
+```
+
+will give:
+
+```
+2
+plus 12
+```
 
 ### <a name="testing"/> Testing
 
