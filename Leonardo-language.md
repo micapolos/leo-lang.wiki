@@ -40,6 +40,8 @@ Examples:
 * `three, negate` - a script with two sentences: `three` and `negate`,
 * `two, plus three, times four` - a script with three sentences: `two`, `plus tree` and `times four`.
 
+The of the main ideas behind Leonardo is, that everything we deal with can be expressed using the grammar above. It can be used both to describe data structures as well as programs. Leonardo is a system which gives meaning to the words, and allows writing programs which transform scripts. In example, you can write a program which will transforms `two, plus two` to `four`.
+
 ### <a name="syntax">Syntax</a>
 
 Syntax based on words and interpunction becomes limiting very quickly. Leonardo defines a syntax based on indentation, which allows representing arbitrary complex sentences. 
