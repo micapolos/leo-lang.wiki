@@ -11,7 +11,6 @@
 * [Structures](#structures)
   * [Field access](#field-access)
   * [`content`](#content)
-  * [Building structures](#simple-structures)
   * [`boolean`](#boolean)
   * [`list`](#list)
   * [`equals`](#equals)
@@ -294,40 +293,6 @@ center.point.x.number
 ```
 
 will give `10`.
-
-#### <a name="simple-structures"/> Building structures
-
-Because of normalization, structures can be created using both prefix and postfix notation.
-
-```
-x 10
-y 20
-point
-```
-
-will give:
-
-```
-point
-  x 10
-  y 20
-```
-
-Dot notation can be used to build deeper structures:
-
-```
-x 10
-y 20
-point.center
-```
-
-will give:
-
-```
-center point
-  x 10
-  y 20
-```
 
 #### <a name="boolean"/> `boolean`
 
