@@ -472,10 +472,10 @@ The program above is equivalent to:
 
 ```
 x
-is x 10
+has 10
 
 y
-is y 20
+has 20
 
 x.number
 plus y.number
