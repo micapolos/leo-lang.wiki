@@ -181,14 +181,14 @@ comma "world!"
 
 will give `"Hello, world!"`.
 
-To better understand the concept of local definitions, before the body of the function is evaluated, it's expanded to the following script:
+To visualize the concept of local definitions, when the function is applied, the body is evaluates as:
 
 ```
 text
 is "Hello"
 
 comma text
-is "world!'
+is "world!"
 
 text
 plus ", "
