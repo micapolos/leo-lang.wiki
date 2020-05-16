@@ -198,7 +198,7 @@ plus comma.text
 
 #### <a name="expands"/> `expands`
 
-`expands` defines a macro which expands to a program.
+`expands` defines a macro which expands a piece of program to execute.
 
 ```
 any.number
