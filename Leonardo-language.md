@@ -621,11 +621,11 @@ take "hello"
 
 ### <a name="quoting"/> Quoting
 
-Leonardo uses the same syntax for code and data. Everything you type will be evaluated according to the current definitions. Quoting is used to exclude certain parts of a program from evaluation.
+Leonardo uses the same syntax for code and data. Everything you type will be evaluated with respect to current definitions. Quoting means excluding certain parts of a program from evaluation.
 
 #### <a name="script"/> Script
 
-`script` exclude the entire script from evaluation.
+`script` excludes the entire sub-script from evaluation.
 
 ```
 script
@@ -633,7 +633,7 @@ script
   plus 3
 ```
 
-will not evaluate the sentence, and will give:
+will give:
 
 ```
 2
