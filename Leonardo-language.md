@@ -288,6 +288,7 @@ will give `hash 845455345`... or something similar.
 #### <a name="match"/> `match`
 
 `match` word can be used to match on structure field names and execute different program for different structures.
+Matching is useful only inside functions, where the structure that the function operates on can be different from one function application to another.
 
 #### Boolean matching
 
