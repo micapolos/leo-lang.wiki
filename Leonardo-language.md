@@ -2,7 +2,6 @@
 * [Grammar](#grammar)
 * [Syntax](#syntax)
 * [Normalization](#normalization)
-* [`comment`](#comment)
 * [Structures](#structures)
   * [Field access](#field-access)
   * [`content`](#content)
