@@ -3,11 +3,11 @@
 * [Syntax](#syntax)
 * [Normalization](#normalization)
 * [Definitions](#definitions)
-  * [Is](#is)
-  * [Has](#has)
-  * [Does](#does)
-  * [Expands](#expands)
-* [Comments](#comments)
+  * [`is`](#is)
+  * [`has`](#has)
+  * [`does`](#does)
+  * [`expands`](#expands)
+* [`comment`](#comment)
 * [Structures](#structures)
   * [Field access](#field-access)
   * [Structure content](#structure-content)
@@ -16,15 +16,14 @@
   * [Lists](#lists)
   * [Equality](#equality)
   * [Field matching](#field-matching)
-* [Do command](#do-command)
-  * [Repetition](#repetition)
-  * [Recursion](#recursion)
-  * [Lazy evaluation](#lazy-evaluation)
-* [Function](#function)
+* [`do`](#do)
+  * [`repeat`](#repeat)
+  * [`lazy` and `force`](#lazy-and-force)
+* [`function` and `take`](#function)
 * [Quoting](#quoting)
-  * [Script](#script)
-  * [Word](#word)
-* [Testing](#testing)
+  * [`script`](#script)
+  * [`word`](#word)
+* [`test`](#testing)
 
 ### <a name="grammar">Grammar</a>
 
@@ -126,7 +125,7 @@ Every definitions is built from a *pattern* and a *body*. A definition can be ap
 
 When evaluating a script, Leonardo finds the last matching definition and applies it. If no matching definition is found, the script remains unchanged.
 
-#### <a name="is"/> Is
+#### <a name="is"/> `is`
 
 `is` defines a constants. 
 
@@ -145,7 +144,7 @@ plus unlucky.number
 
 will give `8`.
 
-#### <a name="has"/> Has
+#### <a name="has"/> `has`
 
 `has` is similar to `is`, but defines a constant structure with a given content.
 
@@ -166,7 +165,7 @@ point
   y 3
 ```
 
-#### <a name="does"/> Does
+#### <a name="does"/> `does`
 
 `does` defines a function, where `any` inside the pattern matches any content. When executing function body, all fields from the matching script are declared as local definitions inside the body.
 
@@ -198,7 +197,7 @@ plus ", "
 plus comma.text
 ```
 
-#### <a name="expands"/> Expands
+#### <a name="expands"/> `expands`
 
 `expands` defines a macro which expands to a program.
 
@@ -217,9 +216,9 @@ lucky.number
 
 will give `7`.
 
-### <a name="comments"/> Comments
+### <a name="comment"/> `comment`
 
-Comments has no meaning to Leonardo. They only provide additional information to the reader of the code.
+`comment` has no meaning to Leonardo. Its only purpose is to provide additional information to the reader of the script.
 
 ```
 comment
@@ -490,7 +489,7 @@ match
 
 will give `100`.
 
-### <a name="do-command"/> Do command
+### <a name="do"/> `do`
 
 `do` executes a program on a data. The script before `do` is the _data_, and the script after `do` is the _program_. The data is passed to the program as local definitions.
 
@@ -517,7 +516,7 @@ x.number
 plus y.number
 ```
 
-#### <a name="repetition"/> Repetition
+#### <a name="repeat"/> `repeat`
 
 To repeat execution of a program, use `repeat` word anywhere inside `do` program. The execution of the program will restart from currently evaluated data.
 
@@ -537,8 +536,6 @@ do
   repeat 
 ```
 
-#### <a name="recursion"/> Recursion
-
 Recursion is a special form of repetition, where `repeat` appears somewhere in the middle of the program, instead of the end. This program will calculate 10-th factorial number: `1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10`.
 
 ```
@@ -557,7 +554,7 @@ do
 
 Note: this is not the most efficient way to calculate Fibonacci number, because it uses general form of recursion instead of a tail recursion.
 
-#### <a name="lazy-evaluation"/> Lazy evaluation
+#### <a name="lazy-and-force"/> `lazy` and `force`
 
 `lazy` keeps its sub-script unevaluated, and requires `force` to be evaluated:
 
@@ -586,13 +583,14 @@ force
 
 will give `3`.
 
-### <a name="function"/> Function
+### <a name="function"/> `function` and `take`
+
 `function` is function declaration, and `take` is function application.
 
 ```
 function
   any.text.exclaim
-  does
+  doing
     exclaim.text
     plus "!"
 take "hello"
@@ -604,7 +602,7 @@ will give `"hello!"`.
 
 Leonardo uses the same syntax for code and data. Everything you type will be evaluated with respect to current definitions. Quoting means excluding certain parts of a program from evaluation.
 
-#### <a name="script"/> Script
+#### <a name="script"/> `script`
 
 `script` excludes the entire sub-script from evaluation.
 
@@ -651,7 +649,7 @@ code.evaluate
 
 will give `21`.
 
-#### <a name="word"/> Word
+#### <a name="word"/> `word`
 
 `word` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
 
