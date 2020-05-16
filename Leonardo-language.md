@@ -432,7 +432,7 @@ match
 
 will match `linked` field, and give `20`.
 
-#### General matching
+#### Matching in functions
 
 The definition below will calculate the area of a shape, assuming it's a `rectangle` or a `triangle`:
 
