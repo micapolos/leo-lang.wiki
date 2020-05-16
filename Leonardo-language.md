@@ -128,24 +128,6 @@ circle
 
 The structure above is a `circle`, with `radius` and `center` fields. `radius` is a structure with number `10`, and `center` is a structure with a `point`, which contains `x` and `y` fields.
 
-#### <a name="content"/> `content`
-
-`content` word is used to access the content of a structure:
-
-```
-point
-  x 10
-  y 20
-content
-```
-
-will give:
-
-```
-x 10
-y 20
-```
-
 #### <a name="field-access"/> Field access
 
 Structure fields can be accessed by their name:
@@ -179,6 +161,24 @@ center.point.x.number
 ```
 
 will give `10`.
+
+#### <a name="content"/> `content`
+
+`content` word is used to access the entire content of a structure:
+
+```
+point
+  x 10
+  y 20
+content
+```
+
+will give:
+
+```
+x 10
+y 20
+```
 
 #### <a name="boolean"/> `boolean`
 
