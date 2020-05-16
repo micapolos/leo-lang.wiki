@@ -96,9 +96,9 @@ person
 
 ### <a name="normalization"/> Normalization
 
-The first thing Leonardo does when executing a program is *normalization*, which conversion from postfix to prefix notation.
+The first thing Leonardo does when executing a program is *normalization*, which is a conversion from postfix to prefix notation.
 
-As a result, `red.color` will be normalized to `color red`, and both scripts will become equivalent.
+So, `red.color` will be normalized to `color red`.
 
 The script below:
 
@@ -115,6 +115,8 @@ center point
   x 10
   y 20
 ```
+
+Normalization allows you to use both prefix or postfix notation. Prefix notation is useful for describing structures, and postfix notation is useful for accessing fields.
 
 ### Definitions
 
