@@ -9,12 +9,12 @@
   * [`list`](#list)
   * [`equals`](#equals)
   * [`hash`](#hash)
-  * [`match`](#match)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
   * [`does`](#does)
   * [`expands`](#expands)
+* [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
   * [`lazy` and `force`](#lazy-and-force)
@@ -285,86 +285,6 @@ hash
 
 will give `hash 845455345`... or something similar.
 
-#### <a name="match"/> `match`
-
-`match` word can be used to match on structure field names and execute different program for different structures.
-Matching is useful only inside functions, where the structure that the function operates on can be different from one function application to another.
-
-#### Boolean matching
-
-```
-3
-equals 4
-match
-  true "equal"
-  false "not equal"
-```
-
-will give `"not equal"`.
-
-Explanation:
-* `equals` will give `boolean false`,
-* `match` will match a structure with single `false` field,
-* the matching program will give "not equals".
-
-#### List matching
-
-List matching is performed on an expanded structure, and is no different from matching other structures.
-
-```
-empty.list
-match
-  empty "list is empty"
-  linked "list is not empty"
-```
-
-will match `empty` field, and give `"list is empty"`, while:
-
-```
-list
-  - 10
-  - 20
-match
-  empty "list is empty"
-  linked linked.last.number
-```
-
-will match `linked` field, and give `20`.
-
-#### General matching
-
-```
-shape rectangle
-  base 20
-  height 10
-match
-  rectangle
-    rectangle.base.number
-    times rectangle.height.number
-  triangle
-    triangle.base.number
-    times triangle.height.number
-    divided by 2
-```
-
-will give `200`, and:
-
-```
-shape triangle
-  base 20
-  height 10
-match
-  rectangle
-    rectangle.base.number
-    times rectangle.height.number
-  triangle
-    triangle.base.number
-    times triangle.height.number
-    divided by 2
-```
-
-will give `100`.
-
 ### <a name="definitions"/> Definitions
 
 Every definitions is built from a *pattern* and a *body*. A definition can be applied to any script which matches the pattern, and evaluates to another script. There are three types of definitions:
@@ -465,6 +385,88 @@ lucky.number
 ```
 
 will give `7`.
+
+#### <a name="match"/> `match`
+
+`match` word can be used to match on structure field names and execute different program for different structures.
+Matching is useful only inside functions, where the structure that the function operates on can be different from one function application to another.
+
+#### Boolean matching
+
+```
+3
+equals 4
+match
+  true "equal"
+  false "not equal"
+```
+
+will give `"not equal"`.
+
+Explanation:
+* `equals` will give `boolean false`,
+* `match` will match a structure with single `false` field,
+* the matching program will give "not equals".
+
+#### List matching
+
+List matching is performed on an expanded structure, and is no different from matching other structures.
+
+```
+empty.list
+match
+  empty "list is empty"
+  linked "list is not empty"
+```
+
+will match `empty` field, and give `"list is empty"`, while:
+
+```
+list
+  - 10
+  - 20
+match
+  empty "list is empty"
+  linked linked.last.number
+```
+
+will match `linked` field, and give `20`.
+
+#### General matching
+
+The definition below will calculate the area of a shape, assuming it's a `rectangle` or a `triangle`:
+
+```
+any.shape.area
+does area match
+  rectangle
+    rectangle.base.number
+    times rectangle.height.number
+  triangle
+    triangle.base.number
+    times triangle.height.number
+    divided by 2
+```
+
+With this definition:
+
+```
+shape rectangle
+  base 20
+  height 10
+area
+```
+
+will give `area 200`, and:
+
+```
+shape triangle
+  base 20
+  height 10
+area
+```
+
+will give `area 100`.
 
 ### <a name="do"/> `do`
 
