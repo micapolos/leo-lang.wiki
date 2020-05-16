@@ -23,6 +23,7 @@
   * [`script`](#script)
   * [`word`](#word)
 * [`test`](#testing)
+* [`comment`](#comment)
 
 ### <a name="grammar">Grammar</a>
 
