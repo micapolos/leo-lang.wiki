@@ -20,8 +20,8 @@
   * [`lazy` and `force`](#lazy-and-force)
 * [`function`](#function)
 * [Quoting](#quoting)
-  * [`script`](#script)
-  * [`word`](#word)
+  * [`quote`](#quote)
+  * [`meta`](#meta)
 * [`test`](#testing)
 * [`comment`](#comment)
 
@@ -583,12 +583,12 @@ will give `"hello!"`.
 
 Leonardo uses the same syntax for code and data. Everything you type will be evaluated with respect to current definitions. Quoting means excluding certain parts of a program from evaluation.
 
-#### <a name="script"/> `script`
+#### <a name="quote"/> `quote`
 
-`script` excludes the entire sub-script from evaluation.
+`quote` excludes the entire sub-script from evaluation.
 
 ```
-script
+quote
   2
   plus 3
 ```
@@ -603,7 +603,7 @@ plus 3
 To evaluate a data using current definitions, use `evaluate` word:
 
 ```
-script
+quote
   2
   plus 3
 evaluate
@@ -618,7 +618,7 @@ x
 is 10
 
 code
-is script
+is quote
   x
   plus 1
 
@@ -630,13 +630,13 @@ code.evaluate
 
 will give `21`.
 
-#### <a name="word"/> `word`
+#### <a name="meta"/> `meta`
 
-`word` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
+`meta` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
 
 ```
 2
-word plus
+meta plus
   3
   times 4
 ```
