@@ -22,6 +22,9 @@
 * [Quoting](#quoting)
   * [`quote`](#quote)
   * [`meta`](#meta)
+* [`apply`](#apply)
+* [`evaluate`](#evaluate)
+* [`compile`](#compile)
 * [`test`](#testing)
 * [`comment`](#comment)
 
@@ -600,36 +603,6 @@ will give:
 plus 3
 ```
 
-To evaluate a data using current definitions, use `evaluate` word:
-
-```
-quote
-  2
-  plus 3
-evaluate
-```
-
-will give `5`.
-
-Evaluation uses definitions which are present at the moment of evaluation, and not the ones which were present at the moment of quoting.
-
-```
-x
-is 10
-
-code
-is quote
-  x
-  plus 1
-
-x
-is 20
-
-code.evaluate
-```
-
-will give `21`.
-
 #### <a name="meta"/> `meta`
 
 `meta` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
@@ -647,6 +620,46 @@ will give:
 2
 plus 12
 ```
+
+### <a name="apply"/> `apply`
+
+`apply` applies the first matching definition:
+
+```
+quote
+  2
+  plus 3
+apply
+```
+
+will give `5`.
+
+### <a name="evaluate"/> `evaluate`
+
+`evaluate` evaluates the script using current definitions:
+
+```
+quote
+  2
+  plus 3
+evaluate
+```
+
+will give `5`.
+
+### <a name="compile"/> `compile`
+
+`compile` compiles the script:
+
+```
+quote
+  x
+  is 10
+compile
+x
+```
+
+will give `10`.
 
 ### <a name="testing"/> Testing
 
