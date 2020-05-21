@@ -19,9 +19,8 @@
   * [`repeat`](#repeat)
   * [`lazy` and `force`](#lazy-and-force)
 * [`function`](#function)
-* [Quoting](#quoting)
-  * [`quote`](#quote)
-  * [`meta`](#meta)
+* [`quote`](#quote)
+* [`meta`](#meta)
 * [`apply`](#apply)
 * [`evaluate`](#evaluate)
 * [`compile`](#compile)
@@ -582,10 +581,6 @@ take "hello"
 
 will give `"hello!"`.
 
-### <a name="quoting"/> Quoting
-
-Leonardo uses the same syntax for code and data. Everything you type will be evaluated with respect to current definitions. Quoting means excluding certain parts of a program from evaluation.
-
 #### <a name="quote"/> `quote`
 
 `quote` excludes the entire sub-script from evaluation.
@@ -623,7 +618,7 @@ plus 12
 
 ### <a name="apply"/> `apply`
 
-`apply` applies the first matching definition:
+`apply` applies the first matching definition or does nothing if there's no matching definition.
 
 ```
 quote
@@ -633,6 +628,19 @@ apply
 ```
 
 will give `5`.
+
+Note, that `apply` does evaluate the script, so:
+
+```
+quote
+  2
+  plus
+    3
+    times 4
+apply
+```
+
+will do nothing.
 
 ### <a name="evaluate"/> `evaluate`
 
@@ -645,7 +653,18 @@ quote
 evaluate
 ```
 
-will give `5`.
+will give `5`, and:
+
+```
+quote
+  2
+  plus
+    3
+    times 4
+evaluate
+```
+
+will give `14`.
 
 ### <a name="compile"/> `compile`
 
