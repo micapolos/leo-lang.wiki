@@ -106,10 +106,10 @@ list
 Each of these special syntax extensions are just a "syntactic sugar", and internally are expanded to words and sentences. In example, the list above expands to: 
 
 ```
-list linked
-  previous list linked
-    previous list linked
-      previous list linked
+list link
+  previous list link
+    previous list link
+      previous list link
         previous list empty
         last 10
       last 3.14159
@@ -231,9 +231,9 @@ list
   - 3.14159
   - "hello"
   - something completely different
-linked.previous.list
-linked.previous.list
-linked.last.number
+link.previous.list
+link.previous.list
+link.last.number
 ```
 
 will give:
@@ -416,7 +416,7 @@ List matching is performed on an expanded structure, and is no different from ma
 empty.list
 match
   empty "list is empty"
-  linked "list is not empty"
+  link "list is not empty"
 ```
 
 will match `empty` field, and give `"list is empty"`, while:
@@ -427,10 +427,10 @@ list
   - 20
 match
   empty "list is empty"
-  linked linked.last.number
+  link link.last.number
 ```
 
-will match `linked` field, and give `20`.
+will match `link` field, and give `20`.
 
 #### Matching in functions
 
