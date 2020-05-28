@@ -9,6 +9,12 @@
   * [`list`](#list)
   * [`equals`](#equals)
   * [`hash`](#hash)
+* [Patterns](#patterns)
+  * [`matches`](#matches)
+  * [`anything`](#anything)
+  * [`or`](#or)
+  * [`exact`](#exact)
+  * [Built-in patterns](#native-patterns)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
@@ -284,6 +290,80 @@ hash
 ```
 
 will give `hash 845455345`... or something similar.
+
+### <a name="patterns"/> Patterns
+
+#### <a name="matches"/> `matches`
+
+```
+point
+  x 10
+  y 20
+matches point
+  x any number
+  y any number
+```
+
+will give `boolean true`.
+
+#### <a name="anything"/> `anything`
+
+`anything` matches anything.
+
+```
+point
+  x 10
+  y 20
+matches anything
+```
+
+will give: `boolean true`.
+
+#### <a name="or"/> `or`
+
+`or` matches alternatives.
+
+```
+zero
+matches
+  zero
+  or one
+
+one
+matches
+  zero
+  or one
+
+two
+matches
+  zero
+  or one
+```
+
+will give:
+
+```
+boolean true
+boolean true
+boolean false
+```
+
+#### <a name="exact"/> `exact`
+
+TODO()
+
+
+### <a name="builtin-patterns"> Built-in patterns
+
+```
+"hello"
+matches any text
+```
+
+```
+123
+matches any number
+```
 
 ### <a name="definitions"/> Definitions
 
