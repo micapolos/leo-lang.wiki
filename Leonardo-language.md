@@ -300,8 +300,8 @@ point
   x 10
   y 20
 matches point
-  x any number
-  y any number
+  x number.any
+  y number.any
 ```
 
 will give `boolean true`.
@@ -357,12 +357,12 @@ TODO()
 
 ```
 "hello"
-matches any text
+matches text.any
 ```
 
 ```
 123
-matches any number
+matches number.any
 ```
 
 ### <a name="definitions"/> Definitions
@@ -417,11 +417,11 @@ point
 
 #### <a name="does"/> `does`
 
-`does` defines a function, where `any` inside the pattern matches any content. When executing function body, all fields from the matching script are declared as local definitions inside the body.
+`does` defines a function. When executing function body, all fields from the matching script are declared as local definitions inside the body.
 
 ```
-any.text
-comma any.text
+text.any
+comma text.any
 does
   text
   plus ", "
@@ -452,7 +452,7 @@ plus comma.text
 `expands` defines a macro which expands a piece of program to execute.
 
 ```
-any.number
+number.any
 make lucky
 expands
   lucky.number
@@ -517,7 +517,7 @@ will match `link` field, and give `20`.
 The definition below will calculate the area of a shape, assuming it's a `rectangle` or a `triangle`:
 
 ```
-any.shape.area
+shape.any.area
 does area
   area.shape
   match
@@ -652,7 +652,7 @@ will give `3`.
 
 ```
 function
-  any.text.exclaim
+  text.any.exclaim
   does
     exclaim.text
     plus "!"
@@ -765,7 +765,7 @@ will give `10`.
 Tests are written directly after the code to be tested.
 
 ```
-any.text.exclaim
+text.any.exclaim
 does
   exclaim.text
   plus "!"
@@ -778,7 +778,7 @@ test
 In case of failure, the test will stop the execution of the program immediately and report an error:
 
 ```
-any.text.exclaim
+text.any.exclaim
 does
   exclaim.text
   plus "?"
