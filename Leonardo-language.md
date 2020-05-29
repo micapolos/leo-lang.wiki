@@ -9,7 +9,7 @@
   * [`list`](#list)
   * [`equals`](#equals)
   * [`hash`](#hash)
-* [Patterns](#patterns)
+* [Pattern matching](#pattern-matching)
   * [`matches`](#matches)
   * [`anything`](#anything)
   * [`or`](#or)
@@ -291,24 +291,29 @@ hash
 
 will give `hash 845455345`... or something similar.
 
-### <a name="patterns"/> Patterns
+### <a name="pattern-matching"/> Pattern matching
 
-#### <a name="matches"/> `matches`
+Pattern is a script which can be used to match one or more other scripts. Pattern matching is checking whether a given script matches a given pattern. Patterns can be matched explicitly using `matches` word, and are used as keys in all definitions.
+
+### <a name="base-patterns"> Base patterns
+
+`text.any` and `number.any` match any text and any number respectively. The following scripts:
 
 ```
-point
-  x 10
-  y 20
-matches point
-  x number.any
-  y number.any
+"hello"
+matches text.any
 ```
 
-will give `boolean true`.
+```
+123
+matches number.any
+```
+
+give `boolean true`.
 
 #### <a name="anything"/> `anything`
 
-`anything` matches anything.
+`anything` match anything.
 
 ```
 point
@@ -317,7 +322,7 @@ point
 matches anything
 ```
 
-will give: `boolean true`.
+gives: `boolean true`.
 
 #### <a name="or"/> `or`
 
@@ -333,37 +338,13 @@ one
 matches
   zero
   or one
-
-two
-matches
-  zero
-  or one
 ```
 
-will give:
-
-```
-boolean true
-boolean true
-boolean false
-```
+give `boolean true`.
 
 #### <a name="exact"/> `exact`
 
 TODO()
-
-
-### <a name="builtin-patterns"> Built-in patterns
-
-```
-"hello"
-matches text.any
-```
-
-```
-123
-matches number.any
-```
 
 ### <a name="definitions"/> Definitions
 
