@@ -13,7 +13,6 @@
   * [`matches`](#matches)
   * [`anything`](#anything)
   * [`or`](#or)
-  * [`exact`](#exact)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
@@ -361,18 +360,6 @@ matches
   zero
   or one
   or two
-```
-
-#### <a name="exact"/> `exact`
-
-`exact` matches the first word of each sentence exactly.
-
-```
-123
-or "hello"
-matches
-  number.any
-  exact or text.any
 ```
 
 ### <a name="definitions"/> Definitions
