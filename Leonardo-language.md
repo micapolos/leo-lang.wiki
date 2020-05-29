@@ -9,9 +9,8 @@
   * [`list`](#list)
   * [`equals`](#equals)
   * [`hash`](#hash)
-* [Pattern matching](#pattern-matching)
+* [Patterns](#patterns)
   * [`matches`](#matches)
-  * [`text.any` and `number.any`](#basic-patterns)
   * [`anything`](#anything)
   * [`or`](#or)
   * [`exact`](#exact)
@@ -291,17 +290,13 @@ hash
 
 will give `hash 845455345`... or something similar.
 
-### <a name="pattern-matching"/> Pattern matching
+### <a name="patterns"/> Patterns
 
-Pattern is a script which can be used to match one or more other scripts. Pattern matching is checking whether a given script matches a given pattern.
+Pattern is a script which can be used to match other scripts. Patterns are used as keys in definitions, and can be matched manually with `matches` word.
 
 #### <a name="matches"/> `matches`
 
-Patterns can be matched explicitly using `matches` word, where the left script is a pattern and the right script is a script to match.
-
-#### <a name="basic-patterns"> `text.any` and `number.any`
-
-`text.any` and `number.any` match any text and any number respectively. The following scripts:
+`matches` checks whether the script on the left matches the pattern on the right. Leonardo provides patterns for matching texts and numbers:
 
 ```
 "hello"
@@ -313,11 +308,23 @@ matches text.any
 matches number.any
 ```
 
-give `boolean true`.
+will give `boolean true`, and: 
+
+```
+hello
+matches text.any
+```
+
+```
+123
+matches text.any
+```
+
+will give `boolean false`.
 
 #### <a name="anything"/> `anything`
 
-`anything` match anything.
+`anything` is a pattern which match every script.
 
 ```
 point
@@ -326,11 +333,11 @@ point
 matches anything
 ```
 
-gives: `boolean true`.
+gives `boolean true`.
 
 #### <a name="or"/> `or`
 
-`or` matches alternatives.
+`or` matches one of two alternatives.
 
 ```
 zero
