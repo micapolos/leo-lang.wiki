@@ -346,6 +346,16 @@ matches
 
 give `boolean true`.
 
+You can use more than alternatives:
+
+```
+zero
+matches
+  zero
+  or one
+  or two
+```
+
 #### <a name="exact"/> `exact`
 
 `exact` matches the first word of each sentence exactly.
