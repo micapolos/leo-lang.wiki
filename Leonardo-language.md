@@ -11,10 +11,10 @@
   * [`hash`](#hash)
 * [Pattern matching](#pattern-matching)
   * [`matches`](#matches)
+  * [`text.any` and `number.any`](#basic-patterns)
   * [`anything`](#anything)
   * [`or`](#or)
   * [`exact`](#exact)
-  * [Built-in patterns](#native-patterns)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
@@ -293,9 +293,13 @@ will give `hash 845455345`... or something similar.
 
 ### <a name="pattern-matching"/> Pattern matching
 
-Pattern is a script which can be used to match one or more other scripts. Pattern matching is checking whether a given script matches a given pattern. Patterns can be matched explicitly using `matches` word, and are used as keys in all definitions.
+Pattern is a script which can be used to match one or more other scripts. Pattern matching is checking whether a given script matches a given pattern.
 
-### <a name="base-patterns"> Base patterns
+#### <a name="matches"/> `matches`
+
+Patterns can be matched explicitly using `matches` word, where the left script is a pattern and the right script is a script to match.
+
+#### <a name="basic-patterns"> `text.any` and `number.any`
 
 `text.any` and `number.any` match any text and any number respectively. The following scripts:
 
@@ -344,7 +348,15 @@ give `boolean true`.
 
 #### <a name="exact"/> `exact`
 
-TODO()
+`exact` matches the first word of each sentence exactly.
+
+```
+123
+or "hello"
+matches
+  number.any
+  exact or text.any
+```
 
 ### <a name="definitions"/> Definitions
 
