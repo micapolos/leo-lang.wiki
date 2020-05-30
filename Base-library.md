@@ -239,14 +239,30 @@ any byte
 
 ```
 read byte
-  first bit zero.or one
-  second bit zero.or one
-  third bit zero.or one
-  fourth bit zero.or one
-  fifth bit zero.or one
-  sixth bit zero.or one
-  seventh bit zero.or one
-  eighth bit zero.or one
+  first bit
+    zero
+    or one
+  second bit
+    zero
+    or one
+  third bit
+    zero
+    or one
+  fourth bit
+    zero
+    or one
+  fifth bit
+    zero
+    or one
+  sixth bit
+    zero
+    or one
+  seventh bit
+    zero
+    or one
+  eighth bit
+    zero
+    or one
 ```
 
 ```
@@ -351,16 +367,20 @@ any list
 ```
 
 ```
-list empty.or link
-  previous repeating list
-  last anything
+list
+  empty
+  or link
+    previous repeating list
+    last anything
 append anything
 ```
 
 ```
-list empty.or link
-  previous repeating list
-  last anything
+list
+  empty
+  or link
+    previous repeating list
+    last anything
 fold
   to anything
   function
@@ -369,28 +389,36 @@ fold
 ```
 
 ```
-reverse list empty.or link
-  previous repeating list
-  last anything
+reverse list
+  empty
+  or link
+    previous repeating list
+    last anything
 ```
 
 ```
-list empty.or link
-  previous repeating list
-  last anything
+list
+  empty
+  or link
+    previous repeating list
+    last anything
 map function anything
 ```
 
 ```
-length list empty.or link
-  previous repeating list
-  last anything
+length list
+  empty
+  or link
+    previous repeating list
+    last anything
 ```
 
 ```
-flat list empty.or link
-  previous repeating list
-  last anything
+flat list
+  empty
+  or link
+    previous repeating list
+    last anything
 ```
 
 ```
