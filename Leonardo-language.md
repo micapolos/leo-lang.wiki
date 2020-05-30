@@ -13,7 +13,7 @@
   * [`matches`](#matches)
   * [`anything`](#anything)
   * [`or`](#or)
-  * [`the`](#the)
+  * [`repeating`](#repeating)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
@@ -361,9 +361,9 @@ or two
 matches two
 ```
 
-#### <a name="repeat"/> `repeat`
+#### <a name="repeating"/> `repeating`
 
-`repeat` used inside the pattern allows defining repeating patterns. When `repeat` is used with a word, it'll expand to the first containing pattern which starts with the given word.
+`repeating` used inside the pattern allows defining repeating patterns. When `repeating` is used with a word, it'll expand to the first containing pattern which starts with the given word.
 
 The following pattern matches natural numbers:
 
@@ -371,7 +371,7 @@ The following pattern matches natural numbers:
 natural
   zero
   or
-    repeat natural
+    repeating natural
     next
 ```
 
@@ -382,7 +382,7 @@ The same pattern using prefix notation:
 ```
 natural
   zero
-  or natural.repeat.next
+  or natural.repeating.next
 ```
 
 will match: `zero.natural`, `zero.natural.next.natural`, `zero.natural.next.natural.next.natural`, and so on.
@@ -393,7 +393,7 @@ This is a pattern which matches linked list of numbers:
 list
   empty
   or link
-    previous list.repeat
+    previous list.repeating
     last number.any
 ```
 
