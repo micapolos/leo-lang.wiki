@@ -13,6 +13,7 @@
   * [`matches`](#matches)
   * [`anything`](#anything)
   * [`or`](#or)
+  * [`the`](#the)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
