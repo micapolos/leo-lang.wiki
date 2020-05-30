@@ -324,10 +324,11 @@ will give `boolean false`.
 
 #### <a name="anything"/> `anything`
 
-`anything` is a pattern which match every script.
+`anything` is a pattern which matches everything.
 
 ```
-anything matches
+anything
+matches
   point
     x 10
     y 20
