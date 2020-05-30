@@ -359,6 +359,42 @@ or two
 matches two
 ```
 
+#### <a name="the"/> `the`
+
+`the` used inside the pattern allows defining recursive patterns. `the <word>` with expand to the parent pattern starting with the given word.
+
+The following pattern matches natural numbers:
+
+```
+natural
+  zero
+  or
+    the natural
+    next
+```
+
+will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
+
+The same pattern using prefix notation:
+
+```
+natural
+  zero
+  or natural.the.next
+```
+
+will match: `zero.natural`, `zero.natural.next.natural`, `zero.natural.next.natural.next.natural`, and so on.
+
+This is a pattern which matches linked list of numbers:
+
+```
+list
+  empty
+  or link
+    previous list.the
+    last number.any
+```
+
 ### <a name="definitions"/> Definitions
 
 Every definitions is built from a *pattern* and a *body*. A definition can be applied to any script which matches the pattern, and evaluates to another script. There are three types of definitions:
