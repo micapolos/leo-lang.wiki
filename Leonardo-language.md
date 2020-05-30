@@ -4,6 +4,7 @@
 * [Normalization](#normalization)
 * [Structures](#structures)
   * [Field access](#field-access)
+  * [Making structures](#making-structures)
   * [`thing`](#thing)
   * [`boolean`](#boolean)
   * [`list`](#list)
@@ -192,6 +193,47 @@ center.point.x.number
 
 will give `10`.
 
+Fields can also be accessed explicitly, using `get` word:
+
+```
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+get center
+get point
+get x
+get number
+```
+
+#### <a name="making-structures"/> Making structures
+
+Structures can be made in three ways.
+
+First, they can be written explicitly:
+
+```
+point
+  x 10
+  y 20
+```
+
+Second, because of script normalization, they can be built using postfix notation:
+
+```
+x 10
+y 20
+point
+```
+
+Third, they can be build explicitly using `make` word.
+
+```
+x 10
+y 20
+make point
+```
 #### <a name="thing"/> `thing`
 
 `thing` word is used to access the thing inside the structure:
