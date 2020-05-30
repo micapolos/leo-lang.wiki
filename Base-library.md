@@ -1,6 +1,6 @@
 # Base library
 
-### Auto generated
+This page is auto-generated and definitely needs some polish to be useful.
 
 ```
 clear anything
