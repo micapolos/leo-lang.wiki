@@ -146,7 +146,7 @@ Normalization allows you to use both prefix or postfix notation. Prefix notation
 
 ### <a name="structures"/> Structures
 
-The grammar of Leonardo can be easily used to describe data structures. _Structure_ is represented as a sentence. The starting word is structure _name_ and the following sub-script is structure _content_, where each sentence is a _field_.
+The grammar of Leonardo can be easily used to describe data structures. _Structure_ is represented as a sentence. The starting word is structure _name_ and the following thing contains structure _fields_.
 
 ```
 circle
@@ -194,7 +194,7 @@ will give `10`.
 
 #### <a name="thing"/> `thing`
 
-`thing` word is used to access the entire content of a structure:
+`thing` word is used to access the thing inside the structure:
 
 ```
 point
