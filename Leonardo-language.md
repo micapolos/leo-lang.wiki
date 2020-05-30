@@ -4,7 +4,7 @@
 * [Normalization](#normalization)
 * [Structures](#structures)
   * [Field access](#field-access)
-  * [`content`](#content)
+  * [`thing`](#thing)
   * [`boolean`](#boolean)
   * [`list`](#list)
   * [`equals`](#equals)
@@ -192,15 +192,15 @@ center.point.x.number
 
 will give `10`.
 
-#### <a name="content"/> `content`
+#### <a name="thing"/> `thing`
 
-`content` word is used to access the entire content of a structure:
+`thing` word is used to access the entire content of a structure:
 
 ```
 point
   x 10
   y 20
-content
+thing
 ```
 
 will give:
@@ -427,7 +427,7 @@ will give `8`.
 
 #### <a name="has"/> `has`
 
-`has` is similar to `is`, but defines a constant structure with a given content.
+`has` is similar to `is`, but defines a constant structure with a given thing.
 
 ```
 my.favorite.point
