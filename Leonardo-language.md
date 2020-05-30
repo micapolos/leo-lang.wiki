@@ -361,9 +361,9 @@ or two
 matches two
 ```
 
-#### <a name="the"/> `the`
+#### <a name="repeat"/> `repeat`
 
-`the` used inside the pattern allows defining recursive patterns. When `the` is used with a word, it'll expand to the first containing pattern which starts with the given word.
+`repeat` used inside the pattern allows defining repeating patterns. When `repeat` is used with a word, it'll expand to the first containing pattern which starts with the given word.
 
 The following pattern matches natural numbers:
 
@@ -371,7 +371,7 @@ The following pattern matches natural numbers:
 natural
   zero
   or
-    the natural
+    repeat natural
     next
 ```
 
@@ -382,7 +382,7 @@ The same pattern using prefix notation:
 ```
 natural
   zero
-  or natural.the.next
+  or natural.repeat.next
 ```
 
 will match: `zero.natural`, `zero.natural.next.natural`, `zero.natural.next.natural.next.natural`, and so on.
@@ -393,7 +393,7 @@ This is a pattern which matches linked list of numbers:
 list
   empty
   or link
-    previous list.the
+    previous list.repeat
     last number.any
 ```
 
