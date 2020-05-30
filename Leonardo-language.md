@@ -295,28 +295,28 @@ Pattern is a script which can be used to match other scripts. Patterns are used 
 
 #### <a name="matches"/> `matches`
 
-`matches` checks whether the script on the left matches the pattern on the right. Leonardo provides patterns for matching texts and numbers:
+`matches` checks whether the pattern on the left matches the script on the right. Leonardo provides patterns for matching texts and numbers:
 
 ```
-"hello"
-matches text.any
+text.any
+matches "hello"
 ```
 
 ```
-123
-matches number.any
+number.any
+matches 123
 ```
 
 will give `boolean true`, and: 
 
 ```
-hello
-matches text.any
+text.any
+matches hello
 ```
 
 ```
-123
-matches text.any
+text.any
+matches 123
 ```
 
 will give `boolean false`.
@@ -326,10 +326,10 @@ will give `boolean false`.
 `anything` is a pattern which match every script.
 
 ```
-point
-  x 10
-  y 20
-matches anything
+anything matches
+  point
+    x 10
+    y 20
 ```
 
 gives `boolean true`.
@@ -340,14 +340,12 @@ gives `boolean true`.
 
 ```
 zero
-matches
-  zero
-  or one
+or one
+matches zero
 
-one
-matches
-  zero
-  or one
+zero
+or one
+matches one
 ```
 
 give `boolean true`.
@@ -356,10 +354,9 @@ You can use more than alternatives:
 
 ```
 zero
-matches
-  zero
-  or one
-  or two
+or one
+or two
+matches two
 ```
 
 ### <a name="definitions"/> Definitions
