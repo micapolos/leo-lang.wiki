@@ -362,7 +362,7 @@ matches two
 
 #### <a name="the"/> `the`
 
-`the` used inside the pattern allows defining recursive patterns. `the <word>` with expand to the parent pattern starting with the given word.
+`the` used inside the pattern allows defining recursive patterns. When `the` is used with a word, it'll expand to the first containing pattern which starts with the given word.
 
 The following pattern matches natural numbers:
 
