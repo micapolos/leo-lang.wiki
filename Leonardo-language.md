@@ -27,9 +27,9 @@
 * [`function`](#function)
 * [`lazy`](#lazy)
 * [`quote`](#quote)
+* [`evaluate`](#evaluate)
 * [`meta`](#meta)
 * [`apply`](#apply)
-* [`evaluate`](#evaluate)
 * [`compile`](#compile)
 * [`test`](#testing)
 * [`comment`](#comment)
@@ -763,7 +763,7 @@ will give `6`.
 `lazy` evaluates its script using the definitions captured at the moment lazy script was created.
 #### <a name="quote"/> `quote`
 
-`quote` excludes the entire sub-script from evaluation.
+`quote` excludes the entire sub-script from evaluation. The difference from `lazy` is, that it does not capture the definitions.
 
 ```
 quote
@@ -777,6 +777,31 @@ will give:
 2
 plus 3
 ```
+
+### <a name="evaluate"/> `evaluate`
+
+`evaluate` evaluates the script using current definitions:
+
+```
+quote
+  2
+  plus 3
+evaluate
+```
+
+will give `5`, and:
+
+```
+quote
+  2
+  plus
+    3
+    times 4
+evaluate
+```
+
+will give `14`.
+
 #### <a name="meta"/> `meta`
 
 `meta` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
@@ -821,29 +846,6 @@ apply
 
 will do nothing.
 
-### <a name="evaluate"/> `evaluate`
-
-`evaluate` evaluates the script using current definitions:
-
-```
-quote
-  2
-  plus 3
-evaluate
-```
-
-will give `5`, and:
-
-```
-quote
-  2
-  plus
-    3
-    times 4
-evaluate
-```
-
-will give `14`.
 
 ### <a name="compile"/> `compile`
 
