@@ -761,6 +761,7 @@ plus 3
 will give `6`.
 
 `lazy` evaluates its script using the definitions captured at the moment lazy script was created.
+
 #### <a name="quote"/> `quote`
 
 `quote` excludes the entire sub-script from evaluation. The difference from `lazy` is, that it does not capture the definitions.
