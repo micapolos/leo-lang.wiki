@@ -873,7 +873,7 @@ does
   plus "!"
 
 test
-  "hello".exclaim
+  exclaim "hello"
   equals "hello!"
 ```
 
@@ -886,7 +886,7 @@ does
   plus "?"
 
 test
-  "hello".exclaim
+  exclaim "hello"
   equals "hello!"
 ```
 
@@ -894,7 +894,7 @@ will report the following error:
 
 ```
 test error
-  it "hello".exclaim
+  exclaim "hello"
   equals "hello?"
   should equal "hello!"
 ```
