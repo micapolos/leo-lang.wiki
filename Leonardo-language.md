@@ -342,24 +342,24 @@ Pattern is a script which can be used to match other scripts. Patterns are used 
 `matches` checks whether the pattern on the left matches the script on the right. Leonardo provides patterns for matching texts and numbers:
 
 ```
-text.any
+any text
 matches "hello"
 ```
 
 ```
-number.any
+any number
 matches 123
 ```
 
 will give `boolean true`, and: 
 
 ```
-text.any
+any text
 matches hello
 ```
 
 ```
-text.any
+any text
 matches 123
 ```
 
@@ -425,10 +425,10 @@ The same pattern using prefix notation:
 ```
 natural
   zero
-  or natural.repeating.next
+  or next repeating natural
 ```
 
-will match: `zero.natural`, `zero.natural.next.natural`, `zero.natural.next.natural.next.natural`, and so on.
+will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
 
 This is a pattern which matches linked list of numbers:
 
@@ -436,8 +436,8 @@ This is a pattern which matches linked list of numbers:
 list
   empty
   or link
-    previous list.repeating
-    last number.any
+    previous repeating list
+    last any number
 ```
 
 ### <a name="definitions"/> Definitions
@@ -495,8 +495,8 @@ point
 `does` defines a function. When executing function body, all fields from the matching script are declared as local definitions inside the body.
 
 ```
-text.any
-comma text.any
+any text
+comma any text
 does
   text
   plus ", "
@@ -527,7 +527,7 @@ plus comma.text
 `expands` defines a macro which expands a piece of program to execute.
 
 ```
-number.any
+any number
 make lucky
 expands
   lucky.number
@@ -546,17 +546,17 @@ will give `7`.
 Definitions can also be used to define patterns:
 
 ```
-vector.any
+any vector
 is vector
-  x number.any
-  y number.any
+  x any number
+  y any number
 ```
 
 This definition can be then in other definitions:
 
 ```
-vector.any
-plus vector.any
+any vector
+plus any vector
 does vector
   x
     vector.x.number
@@ -617,7 +617,7 @@ will match `link` field, and give `20`.
 The definition below will calculate the area of a shape, assuming it's a `rectangle` or a `triangle`:
 
 ```
-shape.any.area
+area any shape
 does area
   area.shape
   match
@@ -723,9 +723,9 @@ Note: the program above is not the most efficient way to calculate Fibonacci num
 
 ```
 function
-  text.any.exclaim
+  any text
   does
-    exclaim.text
+    text
     plus "!"
 take "hello"
 ```
@@ -867,27 +867,27 @@ will give `10`.
 Tests are written directly after the code to be tested.
 
 ```
-text.any.exclaim
+exclaim any text
 does
   exclaim.text
   plus "!"
 
 test
   "hello".exclaim
-  does "hello!"
+  equals "hello!"
 ```
 
 In case of failure, the test will stop the execution of the program immediately and report an error:
 
 ```
-text.any.exclaim
+exclaim any text
 does
   exclaim.text
   plus "?"
 
 test
   "hello".exclaim
-  does "hello!"
+  equals "hello!"
 ```
 
 will report the following error:
