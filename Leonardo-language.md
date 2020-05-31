@@ -24,8 +24,8 @@
 * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
-* [`lazy`](#lazy)
 * [`function`](#function)
+* [`lazy`](#lazy)
 * [`quote`](#quote)
 * [`meta`](#meta)
 * [`apply`](#apply)
@@ -717,6 +717,21 @@ The reason tail recursion is different from general recursion is, that tail recu
 
 Note: the program above is not the most efficient way to calculate Fibonacci number, because it uses general recursion instead of tail recursion.
 
+### <a name="function"/> `function`
+
+`function` can `take` any script which matches the pattern, and `does` a program on that script.
+
+```
+function
+  text.any.exclaim
+  does
+    exclaim.text
+    plus "!"
+take "hello"
+```
+
+will give `"hello!"`.
+
 ### <a name="lazy"/> `lazy`
 
 `lazy` keeps its sub-script unevaluated, and evaluates it only when needed:
@@ -744,21 +759,6 @@ plus 3
 ```
 
 will give `6`.
-
-### <a name="function"/> `function`
-
-`function` can `take` any script which matches the pattern, and `does` a program on that script.
-
-```
-function
-  text.any.exclaim
-  does
-    exclaim.text
-    plus "!"
-take "hello"
-```
-
-will give `"hello!"`.
 
 #### <a name="quote"/> `quote`
 
