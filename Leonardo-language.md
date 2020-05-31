@@ -406,7 +406,7 @@ matches one
 
 give `boolean true`.
 
-You can use more than alternatives:
+It's possible to specify more than two alternatives:
 
 ```
 zero
@@ -417,21 +417,9 @@ matches two
 
 #### <a name="repeating"/> `repeating`
 
-`repeating` used inside the pattern allows defining repeating patterns. When `repeating` is used with a word, it'll expand to the first containing pattern which starts with the given word.
+`repeating` used inside a pattern allows defining repeating patterns. When `repeating` is used with a word, it'll expand to the first containing pattern which starts with the given word.
 
 The following pattern matches natural numbers:
-
-```
-natural
-  zero
-  or
-    repeating natural
-    next
-```
-
-will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
-
-The same pattern using prefix notation:
 
 ```
 natural
@@ -441,7 +429,7 @@ natural
 
 will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
 
-This is a pattern which matches linked list of numbers:
+The pattern below will match linked list of numbers:
 
 ```
 list
