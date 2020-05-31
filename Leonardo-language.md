@@ -24,7 +24,7 @@
 * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
-  * [`lazy` and `force`](#lazy-and-force)
+* [`lazy`](#lazy)
 * [`function`](#function)
 * [`quote`](#quote)
 * [`meta`](#meta)
@@ -717,9 +717,9 @@ The reason tail recursion is different from general recursion is, that tail recu
 
 Note: the program above is not the most efficient way to calculate Fibonacci number, because it uses general recursion instead of tail recursion.
 
-#### <a name="lazy-and-force"/> `lazy` and `force`
+### <a name="lazy"/> `lazy`
 
-`lazy` keeps its sub-script unevaluated, and requires `force` to be evaluated:
+`lazy` keeps its sub-script unevaluated, and evaluates it only when needed:
 
 ```
 lazy
@@ -730,21 +730,20 @@ lazy
 will give:
 
 ```
+1
+plus 2
+```
+
+But:
+
+```
 lazy
   1
   plus 2
+plus 3
 ```
 
-Use `force` to force the evaluation:
-
-```
-lazy
-  1
-  plus 2
-force
-```
-
-will give `3`.
+will give `6`.
 
 ### <a name="function"/> `function`
 
