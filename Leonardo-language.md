@@ -20,6 +20,7 @@
   * [`has`](#has)
   * [`does`](#does)
   * [`expands`](#expands)
+  * [`Patterns`](#pattern-definitions)
 * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
@@ -540,7 +541,7 @@ lucky.number
 
 will give `7`.
 
-#### <a name="pattern-definitions"/> Pattern definitions
+#### <a name="pattern-definitions"/> Patterns
 
 Definitions can also be used to define patterns:
 
