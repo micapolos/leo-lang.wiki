@@ -20,7 +20,7 @@
   * [`has`](#has)
   * [`does`](#does)
   * [`expands`](#expands)
-  * [Patterns](#pattern-definitions)
+  * [Pattern definitions](#pattern-definitions)
 * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
@@ -541,7 +541,7 @@ lucky.number
 
 will give `7`.
 
-#### <a name="pattern-definitions"/> Patterns
+#### <a name="pattern-definitions"/> Pattern definitions
 
 Definitions can also be used to define patterns:
 
@@ -552,7 +552,7 @@ is vector
   y number.any
 ```
 
-This pattern definition can be used in other definitions:
+This definition can be then in other definitions:
 
 ```
 vector.any
