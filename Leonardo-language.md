@@ -181,7 +181,21 @@ center point
   y 20
 ```
 
-Deeper fields can be accessed using dot-notation:
+Deeper fields can be accessed one by one:
+
+```
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+center
+point
+x
+number
+```
+
+using dot notation:
 
 ```
 circle
@@ -192,9 +206,7 @@ circle
 center.point.x.number
 ```
 
-will give `10`.
-
-Fields can also be accessed explicitly, using `get` word:
+or using `get` word:
 
 ```
 circle
@@ -207,6 +219,8 @@ get point
 get x
 get number
 ```
+
+All of the scripts above will give `10`.
 
 #### <a name="making-structures"/> Making structures
 
