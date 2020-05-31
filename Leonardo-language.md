@@ -246,6 +246,15 @@ x 10
 y 20
 make point
 ```
+
+All of the scripts above will give:
+
+```
+point
+  x 10
+  y 20
+```
+
 #### <a name="thing"/> `thing`
 
 `thing` word is used to access the thing inside the structure:
