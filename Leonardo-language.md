@@ -192,8 +192,6 @@ center point
   y 20
 ```
 
-##### Deep field access
-
 Deeper fields can be accessed one by one:
 
 ```
