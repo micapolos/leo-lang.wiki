@@ -734,7 +734,7 @@ will give `"hello!"`.
 
 ### <a name="lazy"/> `lazy`
 
-`lazy` keeps its sub-script unevaluated, and evaluates it only when needed:
+`lazy` keeps its sub-script unevaluated and evaluates it only when needed:
 
 ```
 lazy
@@ -760,6 +760,8 @@ plus 3
 
 will give `6`.
 
+`lazy` evaluates its script using the definitions captured at the moment lazy script was created.
+
 #### <a name="quote"/> `quote`
 
 `quote` excludes the entire sub-script from evaluation.
@@ -776,7 +778,6 @@ will give:
 2
 plus 3
 ```
-
 #### <a name="meta"/> `meta`
 
 `meta` excludes only the first word from a sentence from evaluation, but evaluates the sub-scripts.
