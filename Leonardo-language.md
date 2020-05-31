@@ -195,7 +195,7 @@ x
 number
 ```
 
-using dot notation:
+or using dot notation:
 
 ```
 circle
@@ -206,7 +206,9 @@ circle
 center.point.x.number
 ```
 
-or using `get` word:
+Both script will give `10`.
+
+Fields can also be accessed using `get` word:
 
 ```
 circle
@@ -219,8 +221,6 @@ get point
 get x
 get number
 ```
-
-All of the scripts above will give `10`.
 
 #### <a name="making-structures"/> Making structures
 
