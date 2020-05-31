@@ -20,7 +20,7 @@
   * [`has`](#has)
   * [`does`](#does)
   * [`expands`](#expands)
-  * [`Patterns`](#pattern-definitions)
+  * [Patterns](#pattern-definitions)
 * [`match`](#match)
 * [`do`](#do)
   * [`repeat`](#repeat)
