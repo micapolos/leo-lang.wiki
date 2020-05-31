@@ -173,13 +173,26 @@ circle
 center
 ```
 
-will give:
+or using `get` word:
+
+```
+circle
+  radius 10
+  center point
+    x 10
+    y 20
+get center
+```
+
+Both scripts will give:
 
 ```
 center point
   x 10
   y 20
 ```
+
+##### Deep field access
 
 Deeper fields can be accessed one by one:
 
@@ -207,20 +220,6 @@ center.point.x.number
 ```
 
 Both script will give `10`.
-
-Fields can also be accessed using `get` word:
-
-```
-circle
-  radius 10
-  center point
-    x 10
-    y 20
-get center
-get point
-get x
-get number
-```
 
 #### <a name="making-structures"/> Making structures
 
