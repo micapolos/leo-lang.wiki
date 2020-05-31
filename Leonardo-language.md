@@ -540,6 +540,31 @@ lucky.number
 
 will give `7`.
 
+#### <a name="pattern-definitions"/> Pattern definitions
+
+Definitions can also be used to define patterns:
+
+```
+vector.any
+is vector
+  x number.any
+  y number.any
+```
+
+This pattern definition can be used in other definitions:
+
+```
+vector.any
+plus vector.any
+does vector
+  x
+    vector.x.number
+    plus plus.vector.x.number
+  y
+    vector.y.number
+    plus plus.vector.y.number
+```
+
 #### <a name="match"/> `match`
 
 `match` word can be used to match on structure field names and execute different program for different structures.
