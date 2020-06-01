@@ -434,22 +434,27 @@ The pattern below matches natural numbers:
 
 ```
 do
-  natural
-    zero
-    or next lazy repeat
+  natural zero
+  or
+    lazy repeat
+    plus one
 ```
 
-will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
-
-The pattern below will match linked list of numbers:
+will match all of the scripts below:
 
 ```
-do
-  list
-    empty
-    or link
-      previous lazy repeat
-      last any number
+natural zero
+```
+
+```
+natural zero
+plus one
+```
+
+```
+natural zero
+plus one
+plus one
 ```
 
 ### <a name="definitions"/> Definitions
