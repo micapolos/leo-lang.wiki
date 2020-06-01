@@ -14,7 +14,7 @@
   * [`matches`](#matches)
   * [`anything`](#anything)
   * [`or`](#or)
-  * [`repeating`](#repeating)
+  * [Repeating patterns](#repeating-patterns)
 * [Definitions](#definitions)
   * [`is`](#is)
   * [`has`](#has)
@@ -25,7 +25,9 @@
 * [`do`](#do)
   * [`repeat`](#repeat)
 * [`function`](#function)
-* [`lazy`](#lazy)
+* [Lazy evaluation](#lazy-evaluation)
+  * [`lazy`](#lazy)
+  * [`force`](#force)
 * [`quote`](#quote)
 * [`evaluate`](#evaluate)
 * [`meta`](#meta)
@@ -424,16 +426,17 @@ or two
 matches two
 ```
 
-#### <a name="repeating"/> `repeating`
+#### <a name="repeating-patterns"/> Repeating patterns
 
-`repeating` used inside a pattern allows defining repeating patterns. When `repeating` is used with a word, it'll expand to the first containing pattern which starts with the given word.
+During pattern matching, lazy patterns are implicitly forced. It can be used to define repeating patterns.
 
-The following pattern matches natural numbers:
+The pattern below matches natural numbers:
 
 ```
-natural
-  zero
-  or next repeating natural
+do
+  natural
+    zero
+    or next lazy repeat
 ```
 
 will match: `natural zero`, `natural next natural zero`, `natural next natural next natural zero`, and so on.
@@ -441,11 +444,12 @@ will match: `natural zero`, `natural next natural zero`, `natural next natural n
 The pattern below will match linked list of numbers:
 
 ```
-list
-  empty
-  or link
-    previous repeating list
-    last any number
+do
+  list
+    empty
+    or link
+      previous lazy repeat
+      last any number
 ```
 
 ### <a name="definitions"/> Definitions
@@ -740,9 +744,11 @@ take "hello"
 
 will give `"hello!"`.
 
-### <a name="lazy"/> `lazy`
+### <a name="lazy-evaluation"/> Lazy evaluation
 
-`lazy` keeps its sub-script unevaluated and evaluates it only when needed:
+#### <a name="lazy"/> `lazy`
+
+`lazy` keeps its sub-script unevaluated, until it's forced to evaluate.
 
 ```
 lazy
@@ -753,24 +759,25 @@ lazy
 will give:
 
 ```
-1
-plus 2
+lazy
+  1
+  plus 2
 ```
 
-But:
+#### <a name="force"/> `force`
+
+`force` forces evaluation of a lazy script:
 
 ```
 lazy
   1
   plus 2
-plus 3
+force
 ```
 
-will give `6`.
+will give: `3`.
 
-`lazy` evaluates its script using the definitions captured at the moment lazy script was created.
-
-#### <a name="quote"/> `quote`
+### <a name="quote"/> `quote`
 
 `quote` excludes the entire sub-script from evaluation. The difference from `lazy` is, that it does not capture the definitions.
 
